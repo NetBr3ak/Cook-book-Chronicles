@@ -68,18 +68,30 @@
     let wakeBtn = null;
     let lock = null;
     let wantWake = false;
+    let wakeRequest = 0;
 
     const setWake = async (on) => {
         wantWake = on;
+        const request = ++wakeRequest;
         wakeBtn.setAttribute("aria-pressed", String(on));
         if (!on) {
-            lock?.release();
+            const activeLock = lock;
+            lock = null;
+            await activeLock?.release();
             return;
         }
         try {
-            lock = await navigator.wakeLock.request("screen");
-            lock.addEventListener("release", () => { lock = null; });
+            const requestedLock = await navigator.wakeLock.request("screen");
+            if (request !== wakeRequest || !wantWake) {
+                await requestedLock.release();
+                return;
+            }
+            lock = requestedLock;
+            lock.addEventListener("release", () => {
+                if (lock === requestedLock) lock = null;
+            });
         } catch {
+            if (request !== wakeRequest) return;
             wantWake = false;
             wakeBtn.setAttribute("aria-pressed", "false");
             wakeBtn.textContent = "Screen lock blocked";
