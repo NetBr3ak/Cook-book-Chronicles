@@ -88,7 +88,10 @@
             }
             lock = requestedLock;
             lock.addEventListener("release", () => {
-                if (lock === requestedLock) lock = null;
+                if (lock !== requestedLock) return;
+                lock = null;
+                wakeBtn.setAttribute("aria-pressed", "false");
+                if (document.visibilityState === "visible") wantWake = false;
             });
         } catch {
             if (request !== wakeRequest) return;
