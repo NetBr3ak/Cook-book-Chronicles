@@ -574,7 +574,7 @@ img {
     font-variant-numeric: lining-nums tabular-nums;
 }
 
-.timer.is-done output {
+.timer.is-done [role="status"] {
     color: var(--crimson);
     font-family: var(--sans);
     font-size: 0.75rem;

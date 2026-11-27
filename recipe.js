@@ -11,6 +11,30 @@
     const yieldOut = document.querySelector("[data-yield-out]");
     const seasoned = list.querySelector("[data-noscale]");
 
+    // Keep a cooking session in this tab, not in a permanent cross-tab profile.
+    const prefix = `cook:${location.pathname}:`;
+    const stored = (key) => {
+        try { return sessionStorage.getItem(prefix + key); }
+        catch { return undefined; } // Browsers can deny storage even for a readable page.
+    };
+    const save = (key, value) => {
+        try {
+            if (value === null) sessionStorage.removeItem(prefix + key);
+            else sessionStorage.setItem(prefix + key, value);
+        } catch { /* The current recipe still works without storage. */ }
+    };
+    const restorers = [];
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) restorers.forEach((restore) => restore());
+    });
+
+    const boxes = [...document.querySelectorAll("main input[type=checkbox]")].map((input) => {
+        // The original label survives reordering; changed instructions start unchecked.
+        const key = `check:${input.labels[0].textContent.trim().replace(/\s+/g, " ")}`;
+        input.addEventListener("change", () => save(key, input.checked ? "1" : null));
+        return { input, key };
+    });
+
     let servings = base;
     let useMetric = false;
 
@@ -119,9 +143,11 @@
         if (!btn) return;
         if (btn.dataset.delta) {
             servings = Math.min(24, Math.max(1, servings + Number(btn.dataset.delta)));
+            save("servings", String(servings));
             render();
         } else if ("units" in btn.dataset) {
             useMetric = !useMetric;
+            save("metric", useMetric ? "1" : null);
             btn.setAttribute("aria-pressed", String(useMetric));
             render();
         } else if ("wake" in btn.dataset) {
@@ -129,7 +155,20 @@
         }
     });
 
-    render();
+    const restoreRecipe = () => {
+        const count = Number(stored("servings"));
+        if (Number.isInteger(count) && count >= 1 && count <= 24) servings = count;
+        const metric = stored("metric");
+        if (metric !== undefined) useMetric = metric === "1";
+        bar.querySelector("[data-units]").setAttribute("aria-pressed", String(useMetric));
+        for (const { input, key } of boxes) {
+            const checked = stored(key);
+            if (checked !== undefined) input.checked = checked === "1";
+        }
+        render();
+    };
+    restoreRecipe();
+    restorers.push(restoreRecipe);
 
     /* ---- Per-step timers ---------------------------------------------- */
 
@@ -155,15 +194,17 @@
 
     for (const li of document.querySelectorAll(".steps li[data-timer]")) {
         const total = Number(li.dataset.timer);
+        const key = `timer:${total}:${li.querySelector("label").textContent.trim().replace(/\s+/g, " ")}`;
         const box = document.createElement("div");
         box.className = "timer";
-        // An <output> is a live region by default. A countdown must not narrate every second.
+        // Only the completion message is live, not the countdown.
         box.innerHTML =
-            `<button class="ctl" type="button">Start ${mmss(total)}</button><output aria-live="off"></output>`;
+            `<button class="ctl" type="button">Start ${mmss(total)}</button><span><output aria-live="off"></output><span role="status"></span></span>`;
         li.querySelector(".step").append(box);
 
         const btn = box.querySelector("button");
         const out = box.querySelector("output");
+        const message = box.querySelector("[role=status]");
         let id = null;
         let deadline = 0;
 
@@ -173,34 +214,59 @@
             btn.textContent = `Start ${mmss(total)}`;
         };
 
+        const finish = () => {
+            idle();
+            box.classList.add("is-done");
+            out.value = "";
+            message.textContent = "Time is up";
+        };
+
         const tick = () => {
-            const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
-            if (left) {
+            const left = Math.ceil((deadline - Date.now()) / 1000);
+            if (left > 0) {
                 out.value = mmss(left);
                 return;
             }
-            idle();
-            box.classList.add("is-done");
-            // Register the region first, then write, or the announcement is missed.
-            out.setAttribute("aria-live", "polite");
-            setTimeout(() => { out.value = "Time is up"; }, 50);
+            finish();
             beep();
         };
 
+        const start = () => {
+            box.classList.remove("is-done");
+            message.textContent = "";
+            btn.textContent = "Stop";
+            id = setInterval(tick, 250);
+            tick();
+        };
+
         btn.addEventListener("click", () => {
-            if (id) {
+            if (id !== null) {
                 idle();
+                save(key, null);
                 out.value = "";
                 return;
             }
-            box.classList.remove("is-done");
-            out.setAttribute("aria-live", "off");
-            // Wall-clock deadline: setInterval drifts, and a backgrounded tab throttles it.
             deadline = Date.now() + total * 1000;
-            btn.textContent = "Stop";
-            tick();
-            id = setInterval(tick, 250);
+            save(key, String(deadline));
+            start();
         });
+
+        const restoreTimer = () => {
+            const saved = stored(key);
+            if (saved === undefined) return;
+            idle();
+            deadline = Number(saved);
+            if (Number.isSafeInteger(deadline) && deadline > 0) {
+                if (deadline > Date.now()) start();
+                else finish(); // Show an elapsed timer without replaying its sound.
+            } else {
+                out.value = "";
+                message.textContent = "";
+                box.classList.remove("is-done");
+            }
+        };
+        restoreTimer();
+        restorers.push(restoreTimer);
     }
 
     /* ---- Ingredient and step cross-highlight --------------------------- */
