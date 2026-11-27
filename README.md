@@ -52,6 +52,8 @@ Every page reads in full with JavaScript turned off. The scripts add the control
 
 The quantity maths has its own tests in `test/`. Run them with `node --test` from the repository root.
 GitHub Actions runs the same command on Node.js 26 for every push and pull request.
+The shared recipe stylesheet and two scripts have a combined 10 KiB gzip budget. It excludes HTML, fonts
+and images, so it is not a measure of full page load time.
 
 ## Credits
 

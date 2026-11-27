@@ -52,6 +52,8 @@ Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skr
 
 Przeliczanie ilości ma własne testy w `test/`. Uruchom je komendą `node --test` w głównym folderze repozytorium.
 GitHub Actions uruchamia tę samą komendę na Node.js 26 przy każdym pushu i pull requeście.
+Wspólny arkusz stylów i dwa skrypty przepisów mają łączny limit 10 KiB po kompresji gzip. Limit nie obejmuje
+HTML, fontów ani obrazów, więc nie jest pomiarem czasu ładowania całej strony.
 
 ## Źródła
 
