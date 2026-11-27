@@ -60,6 +60,7 @@ body {
 
 main {
     flex: 1;
+    min-width: 0;
 }
 
 .wrap {
@@ -75,6 +76,7 @@ h3 {
     font-family: var(--display);
     font-weight: 700;
     text-wrap: balance;
+    overflow-wrap: anywhere;
     margin: 0;
 }
 
@@ -365,11 +367,12 @@ img {
     margin: clamp(2.5rem, 6vw, 4rem) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-block: 1px solid var(--ochre);
 }
 
 .databand li {
+    overflow-wrap: anywhere;
     padding: 1.25rem clamp(0.5rem, 2vw, 1.5rem);
 }
 
@@ -461,6 +464,7 @@ img {
 
 .cookbar-group {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.65rem;
 }
@@ -607,9 +611,9 @@ img {
 }
 
 .steps li {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     /* Rule spans the column; the text keeps a 62ch measure */
-    grid-template-columns: minmax(3rem, auto) minmax(0, 62ch) 1fr;
     column-gap: clamp(1rem, 3vw, 2rem);
     padding-block: 1.25rem;
 }
@@ -619,10 +623,14 @@ img {
 }
 
 .step {
+    flex: 1 1 12rem;
+    max-width: 62ch;
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .steps li::before {
+    flex: 0 0 3rem;
     counter-increment: step;
     content: counter(step);
     font-family: var(--display);
@@ -719,6 +727,8 @@ img {
 }
 
 .colophon-mark {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(1.5rem, 4vw, 2rem);
@@ -776,7 +786,7 @@ img {
     }
 
     .databand {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .databand li:nth-child(3) {
@@ -972,6 +982,7 @@ img {
     }
 
     .steps li {
+        display: grid;
         grid-template-columns: minmax(2rem, auto) 1fr;
     }
 
