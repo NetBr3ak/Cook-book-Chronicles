@@ -24,7 +24,7 @@ Live site: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 - Each recipe has its own page with ingredients and steps.
 - Scale the servings, and switch between US and metric units.
 - Tick off ingredients and steps as you cook.
-- Start a timer on any step that states a time.
+- Start, pause or reset a timer on any step that states a time. Timers keep their state when you reload the tab.
 - Keep the screen awake while you cook, where the browser supports it.
 - Point at an ingredient, or move focus to it, to see where it is used in the directions.
 

@@ -24,7 +24,7 @@ Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 - Każdy przepis ma swoją stronę ze składnikami i krokami.
 - Możesz przeliczyć porcje i przełączyć jednostki amerykańskie na metryczne.
 - Możesz odhaczać składniki i kroki w trakcie gotowania.
-- Przy każdym kroku z podanym czasem możesz włączyć minutnik.
+- Przy każdym kroku z podanym czasem możesz włączyć, wstrzymać i wyzerować minutnik. Odświeżenie karty zachowuje stan odliczania.
 - Możesz nie pozwolić ekranowi zgasnąć, jeśli przeglądarka to obsługuje.
 - Wskaż składnik kursorem albo ustaw na nim fokus, żeby zobaczyć, gdzie występuje w krokach.
 

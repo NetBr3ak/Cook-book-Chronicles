@@ -79,6 +79,10 @@
             for (const s of li.querySelectorAll(".s")) s.hidden = qty <= 1;
         }
         servingsOut.value = String(servings);
+        for (const button of bar.querySelectorAll("[data-delta]")) {
+            const next = servings + Number(button.dataset.delta);
+            button.setAttribute("aria-disabled", String(next < 1 || next > 24));
+        }
         if (yieldOut) {
             yieldOut.textContent = noun
                 ? `${servings} ${servings === 1 ? noun : `${noun}s`}`
@@ -98,6 +102,7 @@
         wantWake = on;
         const request = ++wakeRequest;
         wakeBtn.setAttribute("aria-pressed", String(on));
+        wakeBtn.textContent = "Keep screen on";
         if (!on) {
             const activeLock = lock;
             lock = null;
@@ -121,8 +126,7 @@
             if (request !== wakeRequest) return;
             wantWake = false;
             wakeBtn.setAttribute("aria-pressed", "false");
-            wakeBtn.textContent = "Screen lock blocked";
-            wakeBtn.disabled = true;
+            wakeBtn.textContent = "Screen lock blocked. Retry";
         }
     };
 
@@ -140,7 +144,7 @@
 
     bar.addEventListener("click", (event) => {
         const btn = event.target.closest("button");
-        if (!btn) return;
+        if (!btn || btn.getAttribute("aria-disabled") === "true") return;
         if (btn.dataset.delta) {
             servings = Math.min(24, Math.max(1, servings + Number(btn.dataset.delta)));
             save("servings", String(servings));
@@ -175,6 +179,7 @@
     const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
     const beep = () => {
+        if (!window.AudioContext) return;
         const ac = new AudioContext();
         const gain = ac.createGain();
         gain.gain.value = 0.0001;
@@ -194,75 +199,101 @@
 
     for (const li of document.querySelectorAll(".steps li[data-timer]")) {
         const total = Number(li.dataset.timer);
+        const step = [...li.parentElement.children].indexOf(li) + 1;
         const key = `timer:${total}:${li.querySelector("label").textContent.trim().replace(/\s+/g, " ")}`;
         const box = document.createElement("div");
         box.className = "timer";
-        // Only the completion message is live, not the countdown.
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", `Step ${step} timer`);
         box.innerHTML =
-            `<button class="ctl" type="button">Start ${mmss(total)}</button><span><output aria-live="off"></output><span role="status"></span></span>`;
+            `<button class="ctl" type="button"></button><span><output aria-live="off"></output><span role="status"></span></span><button class="ctl" type="button" hidden>Reset</button><progress aria-label="Step ${step} elapsed time" max="${total}" value="0" hidden></progress>`;
         li.querySelector(".step").append(box);
 
         const btn = box.querySelector("button");
+        const reset = box.querySelector("button[hidden]");
+        const progress = box.querySelector("progress");
         const out = box.querySelector("output");
         const message = box.querySelector("[role=status]");
         let id = null;
         let deadline = 0;
+        let paused = 0;
 
         const idle = () => {
             clearInterval(id);
             id = null;
+            paused = 0;
+            reset.hidden = progress.hidden = true;
             btn.textContent = `Start ${mmss(total)}`;
+            out.value = "";
+            message.textContent = "";
+            box.classList.remove("is-done");
         };
 
         const finish = () => {
             idle();
             box.classList.add("is-done");
-            out.value = "";
-            message.textContent = "Time is up";
+            reset.hidden = progress.hidden = false;
+            progress.value = total;
+            message.textContent = `Step ${step}: time is up`;
         };
 
         const tick = () => {
             const left = Math.ceil((deadline - Date.now()) / 1000);
             if (left > 0) {
                 out.value = mmss(left);
+                progress.value = total - left;
                 return;
             }
             finish();
-            beep();
+            try { beep(); } catch { /* Audio may be unavailable. */ }
         };
 
         const start = () => {
             box.classList.remove("is-done");
             message.textContent = "";
-            btn.textContent = "Stop";
+            btn.textContent = "Pause";
+            reset.hidden = progress.hidden = false;
             id = setInterval(tick, 250);
             tick();
         };
 
+        const pause = (ms) => {
+            idle();
+            reset.hidden = progress.hidden = false;
+            paused = ms;
+            out.value = mmss(Math.ceil(ms / 1000));
+            progress.value = total - ms / 1000;
+            btn.textContent = "Resume";
+        };
+
+        reset.addEventListener("click", () => {
+            idle();
+            save(key, null);
+            btn.focus();
+        });
+
         btn.addEventListener("click", () => {
             if (id !== null) {
-                idle();
-                save(key, null);
-                out.value = "";
-                return;
+                const remaining = deadline - Date.now();
+                if (remaining <= 0) return tick();
+                save(key, String(-remaining));
+                return pause(remaining);
             }
-            deadline = Date.now() + total * 1000;
+            deadline = Date.now() + (paused || total * 1000);
             save(key, String(deadline));
             start();
         });
 
         const restoreTimer = () => {
             const saved = stored(key);
-            if (saved === undefined) return;
+            if (saved === undefined && btn.textContent) return;
             idle();
             deadline = Number(saved);
             if (Number.isSafeInteger(deadline) && deadline > 0) {
                 if (deadline > Date.now()) start();
                 else finish(); // Show an elapsed timer without replaying its sound.
-            } else {
-                out.value = "";
-                message.textContent = "";
-                box.classList.remove("is-done");
+            } else if (Number.isSafeInteger(deadline) && deadline < 0 && deadline >= -total * 1000) {
+                pause(-deadline);
             }
         };
         restoreTimer();

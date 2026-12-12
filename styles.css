@@ -497,6 +497,16 @@ img {
     transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
+.ctl[hidden] {
+    display: none;
+}
+
+.ctl[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+}
+
 .ctl--step {
     width: 44px;
     padding-inline: 0;
@@ -536,6 +546,7 @@ img {
 .ingredients label,
 .step>label {
     display: block;
+    overflow-wrap: anywhere;
     padding-left: 1.9rem;
     text-indent: -1.9rem;
     cursor: pointer;
@@ -566,9 +577,17 @@ img {
 
 .timer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
     margin-top: 0.9rem;
+}
+
+.timer progress {
+    flex-basis: 100%;
+    max-width: 100%;
+    height: 0.4rem;
+    accent-color: var(--crimson);
 }
 
 .timer output {
@@ -803,12 +822,10 @@ img {
 @media (prefers-reduced-motion: no-preference) {
     @keyframes rise {
         from {
-            opacity: 0;
-            transform: translateY(24px);
+            transform: translateY(16px);
         }
 
         to {
-            opacity: 1;
             transform: none;
         }
     }
