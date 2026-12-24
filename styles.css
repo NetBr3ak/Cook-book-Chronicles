@@ -99,7 +99,7 @@ footer p + p { margin-top: .5rem; }
 .lede { padding: 2.5rem 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
 
 .portions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; padding-top: 2.5rem; }
-.count { font-size: clamp(12rem, 22vw, 20rem); line-height: .74; letter-spacing: -.05em; font-feature-settings: "tnum" 0; }
+.count { font-size: clamp(min(12rem, 52vw), 22vw, 20rem); line-height: .74; letter-spacing: -.05em; font-feature-settings: "tnum" 0; }
 .controls, .note { display: none; }
 [data-js] .note { display: block; }
 [data-js] .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
@@ -113,7 +113,7 @@ label { display: grid; grid-template-columns: min(2.75rem, 13vw) minmax(0, 1fr);
 /* With very large text on a narrow screen the words go under the number. */
 .ingredients label { --n: min(2.5rem, 11vw); --hang: clamp(0px, (100vw - 18rem) * 99, 2.4 * var(--n)); }
 .ingredients label > span { padding-left: var(--hang); text-indent: calc(-1 * var(--hang)); }
-.qty b { display: inline-block; width: 2.4em; margin-right: -.25rem; text-indent: 0; font-size: var(--n); line-height: 1; font-feature-settings: "frac"; }
+.qty b { display: inline-block; min-width: 2.4em; white-space: nowrap; margin-right: -.25rem; text-indent: 0; font-size: var(--n); line-height: 1; font-feature-settings: "frac"; }
 .fresh { animation: fresh .9s var(--calm); }
 @keyframes fresh { from { color: var(--hover); } }
 input { appearance: none; width: min(1.5rem, 8vw); height: .8rem; border: 1.5px solid var(--ink); border-radius: 0 0 1rem 1rem; transition: background .28s; cursor: pointer; }
