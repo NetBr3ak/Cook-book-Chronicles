@@ -7,7 +7,7 @@ Bez kroku budowania (build) i bez zależności.
 
 Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 
-<img src="docs/screenshot.webp" width="640" alt="Strona zuppa toscana przy szerokości 1280 px: karmazynowy nagłówek, zdjęcie, czasy przygotowania i lista składników przeliczona na 3 porcje w jednostkach metrycznych.">
+<img src="docs/screenshot.webp" width="640" alt="Strona zuppa toscana przy szerokości 1280 px: miska zupy na jasnym stole pod tytułem, a obok bardzo duża cyfra 3 i lista składników przeliczona na 3 porcje w jednostkach metrycznych.">
 
 ## Spis treści
 
@@ -20,13 +20,16 @@ Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 
 ## Co robi
 
-- Strona główna pokazuje listę przepisów.
+- Strona główna pokazuje listę przepisów, jedno danie na ekran. Wybrane danie przechodzi do swojego przepisu, jeśli przeglądarka to obsługuje.
 - Każdy przepis ma swoją stronę ze składnikami i krokami.
 - Możesz przeliczyć porcje i przełączyć jednostki amerykańskie na metryczne.
 - Możesz odhaczać składniki i kroki w trakcie gotowania.
-- Przy każdym kroku z podanym czasem możesz włączyć, wstrzymać i wyzerować minutnik. Odświeżenie karty zachowuje stan odliczania.
+- Każdy krok z podanym czasem to ścieżka, na której jeden kamień oznacza jedną minutę. Możesz włączyć, wstrzymać
+  i wyzerować minutnik, a kamienie, które już minęły, robią się czerwone. Odświeżenie karty zachowuje stan odliczania.
+- Danie rośnie i maleje razem z liczbą porcji. Unosi się z niego para, a włączony minutnik ją wzmacnia.
 - Możesz nie pozwolić ekranowi zgasnąć, jeśli przeglądarka to obsługuje.
 - Wskaż składnik kursorem albo ustaw na nim fokus, żeby zobaczyć, gdzie występuje w krokach.
+- Możesz wybrać jasny albo ciemny stół i zatrzymać parę. Dopóki nie wybierzesz, strona trzyma się ustawień systemu.
 
 Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skrypty dokładają do tego przyciski, minutniki i podświetlanie.
 
@@ -38,6 +41,9 @@ Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skr
 | `recipes_list/*.html` | Po jednej stronie na przepis. Każdy składnik ma ilość i jednostkę w `data-qty` i `data-unit`, więc skrypt może je przeliczyć. |
 | `quantities.js` | Przeliczanie ilości: porcje, ułamki, jednostki metryczne. Nie dotyka strony, więc testy uruchamiają go w Node. |
 | `recipe.js` | Przyciski na stronie przepisu: porcje, jednostki, blokada wygaszania ekranu, minutniki, podświetlanie składników. |
+| `site.js` | Przełączniki motywu i ruchu oraz wybór dania, które przechodzi między stronami. |
+| `steam.js` | Parę: jeden shader WebGL2. Zatrzymuje się, gdy karta jest ukryta, a bez WebGL2 nic nie robi. |
+| `404.html` | Stronę dla adresu, który nie istnieje. |
 | `styles.css` | Jeden arkusz stylów dla wszystkich stron, razem z układem do druku. |
 
 ## Jak uruchomić
@@ -52,19 +58,19 @@ Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skr
 
 Przeliczanie ilości ma własne testy w `test/`. Uruchom je komendą `node --test` w głównym folderze repozytorium.
 GitHub Actions uruchamia tę samą komendę na Node.js 26 przy każdym pushu i pull requeście.
-Wspólny arkusz stylów i dwa skrypty przepisów mają łączny limit 10 KiB po kompresji gzip. Limit nie obejmuje
-HTML, fontów ani obrazów, więc nie jest pomiarem czasu ładowania całej strony.
+Pliki `styles.css`, `quantities.js` i `recipe.js` mają łączny limit 10 KiB po kompresji gzip. Limit nie obejmuje
+`site.js` i `steam.js` (razem około 5 KiB), HTML, fontów ani obrazów, więc nie jest pomiarem czasu ładowania całej strony.
 
 ## Źródła
 
 - Zuppa Toscana powstała na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes. Składniki są te same,
   kroki napisano od nowa. Przepis na futomaki nie ma jednego źródła.
-- Zdjęcia, oba na licencji [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Strona je pomniejsza,
-  a zdjęcie zuppa toscana i oba obrazki do udostępniania (`images/og-*.jpg`) przycina:
+- Zdjęcia, oba na licencji [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Strona oba przycina
+  i pomniejsza, usuwa tło i dodaje cień. Obrazki do udostępniania (`images/og-*.jpg`) pokazują je na stronie:
   - Zuppa toscana: [Zuppa Tosacana](https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg), fot. Joy.
   - Futomaki: [Futomaki (half order)](https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg),
     fot. Geoff Peters.
-- Fonty: Libre Bodoni i Public Sans, hostowane lokalnie w `fonts/` jako podzbiory znaków łacińskich.
+- Fonty: Libre Bodoni i Archivo, hostowane lokalnie w `fonts/` jako podzbiory znaków łacińskich.
   Używamy ich na licencji SIL Open Font License, wersja 1.1. Licencja i noty copyright są w `fonts/OFL.txt`.
 
 ## Licencja
