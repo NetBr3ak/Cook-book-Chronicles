@@ -165,8 +165,8 @@ void main() { at = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = v
             wake();
         }, { passive: true });
     };
-    // The shader and its first frame are prepared beside the page; asking for either early would block it.
-    const until = (done, next) => done() ? next() : requestAnimationFrame(() => until(done, next));
+    // Asking for the shader or its first frame before they are ready would block the page. A lost context never answers.
+    const until = (done, next) => gl.isContextLost() || (done() ? next() : requestAnimationFrame(() => until(done, next)));
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
     until(() => !parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR), begin);
 })();
