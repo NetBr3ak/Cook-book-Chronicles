@@ -1,5 +1,3 @@
-/* Stove-side controls. Progressive enhancement: every page reads correctly without this file. */
-
 (() => {
     const table = document.querySelector(".table");
     const portions = document.querySelector(".portions");
@@ -9,7 +7,6 @@
     const base = Number(portions.dataset.yield);
     const noun = portions.dataset.noun;
 
-    // A cooking session lives in this tab only.
     const prefix = `cook:${location.pathname}:`;
     const stored = (key) => {
         try { return sessionStorage.getItem(prefix + key); }
@@ -37,11 +34,22 @@
         return { input, key };
     });
 
+    // Capture the original list items before the timer controls are inserted.
+    for (const link of document.querySelectorAll("nav a")) {
+        const list = document.querySelector(link.hash).closest("section");
+        const inputs = [...list.querySelectorAll("input[type=checkbox]")];
+        const update = () => {
+            link.querySelector("span").textContent = inputs.filter(input => input.checked).length + "/" + inputs.length;
+        };
+        list.addEventListener("change", update);
+        restorers.push(update);
+    }
+
     let servings = base;
     let useMetric = false;
     let ready = false;
 
-    /* ---- Servings and units ------------------------------------------- */
+    // Servings and units
 
     const bar = document.querySelector(".controls");
     const note = document.querySelector(".note");
@@ -60,7 +68,6 @@
                 out.replaceChildren(strong, word);
                 if (ready) strong.className = "fresh";
             }
-            // One avocado, two avocados.
             for (const s of li.querySelectorAll(".s")) s.hidden = qty <= 1;
         }
         count.value = String(servings);
@@ -73,7 +80,7 @@
         note.classList.toggle("is-on", servings !== base);
     };
 
-    /* ---- Screen wake lock: released whenever the tab hides ------------- */
+    // Screen wake lock: released whenever the tab hides
 
     const wakeBtn = bar.querySelector("[data-wake]");
     let lock = null;
@@ -149,11 +156,11 @@
         }
         render();
     };
-    restoreRecipe();
+    restorers.unshift(restoreRecipe);
+    restorers.forEach(restore => restore());
     ready = true;
-    restorers.push(restoreRecipe);
 
-    /* ---- Per-step timers ---------------------------------------------- */
+    // Per-step timers
 
     const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -198,7 +205,6 @@
         let deadline = 0;
         let paused = 0;
 
-        // The stones of the path are minutes; the walked ones turn red.
         const show = (left) => {
             out.value = mmss(left);
             leg.style.setProperty("--walked", (total - left) / 60);
@@ -283,7 +289,7 @@
         restorers.push(restoreTimer);
     }
 
-    /* ---- Ingredient and step cross-highlight --------------------------- */
+    // Ingredient and step cross-highlight
 
     const main = document.querySelector("main");
     let lit = [];

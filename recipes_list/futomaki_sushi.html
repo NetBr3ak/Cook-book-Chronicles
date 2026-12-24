@@ -84,6 +84,11 @@
 <body class="recipe roll">
     <header class="bar"><a href="../index.html">Cook Book Chronicles</a></header>
 
+    <nav aria-label="Recipe">
+        <a href="#ingredients">Ingredients <span></span></a>
+        <a href="#directions">Steps <span></span></a>
+        <span>45 mins</span>
+    </nav>
     <main>
         <div class="table">
             <h1>Futomaki Sushi</h1>
@@ -96,7 +101,7 @@
         <div class="slab">
             <p class="lede">Thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Cool the rice fully before you roll it.</p>
 
-            <section aria-label="Ingredients">
+            <section id="ingredients" aria-label="Ingredients">
                 <p class="portions" data-yield="4" data-noun="roll"><output class="count">4</output> <span>rolls</span></p>
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Fewer rolls">&minus;</button>
@@ -140,7 +145,7 @@
             </section>
 
             <section>
-                <h2>Directions</h2>
+                <h2 id="directions">Directions</h2>
                 <dl class="times">
                     <div><dt>Prep</dt><dd>25 mins</dd></div>
                     <div><dt>Cook</dt><dd>20 mins</dd></div>

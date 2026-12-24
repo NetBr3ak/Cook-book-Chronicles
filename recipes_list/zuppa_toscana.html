@@ -79,6 +79,11 @@
 <body class="recipe soup">
     <header class="bar"><a href="../index.html">Cook Book Chronicles</a></header>
 
+    <nav aria-label="Recipe">
+        <a href="#ingredients">Ingredients <span></span></a>
+        <a href="#directions">Steps <span></span></a>
+        <span>1 hr 15 mins</span>
+    </nav>
     <main>
         <div class="table">
             <h1>Zuppa Toscana</h1>
@@ -91,7 +96,7 @@
         <div class="slab">
             <p class="lede">A cream soup with Italian sausage, bacon, potato, and spinach or kale. It reheats well, so cook a full pot.</p>
 
-            <section aria-label="Ingredients">
+            <section id="ingredients" aria-label="Ingredients">
                 <p class="portions" data-yield="6" data-noun="serving"><output class="count">6</output> <span>servings</span></p>
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Fewer servings">&minus;</button>
@@ -132,7 +137,7 @@
             </section>
 
             <section>
-                <h2>Directions</h2>
+                <h2 id="directions">Directions</h2>
                 <dl class="times">
                     <div><dt>Prep</dt><dd>20 mins</dd></div>
                     <div><dt>Cook</dt><dd>55 mins</dd></div>

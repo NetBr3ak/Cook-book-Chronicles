@@ -34,7 +34,6 @@ a:hover { color: var(--hover); }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 h1, h2, .count, .qty b, .timer output { font-family: Bodoni, Didot, serif; font-weight: 400; line-height: .95; letter-spacing: -.025em; }
 
-/* A red block. The pointer fills it with the bowl. */
 button, .go {
     font: 500 1rem/1 Archivo, system-ui, sans-serif; color: #fff; border: 0; text-decoration: none;
     background: var(--red) radial-gradient(farthest-side at 50% 0, #6e120b 98%, #0000) 50% 0 / 0 0 no-repeat;
@@ -64,15 +63,12 @@ body { background-attachment: fixed; }
 .table > :is(h1, h2, p) { position: relative; }
 .table > :is(h1, h2, p, .go) { z-index: 1; }
 .table > :is(h1, h2) { font-size: var(--size); width: min-content; }
-/* The only steam the sushi has: while its rice cooks. */
 .is-hot { --heat: 1; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .dish { position: relative; width: var(--d); aspect-ratio: 1; transition: scale .48s var(--out); }
 .dish img { position: absolute; width: 100%; height: 100%; }
-/* The only shadow: where the dish meets the table. */
 .dish::before { content: ""; position: absolute; inset: 1% -2.5% -3% .5%; background: radial-gradient(closest-side, #1a0f08b3 82%, #1a0f0833 92%, #0000); }
 
-/* The list */
 .home .bar { position: absolute; inset: 0 0 auto; z-index: 2; }
 .home .table {
     --peek: clamp(3rem, 10svh, 5.5rem); --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh);
@@ -90,7 +86,23 @@ footer { color: var(--soft); font-size: .9375rem; }
 footer p + p { margin-top: .5rem; }
 .home footer { position: relative; background: var(--slab); padding: 1rem var(--edge); }
 
-/* A recipe */
+.recipe nav {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem;
+    padding: 0 var(--edge); background: var(--slab); font-size: 1rem;
+    position: sticky; top: var(--bar); z-index: 2; border-bottom: 1px solid var(--line);
+}
+.recipe nav a { display: flex; align-items: center; gap: .4em; min-height: 3rem; font-weight: 500; }
+.recipe nav span { font-variant-numeric: tabular-nums; color: var(--hover); }
+.recipe nav > span { margin-left: auto; }
+.recipe { --top: calc(var(--bar) + 3rem + 1px); }
+.recipe :is(#ingredients, #directions, :focus) { scroll-margin-top: 3rem; }
+@media (width < 30rem) {
+    .recipe nav { justify-content: space-between; gap: 0 .4rem; }
+    .recipe nav > span { display: none; }
+}
+@media (width < 20rem), (height < 25rem) {
+    .recipe nav { position: static; }
+}
 .recipe .bar { position: sticky; top: 0; z-index: 3; background: var(--table); }
 .recipe .table { --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh); --d: min(100vw - 2 * var(--edge), 60svh); overflow: clip; padding: 1rem var(--edge) 1.5rem; }
 .recipe h1 { view-transition-name: name; }
@@ -98,13 +110,13 @@ footer p + p { margin-top: .5rem; }
 .recipe .table .dish { margin: 1rem auto 0; view-transition-name: dish; scale: calc(.76 + .24 * log(var(--servings), 24)); }
 .slab { --side: var(--edge); background: var(--slab); padding: 0 var(--side) var(--edge); view-transition-name: slab; position: relative; }
 .slab > * { max-width: 44rem; }
-.lede { padding: 2.5rem 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+.lede { padding: 1.5rem 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
 
-.portions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; padding-top: 2.5rem; }
-.count { font-size: clamp(min(12rem, 52vw), 22vw, 20rem); line-height: .74; letter-spacing: -.05em; font-feature-settings: "tnum" 0; }
+.portions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; padding-top: .5rem; }
+.count { font-size: clamp(5rem, 9vw, 9rem); line-height: .74; letter-spacing: -.05em; font-feature-settings: "tnum" 0; }
 .controls, .note { display: none; }
 [data-js] .note { display: block; }
-[data-js] .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
+[data-js] .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.35rem; }
 .controls [data-delta] { width: 4rem; min-height: 4rem; padding: 0; font-size: 1.75rem; font-weight: 400; }
 .controls .quiet { align-self: center; margin-left: 1rem; }
 .note { margin: 1rem 0; color: var(--soft); visibility: hidden; }
@@ -112,7 +124,6 @@ footer p + p { margin-top: .5rem; }
 
 .ingredients li { border-top: 1px solid var(--line); }
 label { display: grid; grid-template-columns: min(2.75rem, 13vw) minmax(0, 1fr); overflow-wrap: anywhere; align-items: baseline; padding: .75rem 0; cursor: pointer; }
-/* With very large text the words go under the number. */
 .ingredients label { --n: min(2.5rem, 11vw); --hang: clamp(0px, (100vw - 18rem) * 99, 2.4 * var(--n)); }
 .ingredients label > span { padding-left: var(--hang); text-indent: calc(-1 * var(--hang)); }
 .qty b { display: inline-block; min-width: 2.4em; white-space: nowrap; margin-right: -.25rem; text-indent: 0; font-size: var(--n); line-height: 1; font-feature-settings: "frac"; }
@@ -128,7 +139,6 @@ input:checked { background: var(--red); border-color: var(--red); }
 .times { display: flex; flex-wrap: wrap; gap: .5rem 3rem; margin-bottom: 4rem; }
 .times dt { color: var(--soft); }
 
-/* The path: every stone is a minute, every leg has its own clock. */
 .path { --u: 1.25rem; --in: 4rem; --digits: 6rem; }
 .leg { position: relative; padding-left: var(--in); min-height: calc(var(--m, 0) * var(--u)); margin-bottom: 2.5rem; }
 .path li { padding-bottom: 1.5rem; }
@@ -174,8 +184,8 @@ input:checked { background: var(--red); border-color: var(--red); }
 
     .recipe main { display: grid; grid-template-columns: 46vw minmax(0, 1fr); }
     .recipe .table {
-        --size: min((46vw - 2 * var(--edge)) * var(--fit), 13svh); --d: min(46vw - 2 * var(--edge), 100svh - var(--bar) - 1.9 * var(--size) - 3.5rem);
-        position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: grid; grid: auto 1fr / 1fr;
+        --size: min((46vw - 2 * var(--edge)) * var(--fit), 13svh); --d: min(46vw - 2 * var(--edge), 100svh - var(--top) - 1.9 * var(--size) - 3.5rem);
+        position: sticky; top: var(--top); height: calc(100svh - var(--top)); display: grid; grid: auto 1fr / 1fr;
     }
     .recipe .table .dish { margin: 0; place-self: center; }
     .slab { --side: clamp(1.25rem, 5vw, 6rem); padding-bottom: 3rem; }
@@ -195,7 +205,6 @@ input:checked { background: var(--red); border-color: var(--red); }
     input, .leg::before, .leg::after { forced-color-adjust: none; }
 }
 
-/* The empty bowl: a page that is not here. */
 .lost { height: calc(100svh - var(--bar)); min-height: 24rem; overflow: clip; padding: 1rem var(--edge); --size: min(13vw, 20svh); }
 .lost h1 { width: auto; }
 .lost::before, .lost::after { content: ""; position: absolute; left: 50%; translate: -50%; background: var(--red); }
@@ -203,7 +212,6 @@ input:checked { background: var(--red); border-color: var(--red); }
 .lost::before { width: min(34vw, 34svh); height: 10svh; bottom: 0; }
 .lost p { margin-top: calc(.3 * var(--size)); }
 
-/* The name and the dish travel, the sheet is laid beside them. */
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: .9s; animation-timing-function: var(--calm); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .48s; }
@@ -214,7 +222,6 @@ input:checked { background: var(--red); border-color: var(--red); }
 ::view-transition-old(slab):only-child { animation: lay .9s var(--calm) reverse both; }
 @keyframes lay { from { transform: translate(100%); } }
 @media not ((orientation: landscape) and (min-width: 600px)) { @keyframes lay { from { transform: translateY(100svh); } } }
-/* A bowl of the new theme is lowered over the old one. */
 [data-turn] * { view-transition-name: none !important; }
 [data-turn]::view-transition-old(root), [data-turn]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 [data-turn]::view-transition-new(root) { animation: bowl .9s var(--calm); }
@@ -232,7 +239,7 @@ input:checked { background: var(--red); border-color: var(--red); }
     .recipe main { display: block; }
     .recipe .table { position: static; height: auto; background: none; --size: 3rem; padding: 0; }
     .table > :is(h1, h2) { width: auto; }
-    .dish, canvas, .bar, .controls, .timer, .note, .next, .go, input { display: none !important; }
+    nav, .dish, canvas, .bar, .controls, .timer, .note, .next, .go, input { display: none !important; }
     .slab { padding: 0; }
     .count { font-size: 3rem; }
     .slab h2, .slab .notes h2 { font-size: 1.75rem; margin: 1.5rem 0 .5rem; }
