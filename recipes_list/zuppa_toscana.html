@@ -20,13 +20,16 @@
     <meta property="og:image:alt"
         content="A spoonful of zuppa toscana with sausage, potato and kale, lifted from a bowl of cream broth.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#950740">
+    <meta name="theme-color" content="#ebe6da" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0807" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="https://netbr3ak.github.io/Cook-book-Chronicles/recipes_list/zuppa_toscana.html">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="preload" as="font" type="font/woff2" href="../fonts/libre-bodoni-latin-var.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="../fonts/public-sans-latin-var.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/libre-bodoni.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/archivo.woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
+    <script src="../site.js"></script>
+    <script defer src="../steam.js"></script>
     <script defer src="../quantities.js"></script>
     <script defer src="../recipe.js"></script>
     <script type="application/ld+json">
@@ -36,7 +39,7 @@
         "name": "Zuppa Toscana",
         "description": "A cream soup with Italian sausage, bacon, potato and spinach.",
         "image": [
-            "https://netbr3ak.github.io/Cook-book-Chronicles/images/zuppa_toscana-2176.webp",
+            "https://netbr3ak.github.io/Cook-book-Chronicles/images/bowl-2160.webp",
             "https://netbr3ak.github.io/Cook-book-Chronicles/images/og-zuppa.jpg"
         ],
         "author": { "@type": "Person", "name": "NetBr3ak" },
@@ -76,138 +79,109 @@
     </script>
 </head>
 
-<body>
-    <header class="field rhead">
-        <div class="wrap">
-            <a class="backlink" href="../index.html">Cook Book Chronicles</a>
-            <h1>Zuppa Toscana</h1>
-            <p class="lede">A cream soup with Italian sausage, bacon, potato and spinach. It reheats well, so it is
-                cook a full pot.</p>
-        </div>
+<body class="recipe">
+    <header class="table table--bowl">
+        <div class="bar"><a href="../index.html">Cook Book Chronicles</a></div>
+        <h1>Zuppa Toscana</h1>
+        <img class="dish" src="../images/bowl-1440.webp" width="2160" height="2042"
+            srcset="../images/bowl-720.webp 720w, ../images/bowl-1440.webp 1440w, ../images/bowl-2160.webp 2160w"
+            sizes="(min-width: 900px) 60vw, 150vw" fetchpriority="high" alt="A spoonful of zuppa toscana with sausage, potato and kale, lifted from a bowl of cream broth.">
     </header>
 
-    <main>
-        <div class="wrap">
-            <img class="plate plate--wide" data-vt="zuppa" src="../images/zuppa_toscana.webp" width="800" height="533"
-                srcset="../images/zuppa_toscana-400.webp 400w, ../images/zuppa_toscana.webp 800w, ../images/zuppa_toscana-1224.webp 1224w, ../images/zuppa_toscana-2176.webp 2176w"
-                sizes="(min-width: 1280px) 1088px, (min-width: 400px) 90vw, calc(100vw - 40px)" fetchpriority="high"
-                decoding="async"
-                alt="A spoonful of zuppa toscana with sausage, potato and kale, lifted from a bowl of cream broth.">
-            <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">Joy</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
+    <main class="slab">
+        <p class="lede">A cream soup with Italian sausage, bacon, potato and spinach. It reheats well, so cook a full pot.</p>
 
-            <ul class="databand">
-                <li><span class="label">Prep</span><b>20 mins</b></li>
-                <li><span class="label">Cook</span><b>55 mins</b></li>
-                <li><span class="label">Total</span><b>1 hr 15 mins</b></li>
-                <li><span class="label">Servings</span><b data-yield-out>6</b></li>
-            </ul>
-
-            <section class="panel">
-                <h2 class="head">Ingredients</h2>
-                <ul class="ingredients" data-yield="6" data-yield-label="Servings">
-                    <li data-qty="1" data-unit="lb" data-ing="sausage">
-                        <label><input type="checkbox"><span class="qty">1 pound</span> bulk mild Italian
-                            sausage</label>
-                    </li>
-                    <li data-qty="1.25" data-unit="tsp" data-noscale data-ing="flakes">
-                        <label><input type="checkbox"><span class="qty">1 ¼ teaspoons</span> crushed red pepper
-                            flakes</label>
-                    </li>
-                    <li data-qty="4" data-unit="slice" data-ing="bacon">
-                        <label><input type="checkbox"><span class="qty">4 slices</span> bacon, cut into ½-inch
-                            pieces</label>
-                    </li>
-                    <li data-qty="1" data-unit="" data-ing="onion">
-                        <label><input type="checkbox"><span class="qty">1</span> large onion<span class="s"
-                                    hidden>s</span>, diced</label>
-                    </li>
-                    <li data-qty="1" data-unit="tbsp" data-ing="garlic">
-                        <label><input type="checkbox"><span class="qty">1 tablespoon</span> minced garlic</label>
-                    </li>
-                    <li data-qty="5" data-unit="can" data-ing="broth">
-                        <label><input type="checkbox"><span class="qty">5 cans</span> chicken broth, 13.75 ounces
-                            each</label>
-                    </li>
-                    <li data-qty="6" data-unit="" data-ing="potato">
-                        <label><input type="checkbox"><span class="qty">6</span> medium potato<span
-                                    class="s">es</span>, thinly sliced</label>
-                    </li>
-                    <li data-qty="1" data-unit="cup" data-ing="cream">
-                        <label><input type="checkbox"><span class="qty">1 cup</span> heavy cream</label>
-                    </li>
-                    <li data-qty="0.25" data-unit="bunch" data-ing="spinach">
-                        <label><input type="checkbox"><span class="qty">¼ bunch</span> fresh spinach, tough stems
-                            removed</label>
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <h2 class="head">Directions</h2>
-                <ol class="steps">
-                    <li data-timer="900">
-                        <div class="step">
-                            <label><input type="checkbox">Heat a Dutch oven over medium-high heat. Add the <b
-                                    data-ing="sausage">sausage</b> and <b data-ing="flakes">pepper flakes</b> and break the
-                                meat up with a spoon as it browns. After 10 to 15 minutes no pink should be left. Lift the
-                                sausage out onto a plate and pour away the fat.</label>
-                        </div>
-                    </li>
-                    <li data-timer="600">
-                        <div class="step">
-                            <label><input type="checkbox">Turn the heat down to medium and fry the <b
-                                    data-ing="bacon">bacon</b> in the same pot for about 10 minutes, until crisp. Pour off
-                                most of the fat, keeping a few spoonfuls in the pot with the bacon. Add the <b
-                                    data-ing="onion">onion</b> and <b data-ing="garlic">garlic</b> and cook for about 5
-                                minutes more, until the onion is soft and see-through.</label>
-                        </div>
-                    </li>
-                    <li data-timer="1200">
-                        <div class="step">
-                            <label><input type="checkbox">Pour in the <b data-ing="broth">broth</b>, turn the heat to high
-                                and bring it to a boil. Add the <b data-ing="potato">potatoes</b> and boil them gently for
-                                about 20 minutes, until a fork slides in easily. Turn the heat down to medium. Stir in the <b
-                                    data-ing="cream">cream</b>, the browned <b data-ing="sausage">sausage</b> and the <b
-                                    data-ing="spinach">spinach</b>, and cook for a few minutes, until the spinach wilts and
-                                the sausage is hot. Serve straight away.</label>
-                        </div>
-                    </li>
-                </ol>
-            </section>
-        </div>
-
-        <section class="notes">
-            <div class="wrap notes-grid">
-                <div>
-                    <h2>Serve with</h2>
-                    <p>Crusty bread for the broth, and a sharp green salad to cut the cream.</p>
-                </div>
-                <div>
-                    <h2>Storing</h2>
-                    <p>Cool it first, then keep it in a shallow airtight container in the fridge for up to three days.
-                        Reheat it thoroughly on the stove or in the microwave.</p>
-                </div>
-                <div>
-                    <h2>Freezing</h2>
-                    <p>It freezes for up to three months. Thaw it in the fridge overnight, then reheat it gently but
-                        thoroughly on the stove.</p>
-                </div>
+        <section aria-label="Ingredients">
+            <p class="portions" data-yield="6" data-noun="serving"><output class="count">6</output> <span>servings</span></p>
+            <div class="controls">
+                <button type="button" data-delta="-1" aria-label="Fewer servings">&minus;</button>
+                <button type="button" data-delta="1" aria-label="More servings">+</button>
+                <button class="quiet" type="button" data-units aria-pressed="false">Metric</button>
+                <button class="quiet" type="button" data-wake aria-pressed="false">Keep screen on</button>
             </div>
+            <p class="note">Seasoning is held at the written amount. Taste as you go.</p>
+            <ul class="ingredients">
+                <li data-qty="1" data-unit="lb" data-ing="sausage">
+                    <label><input type="checkbox"><span><span class="qty"><b>1</b> pound</span> bulk mild Italian sausage</span></label>
+                </li>
+                <li data-qty="1.25" data-unit="tsp" data-noscale data-ing="flakes">
+                    <label><input type="checkbox"><span><span class="qty"><b>1 ¼</b> teaspoons</span> crushed red pepper flakes</span></label>
+                </li>
+                <li data-qty="4" data-unit="slice" data-ing="bacon">
+                    <label><input type="checkbox"><span><span class="qty"><b>4</b> slices</span> bacon, cut into ½-inch pieces</span></label>
+                </li>
+                <li data-qty="1" data-unit="" data-ing="onion">
+                    <label><input type="checkbox"><span><span class="qty"><b>1</b></span> large onion<span class="s" hidden>s</span>, diced</span></label>
+                </li>
+                <li data-qty="1" data-unit="tbsp" data-ing="garlic">
+                    <label><input type="checkbox"><span><span class="qty"><b>1</b> tablespoon</span> minced garlic</span></label>
+                </li>
+                <li data-qty="5" data-unit="can" data-ing="broth">
+                    <label><input type="checkbox"><span><span class="qty"><b>5</b> cans</span> chicken broth, 13.75 ounces each</span></label>
+                </li>
+                <li data-qty="6" data-unit="" data-ing="potato">
+                    <label><input type="checkbox"><span><span class="qty"><b>6</b></span> medium potato<span class="s">es</span>, thinly sliced</span></label>
+                </li>
+                <li data-qty="1" data-unit="cup" data-ing="cream">
+                    <label><input type="checkbox"><span><span class="qty"><b>1</b> cup</span> heavy cream</span></label>
+                </li>
+                <li data-qty="0.25" data-unit="bunch" data-ing="spinach">
+                    <label><input type="checkbox"><span><span class="qty"><b>¼</b> bunch</span> fresh spinach, tough stems removed</span></label>
+                </li>
+            </ul>
         </section>
 
-        <div class="wrap tail">
-            <p class="note">Adapted from &ldquo;Super-Delicious Zuppa Toscana&rdquo; on Allrecipes. The
-                ingredients follow it; the steps are written fresh.</p>
-            <a class="btn" href="../index.html">All recipes</a>
-        </div>
-    </main>
+        <section>
+            <h2>Directions</h2>
+            <dl class="times">
+                <div><dt>Prep</dt><dd>20 mins</dd></div>
+                <div><dt>Cook</dt><dd>55 mins</dd></div>
+                <div><dt>Total</dt><dd>1 hr 15 mins</dd></div>
+            </dl>
+            <ol class="path">
+                <li data-timer="900" data-minutes="15">
+                    <label><input type="checkbox"><span>Heat a Dutch oven over medium-high heat. Add the <b data-ing="sausage">sausage</b> and <b
+                        data-ing="flakes">pepper flakes</b> and break the meat up with a spoon as it browns. After 10 to 15
+                        minutes no pink should be left. Lift the sausage out onto a plate and pour away the fat.</span></label>
+                </li>
+                <li data-timer="600" data-minutes="15">
+                    <label><input type="checkbox"><span>Turn the heat down to medium and fry the <b data-ing="bacon">bacon</b> in the same pot for about 10
+                        minutes, until crisp. Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add
+                        the <b data-ing="onion">onion</b> and <b data-ing="garlic">garlic</b> and cook for about 5 minutes more,
+                        until the onion is soft and see-through.</span></label>
+                </li>
+                <li data-timer="1200" data-minutes="20">
+                    <label><input type="checkbox"><span>Pour in the <b data-ing="broth">broth</b>, turn the heat to high and bring it to a boil. Add the <b
+                        data-ing="potato">potatoes</b> and boil them gently for about 20 minutes, until a fork slides in easily.
+                        Turn the heat down to medium. Stir in the <b data-ing="cream">cream</b>, the browned <b
+                        data-ing="sausage">sausage</b> and the <b data-ing="spinach">spinach</b>, and cook for a few minutes,
+                        until the spinach wilts and the sausage is hot. Serve straight away.</span></label>
+                </li>
+            </ol>
+        </section>
 
-    <footer class="colophon">
-        <div class="wrap">
-            <p class="colophon-mark">Cook Book Chronicles</p>
-            <p class="colophon-by">Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a></p>
-        </div>
-    </footer>
+        <section class="notes" aria-label="Notes">
+            <h2>Serve with</h2>
+            <p>Crusty bread for the broth, and a sharp green salad to cut the cream.</p>
+            <h2>Storing</h2>
+            <p>Cool it first, then keep it in a shallow airtight container in the fridge for up to three days. Reheat it thoroughly on the stove or in the microwave.</p>
+            <h2>Freezing</h2>
+            <p>It freezes for up to three months. Thaw it in the fridge overnight, then reheat it gently but thoroughly on the stove.</p>
+        </section>
+
+        <a class="next next--board" href="futomaki_sushi.html">
+            <span>Futomaki Sushi</span>
+            <img class="dish" src="../images/board-1100.webp" width="1800" height="2159"
+            srcset="../images/board-640.webp 640w, ../images/board-1100.webp 1100w, ../images/board-1800.webp 1800w"
+            sizes="(min-width: 900px) 34vw, 70vw" loading="lazy" alt="">
+        </a>
+
+        <footer>
+            <p>Adapted from &ldquo;Super-Delicious Zuppa Toscana&rdquo; on Allrecipes. The ingredients follow it; the steps are written fresh.</p>
+            <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">Joy</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, background removed.</p>
+            <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>.</p>
+        </footer>
+    </main>
 </body>
 
 </html>

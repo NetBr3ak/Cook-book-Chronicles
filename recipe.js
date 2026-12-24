@@ -1,15 +1,13 @@
 /* Stove-side controls. Progressive enhancement: every page reads correctly without this file. */
 
 (() => {
-    const list = document.querySelector(".ingredients[data-yield]");
-    if (!list) return;
-
-    const items = [...list.querySelectorAll("li[data-qty]")];
-    const base = Number(list.dataset.yield);
-    const noun = list.dataset.yieldNoun;
-    const unitLabel = list.dataset.yieldLabel;
-    const yieldOut = document.querySelector("[data-yield-out]");
-    const seasoned = list.querySelector("[data-noscale]");
+    const table = document.querySelector(".table");
+    const portions = document.querySelector(".portions");
+    const count = portions.querySelector("output");
+    const unitWord = portions.querySelector("span");
+    const items = [...document.querySelectorAll("[data-qty]")];
+    const base = Number(portions.dataset.yield);
+    const noun = portions.dataset.noun;
 
     // Keep a cooking session in this tab, not in a permanent cross-tab profile.
     const prefix = `cook:${location.pathname}:`;
@@ -28,72 +26,57 @@
         if (event.persisted) restorers.forEach((restore) => restore());
     });
 
+    const breathe = () => dispatchEvent(new Event("breath"));
     const boxes = [...document.querySelectorAll("main input[type=checkbox]")].map((input) => {
         // The original label survives reordering; changed instructions start unchecked.
         const key = `check:${input.labels[0].textContent.trim().replace(/\s+/g, " ")}`;
-        input.addEventListener("change", () => save(key, input.checked ? "1" : null));
+        input.addEventListener("change", () => {
+            save(key, input.checked ? "1" : null);
+            if (input.checked) breathe();
+        });
         return { input, key };
     });
 
     let servings = base;
     let useMetric = false;
+    let ready = false;
 
     /* ---- Servings and units ------------------------------------------- */
 
-    const bar = document.createElement("div");
-    bar.className = "cookbar";
-    bar.innerHTML = `
-        <div class="cookbar-group">
-            <span class="label">${unitLabel}</span>
-            <button class="ctl ctl--step" type="button" data-delta="-1"
-                aria-label="Fewer ${unitLabel.toLowerCase()}">&minus;</button>
-            <output class="cookbar-out" aria-live="polite"></output>
-            <button class="ctl ctl--step" type="button" data-delta="1"
-                aria-label="More ${unitLabel.toLowerCase()}">+</button>
-        </div>
-        <div class="cookbar-group">
-            <span class="label">Units</span>
-            <button class="ctl" type="button" data-units aria-pressed="false">Metric</button>
-        </div>`;
-    list.before(bar);
-
-    const servingsOut = bar.querySelector(".cookbar-out");
-
-    let note = null;
-    if (seasoned) {
-        note = document.createElement("p");
-        note.className = "note";
-        note.hidden = true;
-        note.textContent = "Seasoning is held at the written amount. Taste as you go.";
-        bar.after(note);
-    }
+    const bar = document.querySelector(".controls");
+    const note = document.querySelector(".note");
 
     const render = () => {
         const factor = servings / base;
         for (const li of items) {
-            const unit = li.dataset.unit;
+            const { unit } = li.dataset;
             const qty = Number(li.dataset.qty) * (li.hasAttribute("data-noscale") ? 1 : factor);
-            li.querySelector(".qty").textContent =
-                (useMetric && QTY.metric(unit, qty)) || QTY.label(unit, qty);
+            const text = (useMetric && QTY.metric(unit, qty)) || QTY.label(unit, qty);
+            const out = li.querySelector(".qty");
+            if (out.textContent !== text) {
+                const [, number, word] = /^([\d.,\s¼½¾⁄]*[\d¼½¾])(.*)$/.exec(text);
+                const strong = document.createElement("b");
+                strong.textContent = number;
+                out.replaceChildren(strong, word);
+                if (ready) strong.className = "fresh";
+            }
             // Counted things carry their own plural ending: one avocado, two avocados.
             for (const s of li.querySelectorAll(".s")) s.hidden = qty <= 1;
         }
-        servingsOut.value = String(servings);
+        count.value = String(servings);
+        unitWord.textContent = servings === 1 ? noun : `${noun}s`;
+        // The dish on the table grows with the logarithm, so 1 and 24 both fit.
+        table.style.setProperty("--grow", (Math.log(servings / base) * .13 + 1).toFixed(3));
         for (const button of bar.querySelectorAll("[data-delta]")) {
             const next = servings + Number(button.dataset.delta);
             button.setAttribute("aria-disabled", String(next < 1 || next > 24));
         }
-        if (yieldOut) {
-            yieldOut.textContent = noun
-                ? `${servings} ${servings === 1 ? noun : `${noun}s`}`
-                : String(servings);
-        }
-        if (note) note.hidden = servings === base;
+        note.classList.toggle("is-on", servings !== base);
     };
 
     /* ---- Screen wake lock: released whenever the tab hides ------------- */
 
-    let wakeBtn = null;
+    const wakeBtn = bar.querySelector("[data-wake]");
     let lock = null;
     let wantWake = false;
     let wakeRequest = 0;
@@ -130,13 +113,8 @@
         }
     };
 
-    if ("wakeLock" in navigator) {
-        const group = document.createElement("div");
-        group.className = "cookbar-group";
-        group.innerHTML =
-            `<button class="ctl" type="button" data-wake aria-pressed="false">Keep screen on</button>`;
-        bar.append(group);
-        wakeBtn = group.querySelector("button");
+    wakeBtn.hidden = !("wakeLock" in navigator);
+    if (!wakeBtn.hidden) {
         document.addEventListener("visibilitychange", () => {
             if (wantWake && !lock && document.visibilityState === "visible") setWake(true);
         });
@@ -148,6 +126,7 @@
         if (btn.dataset.delta) {
             servings = Math.min(24, Math.max(1, servings + Number(btn.dataset.delta)));
             save("servings", String(servings));
+            breathe();
             render();
         } else if ("units" in btn.dataset) {
             useMetric = !useMetric;
@@ -172,6 +151,7 @@
         render();
     };
     restoreRecipe();
+    ready = true;
     restorers.push(restoreRecipe);
 
     /* ---- Per-step timers ---------------------------------------------- */
@@ -197,7 +177,9 @@
         setTimeout(() => ac.close(), 1400);
     };
 
-    for (const li of document.querySelectorAll(".steps li[data-timer]")) {
+    const running = new Set();
+
+    for (const li of document.querySelectorAll(".path li[data-timer]")) {
         const total = Number(li.dataset.timer);
         const step = [...li.parentElement.children].indexOf(li) + 1;
         const key = `timer:${total}:${li.querySelector("label").textContent.trim().replace(/\s+/g, " ")}`;
@@ -206,64 +188,65 @@
         box.setAttribute("role", "group");
         box.setAttribute("aria-label", `Step ${step} timer`);
         box.innerHTML =
-            `<button class="ctl" type="button"></button><span><output aria-live="off"></output><span role="status"></span></span><button class="ctl" type="button" hidden>Reset</button><progress aria-label="Step ${step} elapsed time" max="${total}" value="0" hidden></progress>`;
-        li.querySelector(".step").append(box);
+            `<output aria-live="off"></output><button type="button"></button><button class="quiet" type="button" hidden>Reset</button><span role="status"></span>`;
+        li.prepend(box);
 
-        const btn = box.querySelector("button");
-        const reset = box.querySelector("button[hidden]");
-        const progress = box.querySelector("progress");
+        const [btn, reset] = box.querySelectorAll("button");
         const out = box.querySelector("output");
         const message = box.querySelector("[role=status]");
         let id = null;
         let deadline = 0;
         let paused = 0;
 
+        // The stones of the path are minutes; the walked ones turn red.
+        const show = (left) => {
+            out.value = mmss(left);
+            li.style.setProperty("--walked", (total - left) / 60);
+        };
+
+        const state = (label, on = false) => {
+            btn.textContent = label;
+            reset.hidden = label === "Start";
+            if (on) running.add(li);
+            else running.delete(li);
+            table.classList.toggle("is-hot", running.size > 0);
+        };
+
         const idle = () => {
             clearInterval(id);
             id = null;
             paused = 0;
-            reset.hidden = progress.hidden = true;
-            btn.textContent = `Start ${mmss(total)}`;
-            out.value = "";
             message.textContent = "";
-            box.classList.remove("is-done");
+            show(total);
+            state("Start");
         };
 
         const finish = () => {
             idle();
-            box.classList.add("is-done");
-            reset.hidden = progress.hidden = false;
-            progress.value = total;
+            show(0);
+            state("Again");
             message.textContent = `Step ${step}: time is up`;
         };
 
         const tick = () => {
             const left = Math.ceil((deadline - Date.now()) / 1000);
-            if (left > 0) {
-                out.value = mmss(left);
-                progress.value = total - left;
-                return;
-            }
+            if (left > 0) return show(left);
             finish();
             try { beep(); } catch { /* Audio may be unavailable. */ }
         };
 
         const start = () => {
-            box.classList.remove("is-done");
             message.textContent = "";
-            btn.textContent = "Pause";
-            reset.hidden = progress.hidden = false;
+            state("Pause", true);
             id = setInterval(tick, 250);
             tick();
         };
 
         const pause = (ms) => {
             idle();
-            reset.hidden = progress.hidden = false;
             paused = ms;
-            out.value = mmss(Math.ceil(ms / 1000));
-            progress.value = total - ms / 1000;
-            btn.textContent = "Resume";
+            show(Math.ceil(ms / 1000));
+            state("Resume");
         };
 
         reset.addEventListener("click", () => {
