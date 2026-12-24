@@ -65,13 +65,10 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
 /* The only steam the sushi has: while its rice cooks. */
 .is-hot { --heat: 1; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.dish { position: absolute; width: var(--d); aspect-ratio: 1; transition: scale .48s var(--out); }
-.dish img { position: absolute; width: 100%; height: 100%; transition: scale .48s var(--out); }
+.dish { position: relative; width: var(--d); aspect-ratio: 1; transition: scale .48s var(--out); }
+.dish img { position: absolute; width: 100%; height: 100%; }
 /* The only shadow: where the dish meets the table. */
 .dish::before { content: ""; position: absolute; inset: 1% -2.5% -3% .5%; background: radial-gradient(closest-side, #1a0f08b3 82%, #1a0f0833 92%, #0000); }
-/* The soup climbs the wall of the bowl with the logarithm of the servings, so 1 and 24 both fit. */
-.soup .dish img + img { scale: calc(.52 + .36 * log(var(--servings), 24)); }
-.recipe > .table .dish { scale: calc(.76 + .24 * log(var(--servings), 24)); }
 
 /* The list */
 .home .bar { position: absolute; inset: 0 0 auto; z-index: 2; }
@@ -84,7 +81,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
 .home .table:first-child { min-height: calc(100svh - var(--peek)); padding-top: calc(var(--bar) + 1rem); }
 .home :is(h2, .dish) { grid-column: 1 / -1; }
 .home p { line-height: 1.4; }
-.home .dish { position: relative; place-self: center; }
+.home .dish { place-self: center; }
 .home .go { justify-self: end; }
 :is(.home, .next) .go::after { content: ""; position: absolute; inset: 0; }
 footer { color: var(--soft); font-size: .9375rem; }
@@ -94,9 +91,9 @@ footer p + p { margin-top: .5rem; }
 /* A recipe */
 .recipe .bar { position: sticky; top: 0; z-index: 3; background: var(--table); }
 .recipe > .table { --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh); --d: min(100vw - 2 * var(--edge), 60svh); overflow: clip; padding: 1rem var(--edge) 1.5rem; }
-.recipe > .table .dish { position: relative; margin: 1rem auto 0; }
 .recipe > .table h1 { view-transition-name: name; }
-.recipe > .table .dish { view-transition-name: dish; }
+/* A logarithm, so 1 and 24 servings both fit. */
+.recipe > .table .dish { margin: 1rem auto 0; view-transition-name: dish; scale: calc(.76 + .24 * log(var(--servings), 24)); }
 .slab { --side: var(--edge); background: var(--slab); padding: 0 var(--side) var(--edge); view-transition-name: slab; position: relative; }
 .slab > * { max-width: 44rem; }
 .lede { padding: 2.5rem 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
@@ -157,7 +154,6 @@ input:checked { background: var(--red); border-color: var(--red); }
     margin: 7rem calc(var(--side) * -1) 3rem; padding: 2rem var(--side); background: var(--table);
 }
 .slab .next h2 { font-size: var(--size); width: min-content; margin: 0; overflow-wrap: normal; }
-.next .dish { position: relative; }
 .next .go { z-index: 1; justify-self: start; }
 
 @media (orientation: landscape) and (min-width: 600px) {

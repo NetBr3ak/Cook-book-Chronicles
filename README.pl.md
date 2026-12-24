@@ -7,7 +7,7 @@ Bez kroku budowania (build) i bez zależności.
 
 Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 
-<img src="docs/screenshot.webp" width="640" alt="Strona zuppa toscana przy szerokości 1280 px: okrągła miska zupy widziana z góry pod tytułem, mniej pełna niż zwykle, a obok bardzo duża cyfra 3 i lista składników przeliczona na 3 porcje w jednostkach metrycznych.">
+<img src="docs/screenshot.webp" width="640" alt="Strona zuppa toscana przy szerokości 1280 px: okrągłe zdjęcie zupy z pełną łyżką pod tytułem, trochę mniejsze niż zwykle, a obok bardzo duża cyfra 3 i lista składników przeliczona na 3 porcje w jednostkach metrycznych.">
 
 ## Spis treści
 
@@ -27,8 +27,8 @@ Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 - Możesz odhaczać składniki i kroki w trakcie gotowania.
 - Każdy czas podany w kroku ma własny minutnik i własną ścieżkę, na której jeden kamień oznacza jedną minutę. Możesz go
   włączyć, wstrzymać i wyzerować, a kamienie, które już minęły, robią się czerwone. Odświeżenie karty zachowuje stan odliczania.
-- Danie rośnie i maleje razem z liczbą porcji, a im więcej zupy, tym wyżej sięga w misce. Zupa paruje.
-  Sushi jest zimne, więc paruje tylko wtedy, gdy działa minutnik ryżu.
+- Danie trochę rośnie i maleje razem z liczbą porcji. Zupa paruje. Sushi jest zimne, więc paruje tylko wtedy,
+  gdy działa minutnik ryżu.
 - Możesz nie pozwolić ekranowi zgasnąć, jeśli przeglądarka to obsługuje.
 - Wskaż składnik kursorem albo ustaw na nim fokus, żeby zobaczyć, gdzie występuje w krokach.
 - Możesz wybrać jasny albo ciemny stół i zatrzymać cały ruch. Dopóki nie wybierzesz, strona trzyma się ustawień systemu.
@@ -70,7 +70,7 @@ Pliki `styles.css`, `quantities.js` i `recipe.js` mają łączny limit 10 KiB po
 - Zuppa Toscana powstała na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes. Składniki są te same,
   kroki napisano od nowa, a obok szpinaku można użyć jarmużu. Przepis na futomaki nie ma jednego źródła.
 - Zdjęcia, oba na licencji [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Oba są zmienione.
-  Zupa jest pokazana z góry i bez łyżki, część kawałków się powtarza, żeby wypełnić okrąg, a miska wokół niej jest narysowana.
+  Zupa jest przycięta do okręgu, trochę rozjaśniona i wyostrzona.
   Rolka jest wycięta i zaokrąglona, jej zasłonięty dół wypełnia ryż z tego samego plastra, a wodorost wokół jest narysowany.
   Obrazki do udostępniania (`images/og-*.jpg`) pokazują zmienione zdjęcia:
   - Zuppa toscana: [Zuppa Tosacana](https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg), fot. Joy.

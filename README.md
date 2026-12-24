@@ -7,7 +7,7 @@ No build step and no dependencies.
 
 Live site: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 
-<img src="docs/screenshot.webp" width="640" alt="The zuppa toscana page at 1280 px: a round bowl of soup seen from above under the title, less full than usual, and beside it a very large 3 with the ingredient list scaled to 3 servings in metric units.">
+<img src="docs/screenshot.webp" width="640" alt="The zuppa toscana page at 1280 px: a round picture of the soup with a full spoon under the title, a little smaller than usual, and beside it a very large 3 with the ingredient list scaled to 3 servings in metric units.">
 
 ## Contents
 
@@ -27,8 +27,8 @@ Live site: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 - Tick off ingredients and steps as you cook.
 - Every time that a step states has its own timer and its own path with one stone per minute. Start, pause or reset it,
   and the stones that have passed turn red. Timers keep their state when you reload the tab.
-- The dish grows and shrinks with the number of servings, and more soup rises higher in the bowl. The soup steams.
-  The sushi is cold, so it steams only while the timer of its rice runs.
+- The dish grows and shrinks a little with the number of servings. The soup steams. The sushi is cold, so it steams only
+  while the timer of its rice runs.
 - Keep the screen awake while you cook, where the browser supports it.
 - Point at an ingredient, or move focus to it, to see where it is used in the directions.
 - Switch between a light and a dark table, and stop all motion. Both follow the system settings until you choose.
@@ -70,8 +70,7 @@ GitHub Actions runs the same command on Node.js 26 for every push and pull reque
 - Zuppa Toscana is adapted from "Super-Delicious Zuppa Toscana" on Allrecipes. The ingredients follow it; the
   steps are written fresh, and kale is offered beside the spinach. The futomaki recipe follows no single published source.
 - Photographs, both under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Both are changed.
-  The soup is turned to a view from above without its spoon, some pieces are repeated to fill the circle, and the bowl
-  around it is drawn. The roll is cut out and made round, its hidden lower edge is filled with rice from the same slice,
+  The soup is cropped to a circle, a little lighter and sharper. The roll is cut out and made round, its hidden lower edge is filled with rice from the same slice,
   and the seaweed around it is drawn. The share images (`images/og-*.jpg`) show the changed pictures:
   - Zuppa toscana: [Zuppa Tosacana](https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg) by Joy.
   - Futomaki: [Futomaki (half order)](https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg)
