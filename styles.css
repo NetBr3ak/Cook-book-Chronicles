@@ -90,10 +90,10 @@ footer p + p { margin-top: .5rem; }
 
 /* A recipe */
 .recipe .bar { position: sticky; top: 0; z-index: 3; background: var(--table); }
-.recipe > .table { --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh); --d: min(100vw - 2 * var(--edge), 60svh); overflow: clip; padding: 1rem var(--edge) 1.5rem; }
-.recipe > .table h1 { view-transition-name: name; }
+.recipe .table { --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh); --d: min(100vw - 2 * var(--edge), 60svh); overflow: clip; padding: 1rem var(--edge) 1.5rem; }
+.recipe h1 { view-transition-name: name; }
 /* A logarithm, so 1 and 24 servings both fit. */
-.recipe > .table .dish { margin: 1rem auto 0; view-transition-name: dish; scale: calc(.76 + .24 * log(var(--servings), 24)); }
+.recipe .table .dish { margin: 1rem auto 0; view-transition-name: dish; scale: calc(.76 + .24 * log(var(--servings), 24)); }
 .slab { --side: var(--edge); background: var(--slab); padding: 0 var(--side) var(--edge); view-transition-name: slab; position: relative; }
 .slab > * { max-width: 44rem; }
 .lede { padding: 2.5rem 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
@@ -170,13 +170,12 @@ input:checked { background: var(--red); border-color: var(--red); }
     .home footer { display: flex; flex-wrap: wrap; gap: 0 2rem; justify-content: space-between; }
     .home footer p { margin: 0; }
 
-    .recipe { display: grid; grid-template-columns: 46vw minmax(0, 1fr); }
-    .recipe .bar { grid-column: 1 / -1; }
-    .recipe > .table {
+    .recipe main { display: grid; grid-template-columns: 46vw minmax(0, 1fr); }
+    .recipe .table {
         --size: min((46vw - 2 * var(--edge)) * var(--fit), 13svh); --d: min(46vw - 2 * var(--edge), 100svh - var(--bar) - 1.9 * var(--size) - 3.5rem);
         position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: grid; grid: auto 1fr / 1fr;
     }
-    .recipe > .table .dish { margin: 0; place-self: center; }
+    .recipe .table .dish { margin: 0; place-self: center; }
     .slab { --side: clamp(1.25rem, 5vw, 6rem); padding-bottom: 3rem; }
     .slab > .next { --d: min(26vw, 28rem); --size: min((54vw - 2 * var(--side) - var(--d) - 2rem) * var(--fit), 7rem); grid: auto 1fr / 1fr auto; }
     .next .dish { grid-area: 1 / 2 / 3; }
@@ -229,8 +228,8 @@ input:checked { background: var(--red); border-color: var(--red); }
 @media print {
     :root { color-scheme: light; }
     body { background: none; }
-    .recipe { display: block; }
-    .recipe > .table { position: static; height: auto; background: none; --size: 3rem; padding: 0; }
+    .recipe main { display: block; }
+    .recipe .table { position: static; height: auto; background: none; --size: 3rem; padding: 0; }
     .table > :is(h1, h2) { width: auto; }
     .dish, canvas, .bar, .controls, .timer, .note, .next, .go, input { display: none !important; }
     .slab { padding: 0; }
