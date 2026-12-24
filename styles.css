@@ -3,7 +3,6 @@
 
 :root {
     color-scheme: light dark;
-    --table: light-dark(#e9e3d6, #0a0807);
     --slab: light-dark(#faf8f3, #161110);
     --ink: light-dark(#17110f, #f4eee4);
     --soft: light-dark(#5d534b, #b5a99c);
@@ -11,84 +10,96 @@
     --stone: light-dark(#8f8375, #7a6b61);
     --red: light-dark(#ae2116, #d33527);
     --hover: light-dark(#ae2116, #f26a58);
-    --steam: .6 .57 .53;
-    --fog: light-dark(#fffdf8, #8b8379);
     --out: cubic-bezier(.16, 1, .3, 1);
     --calm: cubic-bezier(.65, 0, .35, 1);
-    --edge: clamp(1.25rem, 3.4vw, 4rem);
-    font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif;
-    background: var(--table);
+    --edge: 1.25rem;
+    --bar: 3.25rem;
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--bar) + 1rem);
 }
 [data-theme=light] { color-scheme: light; }
-[data-theme=dark] { color-scheme: dark; --steam: .9 .87 .83; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --steam: .9 .87 .83; } }
+[data-theme=dark] { color-scheme: dark; }
+body, .soup { --table: light-dark(#d9d2c2, #0a0807); --fit: .27; --servings: 6; --heat: .8; --light: .22; }
+[data-theme=dark] body { --light: .07; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) body { --light: .07; } }
+.roll { --table: light-dark(#c9bda6, #1c0f0c); --fit: .228; --servings: 4; --heat: 0; }
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--table); font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif; }
 [hidden] { display: none !important; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--hover); }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
-h1, h2, .count, .qty b, .timer output, .next { font-family: Bodoni, Didot, serif; font-weight: 400; line-height: .95; letter-spacing: -.025em; }
+h1, h2, .count, .qty b, .timer output { font-family: Bodoni, Didot, serif; font-weight: 400; line-height: .95; letter-spacing: -.025em; }
 
-button {
-    font: 500 1rem/1 Archivo, system-ui, sans-serif; color: #fff; background: var(--red); border: 0;
+/* A red block. The pointer fills it with the bowl: a flat rim above, a round below. */
+button, .go {
+    font: 500 1rem/1 Archivo, system-ui, sans-serif; color: #fff; border: 0; text-decoration: none;
+    background: var(--red) radial-gradient(farthest-side at 50% 0, #6e120b 98%, #0000) 50% 0 / 0 0 no-repeat;
     min-height: 3rem; padding: 0 1.25rem; cursor: pointer; touch-action: manipulation; transition: background .28s, color .28s, translate .16s;
 }
-button:active { translate: 0 1px; }
+.go { display: grid; place-items: center; min-height: 3.5rem; padding: 0 min(1.75rem, 5vw); text-align: center; font-size: 1.125rem; }
+button:active, .go:active { translate: 0 1px; }
+button:hover, .go:hover { color: #fff; background-size: 160% 300%; }
 .quiet { background: none; color: var(--ink); box-shadow: inset 0 -1px var(--stone); padding: 0 .25rem; }
 .quiet:hover { color: var(--hover); }
 .quiet[aria-pressed=true] { box-shadow: inset 0 -3px var(--red); }
-[aria-disabled=true] { background: var(--stone); cursor: default; }
+[aria-disabled=true] { background: var(--stone) !important; cursor: default; }
 
-/* The table: a dish, steam, a name. */
-.table { position: relative; height: 100svh; min-height: 24rem; overflow: clip; background: var(--table); --heat: .8; }
-.table--board { --heat: .3; }
-.table.is-hot { --heat: 1; }
-.dish { position: absolute; height: auto; max-width: none; }
-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.table > :is(h1, h2, p, .bar) { position: relative; z-index: 1; }
-
-.bar { display: flex; align-items: center; gap: .25rem; height: 4.5rem; padding: 0 var(--edge); }
+.bar { display: flex; align-items: center; gap: .25rem; height: var(--bar); padding: 0 var(--edge); view-transition-name: bar; }
 .bar > :first-child { margin-right: auto; min-width: 0; font: 500 1rem/1 Archivo, system-ui, sans-serif; letter-spacing: 0; text-decoration: none; }
-a:is(.bar > *) { padding: 1rem 0; }
+.bar > a { padding: 1rem 0; }
 .bar button { flex: none; background: none; color: var(--ink); width: min(2.75rem, 13vw); min-height: 2.75rem; padding: min(.625rem, 2.5vw); }
-.bar button:last-child { margin-right: -.625rem; }
+.bar button:last-child { margin-right: max(-.625rem, -2.5vw); }
 .bar button:hover { color: var(--hover); }
 svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
 [aria-pressed=true] .bowl { fill: currentColor; }
 [aria-pressed=true] .off, [aria-pressed=false] .on { display: none; }
 
-/* The list: two tables, one laid over the other. */
-.home .bar { position: absolute; inset: 0 0 auto; z-index: 2; }
-.home .table { position: sticky; top: 0; padding: 4.5rem var(--edge) 0; }
-.table { --lines: .95; --size: calc((100vw - 2 * var(--edge)) * var(--fit)); }
-.table > :is(h1, h2) { font-size: var(--size); }
-.table--bowl { --fit: .151; --fit-column: .272; }
-.table--board { --fit: .143; --fit-column: .23; }
-.home h2 a { text-decoration: none; }
-.home h2 a:hover { color: inherit; }
-.home .down { position: absolute; z-index: 1; right: var(--edge); top: calc(4.5rem + var(--lines) * var(--size) + .5rem); padding: .75rem 0; }
-.home h2 a::after { content: ""; position: absolute; inset: -20rem -100vw -200vh; }
-.home .table p { margin-top: 1.25rem; }
-.home .dish { transition: scale .9s var(--out); transform-origin: 50% 30%; }
-.home .table:hover .dish { scale: 1.015; }
-.home .table--bowl .dish { width: 100vw; left: 0; top: max(36svh, 4.5rem + 1.45 * var(--size)); }
-.home .table--board .dish { width: 52vw; left: 0; top: max(33svh, 4.5rem + 1.1 * var(--size)); }
-.home .table--board p { margin-left: 52vw; }
+.table { position: relative; background: var(--table); }
+.table > :is(h1, h2, p) { position: relative; }
+.table > :is(h1, h2, p, .go) { z-index: 1; }
+.table > :is(h1, h2) { font-size: var(--size); width: min-content; }
+/* The only steam the sushi has: while its rice cooks. */
+.is-hot { --heat: 1; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dish { position: absolute; width: var(--d); aspect-ratio: 1; transition: scale .48s var(--out); }
+.dish img { position: absolute; width: 100%; height: 100%; transition: scale .48s var(--out); }
+/* The only shadow: where the dish meets the table. */
+.dish::before { content: ""; position: absolute; inset: 1% -2.5% -3% .5%; background: radial-gradient(closest-side, #1a0f08b3 82%, #1a0f0833 92%, #0000); }
+/* The soup climbs the wall of the bowl with the logarithm of the servings, so 1 and 24 both fit. */
+.soup .dish img + img { scale: calc(.52 + .36 * log(var(--servings), 24)); }
+.recipe > .table .dish { scale: calc(.76 + .24 * log(var(--servings), 24)); }
 
-/* A recipe: the table stays, the sheet moves. */
-.recipe .table { --size: min((46vw - 2 * var(--edge)) * var(--fit-column), 21svh); --top: 4.5rem + 2 * var(--size); }
-.recipe h1 { padding: 0 var(--edge); }
-header > .dish { transform-origin: 50% 0; scale: var(--grow, 1); transition: scale .48s var(--out); view-transition-name: dish; }
-.recipe .table--bowl .dish { width: max(132%, 74svh); left: 50%; translate: -50%; top: max(48svh, var(--top)); }
-.recipe .table--board .dish { width: max(88%, 58svh); left: 0; top: max(44svh, var(--top)); transform-origin: 0 0; }
+/* The list */
+.home .bar { position: absolute; inset: 0 0 auto; z-index: 2; }
+.home .table {
+    --peek: clamp(3rem, 10svh, 5.5rem); --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh);
+    --d: max(60vw, min(100vw - 2 * var(--edge), 100svh - var(--bar) - var(--peek) - 1.9 * var(--size) - 7rem));
+    display: grid; grid: auto auto 1fr / auto auto; align-content: start; align-items: end; gap: 1rem;
+    min-height: 100svh; padding: 1.5rem var(--edge); overflow: clip;
+}
+.home .table:first-child { min-height: calc(100svh - var(--peek)); padding-top: calc(var(--bar) + 1rem); }
+.home :is(h2, .dish) { grid-column: 1 / -1; }
+.home p { line-height: 1.4; }
+.home .dish { position: relative; place-self: center; }
+.home .go { justify-self: end; }
+:is(.home, .next) .go::after { content: ""; position: absolute; inset: 0; }
+footer { color: var(--soft); font-size: .9375rem; }
+footer p + p { margin-top: .5rem; }
+.home footer { position: relative; background: var(--slab); padding: 1rem var(--edge); }
+
+/* A recipe */
+.recipe .bar { position: sticky; top: 0; z-index: 3; background: var(--table); }
+.recipe > .table { --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh); --d: min(100vw - 2 * var(--edge), 60svh); overflow: clip; padding: 1rem var(--edge) 1.5rem; }
+.recipe > .table .dish { position: relative; margin: 1rem auto 0; }
+.recipe > .table h1 { view-transition-name: name; }
+.recipe > .table .dish { view-transition-name: dish; }
 .slab { --side: var(--edge); background: var(--slab); padding: 0 var(--side) var(--edge); view-transition-name: slab; position: relative; }
 .slab > * { max-width: 44rem; }
-.lede { padding: var(--edge) 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+.lede { padding: 2.5rem 0; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
 
 .portions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; padding-top: 2.5rem; }
 .count { font-size: clamp(12rem, 22vw, 20rem); line-height: .74; letter-spacing: -.05em; font-feature-settings: "tnum" 0; }
@@ -118,95 +129,123 @@ input:checked { background: var(--red); border-color: var(--red); }
 .times { display: flex; flex-wrap: wrap; gap: .5rem 3rem; margin-bottom: 4rem; }
 .times dt { color: var(--soft); }
 
-/* The path: every stone is a minute. */
+/* The path: every stone is a minute, every leg has its own clock. */
 .path { --u: 1.25rem; --in: 4rem; --digits: 6rem; }
-[data-js] [data-timer]:not(:has(.timer)) { padding-top: calc(.8 * var(--digits) + 1.5rem); }
-.path li { position: relative; padding: 0 0 4rem var(--in); min-height: calc(var(--m, 0) * var(--u) + 4rem); }
-.path li::before, .path li::after {
+.leg { position: relative; padding-left: var(--in); min-height: calc(var(--m, 0) * var(--u)); margin-bottom: 2.5rem; }
+.path li { padding-bottom: 1.5rem; }
+.leg::before, .leg::after {
     content: ""; position: absolute; left: 0; top: 0; width: min(1.5rem, 8vw); height: calc(var(--m) * var(--u));
     background: repeating-linear-gradient(var(--c) 0 calc(var(--u) - 5px), transparent 0 var(--u)); --c: var(--stone);
 }
-.path li::after { --c: var(--red); height: calc(var(--walked, 0) * var(--u)); }
-.path li:not([data-minutes])::before { width: 1px; left: .75rem; height: 100%; background: var(--stone); }
-[data-minutes="15"] { --m: 15; }
-[data-minutes="20"] { --m: 20; }
+.leg::after { --c: var(--red); height: calc(var(--walked, 0) * var(--u)); }
+.leg:not([data-timer])::before { width: 1px; left: .75rem; height: 100%; background: var(--stone); }
+[data-timer="300"] { --m: 5; }
+[data-timer="600"] { --m: 10; }
+[data-timer="900"] { --m: 15; }
+[data-timer="1200"] { --m: 20; }
 .path label { padding: 0; }
 .path b { font-weight: 600; }
-.timer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-bottom: 1.5rem; }
+[data-js] [data-timer]:not(:has(.timer)) { padding-top: calc(.8 * var(--digits) + 1.5rem); }
+.timer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-bottom: 1.5rem; }
 .timer output { font-size: var(--digits); letter-spacing: 0; line-height: .8; font-feature-settings: "tnum"; min-width: 2.65em; }
 
 .slab .notes h2 { font-size: min(2.5rem, 15vw); margin: 3rem 0 .75rem; }
-.slab > .next { display: block; position: relative; overflow: clip; max-width: none; height: 28rem; margin: 7rem calc(var(--side) * -1) 3rem; padding: 2rem var(--side); background: var(--table); font-size: clamp(3.5rem, 7vw, 6.5rem); text-decoration: none; }
-.next span { display: block; width: min-content; position: relative; z-index: 1; }
-.next:hover { color: inherit; }
-.next .dish { transition: scale .9s var(--out); scale: 1; view-transition-name: none; }
-.next:hover .dish { scale: 1.03; }
-.next--bowl .dish { width: 100%; left: 0; top: 11rem; }
-.next--board .dish { width: 62%; left: 0; top: 12rem; }
-footer { color: var(--soft); font-size: .9375rem; }
-footer p + p { margin-top: .5rem; }
-.home footer { background: var(--slab); padding: var(--edge); }
 
-@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
-    .recipe { display: grid; grid-template-columns: 46vw minmax(0, 1fr); }
-    .recipe .table { position: sticky; top: 0; }
-    .slab { --side: clamp(2.5rem, 5vw, 6rem); padding-bottom: 3rem; }
-    .home .bar { position: fixed; }
-    .home footer { position: relative; height: 10rem; margin: -10rem 0 0 52vw; background: none; padding: 0 var(--edge); }
+.slab > .next {
+    --size: min((100vw - 2 * var(--edge)) * var(--fit), 6rem); --d: min(100%, 24rem);
+    position: relative; display: grid; gap: 1.5rem; max-width: none; overflow: clip;
+    margin: 7rem calc(var(--side) * -1) 3rem; padding: 2rem var(--side); background: var(--table);
 }
-@media (max-width: 599px), (max-width: 899px) and (orientation: portrait) {
-    .table, .recipe .table { --size: calc((100vw - 2 * var(--edge)) * var(--fit-column)); }
-    .home .table { --lines: 1.9; --top: 10rem + 1.9 * var(--size); }
-    .home .table--bowl .dish { width: max(150vw, 62svh); left: 50%; translate: -50%; top: max(44svh, var(--top)); }
-    .home .table--board .dish { width: max(100vw, 52svh); top: max(42svh, var(--top)); }
+.slab .next h2 { font-size: var(--size); width: min-content; margin: 0; overflow-wrap: normal; }
+.next .dish { position: relative; }
+.next .go { z-index: 1; justify-self: start; }
+
+@media (orientation: landscape) and (min-width: 600px) {
+    :root { --edge: clamp(1.25rem, 3.4vw, 3rem); --bar: 3.5rem; }
+    .home .table {
+        --d: min(100svh - 192px, 50vw); --size: min((100vw - 3 * var(--edge) - var(--d)) * var(--fit), 24svh);
+        /* The clip cuts the fixed dish at the edge of its table. */
+        clip-path: inset(0); overflow: visible; grid: auto 1fr auto / auto; justify-content: start; gap: 1.5rem;
+    }
+    .home p { align-self: end; }
+    .home .go { justify-self: start; }
+    .home .dish { position: fixed; right: var(--edge); top: calc(50svh - 16px - var(--d) / 2); }
+    .home canvas { position: fixed; height: 100svh; }
+    .home footer { display: flex; flex-wrap: wrap; gap: 0 2rem; justify-content: space-between; }
+    .home footer p { margin: 0; }
+
+    .recipe { display: grid; grid-template-columns: 46vw minmax(0, 1fr); }
+    .recipe .bar { grid-column: 1 / -1; }
+    .recipe > .table {
+        --size: min((46vw - 2 * var(--edge)) * var(--fit), 13svh); --d: min(46vw - 2 * var(--edge), 100svh - var(--bar) - 1.9 * var(--size) - 3.5rem);
+        position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: grid; grid: auto 1fr / 1fr;
+    }
+    .recipe > .table .dish { margin: 0; place-self: center; }
+    .slab { --side: clamp(1.25rem, 5vw, 6rem); padding-bottom: 3rem; }
+    .slab > .next { --d: min(26vw, 28rem); --size: min((54vw - 2 * var(--side) - var(--d) - 2rem) * var(--fit), 7rem); grid: auto 1fr / 1fr auto; }
+    .next .dish { grid-area: 1 / 2 / 3; }
+    .next .go { align-self: end; }
+}
+@media not ((orientation: landscape) and (min-width: 600px)) {
     .path { --in: min(3rem, 14vw); --digits: min(4.25rem, 21vw); }
     .timer { gap: .5rem 1rem; }
     .controls .quiet { margin-left: 0; }
-    .recipe .table { height: 86svh; }
-    .home .table--board p { margin-left: 0; }
+}
+
+@media (forced-colors: active) {
+    button, .go { border: 1px solid; }
+    canvas { display: none; }
+    input, .leg::before, .leg::after { forced-color-adjust: none; }
 }
 
 /* The empty bowl: a page that is not here. */
+.lost { height: calc(100svh - var(--bar)); min-height: 24rem; overflow: clip; padding: 1rem var(--edge); --size: min(13vw, 20svh); }
+.lost h1 { width: auto; }
 .lost::before, .lost::after { content: ""; position: absolute; left: 50%; translate: -50%; background: var(--red); }
 .lost::after { width: min(92vw, 92svh); aspect-ratio: 2; bottom: 5svh; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
 .lost::before { width: min(34vw, 34svh); height: 10svh; bottom: 0; }
-.lost > :is(h1, p) { padding: 0 var(--edge); }
-.lost { --fit: .14; --fit-column: .14; }
 .lost p { margin-top: calc(.3 * var(--size)); }
 
-/* Steam closes over one scene and opens on the next. */
+/* The name and the dish travel, the sheet is laid beside them. */
 @view-transition { navigation: auto; }
-[data-turn] :is(header > .dish, .slab) { view-transition-name: none; }
-::view-transition { background: var(--fog); }
 ::view-transition-group(*) { animation-duration: .9s; animation-timing-function: var(--calm); }
-::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; mask: url(images/steam.webp) 0 0 / 100% 300% no-repeat; animation: steam .62s linear both; }
-::view-transition-old(root) { mask-image: url(images/steam.webp), linear-gradient(#000 0 0); mask-composite: exclude; mask-size: 100% 300%, auto; }
-::view-transition-new(root) { animation-delay: .28s; }
-@keyframes steam { to { mask-position: 0 100%, 0 0; } }
-::view-transition-old(slab), ::view-transition-new(slab) { animation: none; }
-::view-transition-new(slab):only-child { animation: lay .9s var(--calm) both; }
+::view-transition-old(root) { animation-duration: .28s; }
+::view-transition-new(root) { animation-duration: .48s; }
+::view-transition-new(slab) { animation: lay .9s var(--calm); }
+/* A sheet that replaces a sheet: the old one is gone at once, so two texts never cross. */
+::view-transition-group(slab) { animation: none; }
+::view-transition-old(slab):not(:only-child) { display: none; }
 ::view-transition-old(slab):only-child { animation: lay .9s var(--calm) reverse both; }
 @keyframes lay { from { transform: translate(100%); } }
-@media (max-width: 599px), (max-width: 899px) and (orientation: portrait) { @keyframes lay { from { transform: translateY(60svh); } } }
-@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
-[data-still], [data-still] * { animation: none !important; transition: none !important; scroll-behavior: auto; }
+@media not ((orientation: landscape) and (min-width: 600px)) { @keyframes lay { from { transform: translateY(100svh); } } }
+/* A bowl of the new theme is lowered over the old one. */
+[data-turn] * { view-transition-name: none !important; }
+[data-turn]::view-transition-old(root), [data-turn]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-turn]::view-transition-new(root) { animation: bowl .9s var(--calm); }
+@keyframes bowl { from { clip-path: circle(0 at 50% 0); } to { clip-path: circle(125vmax at 50% 0); } }
+
+[data-still], [data-still] * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-js]) * { transition: none !important; }
+    :root:not([data-js])::view-transition-group(*), :root:not([data-js])::view-transition-old(*), :root:not([data-js])::view-transition-new(*) { animation: none; }
+}
 
 @media print {
-    :root { color-scheme: light; background: none; }
+    :root { color-scheme: light; }
+    body { background: none; }
     .recipe { display: block; }
-    .recipe .table { position: static; height: auto; min-height: 0; background: none; }
-    .dish, canvas, .bar, .controls, .timer, .note, .next, input { display: none !important; }
+    .recipe > .table { position: static; height: auto; background: none; --size: 3rem; padding: 0; }
+    .table > :is(h1, h2) { width: auto; }
+    .dish, canvas, .bar, .controls, .timer, .note, .next, .go, input { display: none !important; }
     .slab { padding: 0; }
-    .recipe .table { --size: 3rem; }
     .count { font-size: 3rem; }
     .slab h2, .slab .notes h2 { font-size: 1.75rem; margin: 1.5rem 0 .5rem; }
     .portions, .lede { padding: .5rem 0; }
-    .recipe .table > h1 { padding: 0; }
     .times { margin-bottom: 1rem; }
     label, label > span { display: block; }
     label { padding: .25rem 0; }
     .ingredients label { --n: 1.5rem; }
     .ingredients { columns: 2; }
-    .path li { --m: 0; min-height: 0; padding: 0 0 1rem; break-inside: avoid; }
-    .path li::before, .path li::after { display: none; }
+    .leg { min-height: 0; padding: 0; margin: 0 0 1rem; break-inside: avoid; }
+    .leg:empty, .leg::before, .leg::after { display: none; }
 }

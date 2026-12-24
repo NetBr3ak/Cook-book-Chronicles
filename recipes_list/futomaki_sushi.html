@@ -18,10 +18,10 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt"
-        content="A row of futomaki slices on a wooden board, filled with omelette, crab stick and vegetables.">
+        content="One cut futomaki roll from above: rice in seaweed around omelette, crab stick, cucumber and pickles.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#ebe6da" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0a0807" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#c9bda6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c0f0c" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="https://netbr3ak.github.io/Cook-book-Chronicles/recipes_list/futomaki_sushi.html">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -38,10 +38,7 @@
         "@type": "Recipe",
         "name": "Futomaki Sushi",
         "description": "Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki.",
-        "image": [
-            "https://netbr3ak.github.io/Cook-book-Chronicles/images/board-1800.webp",
-            "https://netbr3ak.github.io/Cook-book-Chronicles/images/og-futomaki.jpg"
-        ],
+        "image": "https://netbr3ak.github.io/Cook-book-Chronicles/images/og-futomaki.jpg",
         "author": { "@type": "Person", "name": "NetBr3ak" },
         "datePublished": "2024-03-25",
         "recipeCategory": "Main course",
@@ -84,14 +81,16 @@
     </script>
 </head>
 
-<body class="recipe">
-    <header class="table table--board">
-        <div class="bar"><a href="../index.html">Cook Book Chronicles</a></div>
+<body class="recipe roll">
+    <header class="bar"><a href="../index.html">Cook Book Chronicles</a></header>
+
+    <div class="table">
         <h1>Futomaki Sushi</h1>
-        <img class="dish" src="../images/board-1100.webp" width="1800" height="2159"
-            srcset="../images/board-640.webp 640w, ../images/board-1100.webp 1100w, ../images/board-1800.webp 1800w"
-            sizes="(min-width: 900px) 46vw, 100vw" fetchpriority="high" alt="A row of futomaki slices on a wooden board, filled with omelette, crab stick and vegetables.">
-    </header>
+        <div class="dish">
+            <img src="../images/roll-800.webp" width="1200" height="1200" srcset="../images/roll-480.webp 480w, ../images/roll-800.webp 800w, ../images/roll-1200.webp 1200w"
+                sizes="(orientation: landscape) and (min-width: 600px) 40vw, 90vw" fetchpriority="high" alt="One cut futomaki roll from above: rice in seaweed around omelette, crab stick, cucumber and pickles.">
+        </div>
+    </div>
 
     <main class="slab">
         <p class="lede">Thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Cool the rice fully before you roll it.</p>
@@ -147,24 +146,32 @@
                 <div><dt>Total</dt><dd>45 mins</dd></div>
             </dl>
             <ol class="path">
-                <li data-timer="1200" data-minutes="20">
-                    <label><input type="checkbox"><span>Cook the <b data-ing="rice">sushi rice</b> according to the package instructions, about 20 minutes. Mix
-                        the <b data-ing="vinegar">rice vinegar</b>, <b data-ing="sugar">sugar</b> and <b
-                        data-ing="salt">salt</b> in a small bowl, fold the mixture into the cooked rice and let it cool to room
-                        temperature.</span></label>
+                <li>
+                    <div class="leg" data-timer="1200">
+                        <label><input type="checkbox"><span>Cook the <b data-ing="rice">sushi rice</b> according to the package instructions, about 20 minutes. Mix
+                            the <b data-ing="vinegar">rice vinegar</b>, <b data-ing="sugar">sugar</b> and <b
+                            data-ing="salt">salt</b> in a small bowl, fold the mixture into the cooked rice and let it cool to room
+                            temperature.</span></label>
+                    </div>
                 </li>
                 <li>
-                    <label><input type="checkbox"><span>Place a sheet of <b data-ing="nori">nori</b> on a bamboo mat. With wet hands, spread a thin, even layer
-                        of <b data-ing="rice">rice</b> over the nori and leave a small border at the top.</span></label>
+                    <div class="leg">
+                        <label><input type="checkbox"><span>Place a sheet of <b data-ing="nori">nori</b> on a bamboo mat. With wet hands, spread a thin, even layer
+                            of <b data-ing="rice">rice</b> over the nori and leave a small border at the top.</span></label>
+                    </div>
                 </li>
                 <li>
-                    <label><input type="checkbox"><span>Arrange the fillings, <b data-ing="shrimp">shrimp</b>, <b data-ing="crab">crab sticks</b>, <b
-                        data-ing="cucumber">cucumber</b>, <b data-ing="avocado">avocado</b> and <b
-                        data-ing="tamago">tamagoyaki</b>, in a line across the rice.</span></label>
+                    <div class="leg">
+                        <label><input type="checkbox"><span>Arrange the fillings, <b data-ing="shrimp">shrimp</b>, <b data-ing="crab">crab sticks</b>, <b
+                            data-ing="cucumber">cucumber</b>, <b data-ing="avocado">avocado</b> and <b
+                            data-ing="tamago">tamagoyaki</b>, in a line across the rice.</span></label>
+                    </div>
                 </li>
                 <li>
-                    <label><input type="checkbox"><span>Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the <b
-                        data-ing="nori">nori</b> with a little water and slice the roll with a sharp wet knife.</span></label>
+                    <div class="leg">
+                        <label><input type="checkbox"><span>Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the <b
+                            data-ing="nori">nori</b> with a little water and slice the roll with a sharp wet knife.</span></label>
+                    </div>
                 </li>
             </ol>
         </section>
@@ -176,16 +183,20 @@
             <p>Keep leftovers in an airtight container in the fridge for up to 24 hours. The rice hardens, so it is much better on the day.</p>
         </section>
 
-        <a class="next next--bowl" href="zuppa_toscana.html">
-            <span>Zuppa Toscana</span>
-            <img class="dish" src="../images/bowl-1440.webp" width="2160" height="2042"
-            srcset="../images/bowl-720.webp 720w, ../images/bowl-1440.webp 1440w, ../images/bowl-2160.webp 2160w"
-            sizes="(min-width: 900px) 34vw, 70vw" loading="lazy" alt="">
-        </a>
+        <aside class="next soup">
+            <h2>Zuppa Toscana</h2>
+            <a class="go" href="zuppa_toscana.html">Cook the soup</a>
+            <div class="dish">
+                <img src="../images/bowl-800.webp" width="1200" height="1200" srcset="../images/bowl-480.webp 480w, ../images/bowl-800.webp 800w, ../images/bowl-1200.webp 1200w"
+                    sizes="(orientation: landscape) and (min-width: 600px) 26vw, 60vw" loading="lazy" alt="">
+                <img src="../images/soup-800.webp" width="1200" height="1200" srcset="../images/soup-480.webp 480w, ../images/soup-800.webp 800w, ../images/soup-1200.webp 1200w"
+                    sizes="(orientation: landscape) and (min-width: 600px) 26vw, 60vw" loading="lazy" alt="">
+            </div>
+        </aside>
 
         <footer>
             <p>Recipe written up from home practice. It follows no single published source.</p>
-            <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">Geoff Peters</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, background removed.</p>
+            <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">Geoff Peters</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cut out and retouched.</p>
             <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>.</p>
         </footer>
     </main>

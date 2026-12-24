@@ -65,8 +65,7 @@
         }
         count.value = String(servings);
         unitWord.textContent = servings === 1 ? noun : `${noun}s`;
-        // The dish on the table grows with the logarithm, so 1 and 24 both fit.
-        table.style.setProperty("--grow", (Math.log(servings / base) * .13 + 1).toFixed(3));
+        table.style.setProperty("--servings", servings);
         for (const button of bar.querySelectorAll("[data-delta]")) {
             const next = servings + Number(button.dataset.delta);
             button.setAttribute("aria-disabled", String(next < 1 || next > 24));
@@ -179,17 +178,18 @@
 
     const running = new Set();
 
-    for (const li of document.querySelectorAll(".path li[data-timer]")) {
-        const total = Number(li.dataset.timer);
+    for (const leg of document.querySelectorAll("[data-timer]")) {
+        const li = leg.closest("li");
+        const total = Number(leg.dataset.timer);
         const step = [...li.parentElement.children].indexOf(li) + 1;
         const key = `timer:${total}:${li.querySelector("label").textContent.trim().replace(/\s+/g, " ")}`;
         const box = document.createElement("div");
         box.className = "timer";
         box.setAttribute("role", "group");
-        box.setAttribute("aria-label", `Step ${step} timer`);
+        box.setAttribute("aria-label", `Step ${step} timer, ${total / 60} minutes`);
         box.innerHTML =
             `<output aria-live="off"></output><button type="button"></button><button class="quiet" type="button" hidden>Reset</button><span role="status"></span>`;
-        li.prepend(box);
+        leg.prepend(box);
 
         const [btn, reset] = box.querySelectorAll("button");
         const out = box.querySelector("output");
@@ -201,14 +201,14 @@
         // The stones of the path are minutes; the walked ones turn red.
         const show = (left) => {
             out.value = mmss(left);
-            li.style.setProperty("--walked", (total - left) / 60);
+            leg.style.setProperty("--walked", (total - left) / 60);
         };
 
         const state = (label, on = false) => {
             btn.textContent = label;
             reset.hidden = label === "Start";
-            if (on) running.add(li);
-            else running.delete(li);
+            if (on) running.add(leg);
+            else running.delete(leg);
             table.classList.toggle("is-hot", running.size > 0);
         };
 
@@ -225,7 +225,7 @@
             idle();
             show(0);
             state("Again");
-            message.textContent = `Step ${step}: time is up`;
+            message.textContent = `Step ${step}: ${total / 60} minutes are up`;
         };
 
         const tick = () => {

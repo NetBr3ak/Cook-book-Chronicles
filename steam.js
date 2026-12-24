@@ -1,5 +1,5 @@
-/* Steam over the dish: one fragment shader on one transparent canvas between the photograph and the words.
-   30 frames a second at rest, every frame after a touch, none while hidden. Without WebGL2 the photograph stays alone. */
+/* The air of the table: steam over a hot dish, and the light of a window on the lacquer beside it. One canvas
+   between the dish and the words: 30 frames a second at rest, every frame after a touch, none while hidden. */
 
 (() => {
     const root = document.documentElement;
@@ -7,15 +7,15 @@
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl2", { antialias: false, depth: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
-    if (!gl || !tables.length) return;
+    if (!gl) return;
 
     const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 at; out vec4 colour;
 uniform vec2 screen; uniform float time;
-uniform vec4 dish;  // centre, soup line and half width in heights of the canvas; then the heat
+uniform vec4 dish;  // centre and radius in heights of the canvas; then the heat
 uniform vec4 hand;  // pointer, and how far it pushes the air
-uniform vec3 shade;
+uniform float light;
 float hash(vec2 p) { p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }
 float noise(vec2 p) {
     vec2 i = floor(p), f = p - i; f *= f * (3. - 2. * f);
@@ -26,27 +26,34 @@ float cloud(vec2 p) {
     for (int i = 0; i < 4; i++) { sum += part * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; part *= .5; }
     return sum;
 }
-void main() {
-    vec2 p = vec2(at.x * screen.x / screen.y, 1. - at.y), near = p - hand.xy;
-    p -= hand.zw * exp(-dot(near, near) * 22.);
-    float up = p.y - dish.y, wide = dish.z * (.62 + .35 * max(up, 0.));
-    float across = (p.x - dish.x - .1 * up * sin(time * .17 + up * 2.6)) / wide;
-    vec2 q = vec2(across * wide * 2.7, p.y * 1.35 - time * .11);
+float steam(vec2 p) {
+    float up = (p.y - dish.y) / dish.z, wide = .74 + .16 * max(up, 0.);
+    float across = (p.x - dish.x) / dish.z / wide - .12 * up * sin(time * .17 + up * 1.4);
+    vec2 q = vec2(across * wide * dish.z * 2.7, p.y * 1.35 - time * .11);
     vec2 bend = vec2(cloud(q + vec2(0, -time * .04)), cloud(q + vec2(5.2, 1.3 - time * .03)));
     float body = cloud(q * 1.15 + bend * 2.3 - vec2(0, time * .06));
     float thread = pow(1. - abs(2. * cloud(q * vec2(1.5, .8) + bend * 3.1) - 1.), 7.);
-    float place = smoothstep(1.15, .1, abs(across)) * smoothstep(-.22, .12, up) * smoothstep(1.05, .1, up);
+    float place = smoothstep(1., .25, abs(across)) * smoothstep(-.8, .1, up) * smoothstep(1.9, .3, up);
     float a = (smoothstep(.34, .78, body) * .8 + thread * .5 * smoothstep(.25, .6, body)) * place * dish.w;
-    a = .43 * (1. - exp(-2.4 * a)) + (hash(gl_FragCoord.xy + time) - .5) / 160. * step(.004, a);
-    // White over the food; over the table it takes the shade, because white steam on a white table is only its shadow.
-    float reach = (p.x - dish.x) / dish.z, rim = dish.y + dish.z * (.47 - .39 * reach * reach);
-    float table = smoothstep(-.03, .05, p.y - rim);
-    a *= .55 + .45 * table;
-    colour = vec4(mix(vec3(.96, .94, .9), shade, table) * a, a);
+    return (.5 - .16 * smoothstep(1., .5, length((p - dish.xy) / dish.z))) * (1. - exp(-2.2 * a));
+}
+float window(vec2 p) {
+    float x = p.x + p.y * .62 + .07 * noise(p * 1.7 + time * .03) - .84 - .22 * sin(time * .045);
+    float pane = smoothstep(.31, .295, abs(x)) - smoothstep(.022, .012, abs(x - .06));
+    return pane * smoothstep(1., .7, p.y) * (.4 + .6 * p.y);
+}
+void main() {
+    vec2 p = vec2(at.x * screen.x / screen.y, at.y), near = p - hand.xy;
+    vec2 air = p - hand.zw * exp(-dot(near, near) * 22.);
+    float outside = smoothstep(0., 2.5 / screen.y, distance(p, dish.xy) - dish.z);
+    float a = dish.w > .004 ? steam(air) : 0., shine = window(p) * light * outside;
+    a += shine * (1. - a);
+    a += (hash(gl_FragCoord.xy + time) - .5) / 200. * step(.004, a);
+    colour = vec4(vec3(1., .985, .955) * a, a);
 }`;
     const VERTEX = `#version 300 es
-in vec2 corner; out vec2 at;
-void main() { at = vec2(corner.x, -corner.y) * .5 + .5; gl_Position = vec4(corner, 0, 1); }`;
+out vec2 at;
+void main() { at = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(at * 2. - 1., 0, 1); }`;
     const program = gl.createProgram();
     for (const [kind, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
         const shader = gl.createShader(kind);
@@ -57,62 +64,63 @@ void main() { at = vec2(corner.x, -corner.y) * .5 + .5; gl_Position = vec4(corne
     gl.linkProgram(program);
     const place = {};
 
-    let table, box, photo, scale = .3, asked = 0, drawn = 0, awake = 0, clock = 20, last = 0, heat = 0;
+    let table, box, scale = .3, asked = 0, drawn = 0, awake = 0, clock = 20, last = 0;
+    const air = { heat: 0, light: 0 };
     const hand = { x: -9, y: 0, toX: 0, toY: 0, nowX: 0, nowY: 0 };
 
-    // The table that fills more of the window has the steam.
+    // The table that fills more of the window has the air.
     const settle = () => {
         const seen = tables.map((el) => {
             const { top, bottom } = el.getBoundingClientRect();
-            const next = tables[tables.indexOf(el) + 1]?.getBoundingClientRect().top ?? innerHeight;
-            return Math.min(bottom, next, innerHeight) - Math.max(top, 0);
+            return Math.min(bottom, innerHeight) - Math.max(top, 0);
         });
         const best = seen.indexOf(Math.max(...seen));
         if (table !== tables[best]) {
             table = tables[best];
-            photo = table.querySelector(".dish");
             table.append(canvas);
-            heat = 0;
+            air.heat = air.light = 0;
             resize();
         }
         return Math.max(0, seen[best] / table.clientHeight);
     };
     const draw = () => {
-        const dishBox = photo.getBoundingClientRect(), high = box.height, shade = getComputedStyle(root).getPropertyValue("--steam").split(" ");
+        const dish = table.querySelector(".dish").getBoundingClientRect(), high = box.height, radius = dish.width / 2;
         gl.uniform2f(place.screen, canvas.width, canvas.height);
         gl.uniform1f(place.time, clock);
-        gl.uniform4f(place.dish, (dishBox.left + dishBox.width / 2 - box.left) / high, 1 - (dishBox.top - box.top + dishBox.height * .3) / high, dishBox.width / 2 / high, heat);
+        gl.uniform4f(place.dish, (dish.left + radius - box.left) / high, 1 - (dish.top + radius - box.top) / high, radius / high, air.heat);
         gl.uniform4f(place.hand, hand.x, hand.y, hand.nowX, hand.nowY);
-        gl.uniform3f(place.shade, ...shade.map(Number));
+        gl.uniform1f(place.light, air.light);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const wake = () => { awake = performance.now(); ask(); };
     const ask = () => { asked ||= requestAnimationFrame(frame); };
     const frame = (now) => {
         asked = 0;
+        if (!canvas.isConnected) return;
         const share = settle();
         if (document.hidden || gl.isContextLost() || !share) return;
         const moves = !root.hasAttribute("data-still"), recent = now - awake < 300;
         if (moves || recent) ask();
         if (!recent && now - drawn < 30) return;
-        const step = Math.min(100, now - last) / 1000, warm = Number(getComputedStyle(table).getPropertyValue("--heat"));
-        const target = warm * Math.max(0, share * 2 - 1);
-        heat += moves ? (target - heat) * (1 - Math.exp(-step * 2.2)) : target - heat;
-        clock += moves ? step * (.7 + heat * .5) : 0;
+        const step = Math.min(100, now - last) / 1000, style = getComputedStyle(table);
+        for (const kind of ["heat", "light"]) {
+            const target = Number(style.getPropertyValue(`--${kind}`)) * Math.max(0, share * 2 - 1);
+            air[kind] += moves ? (target - air[kind]) * (1 - Math.exp(-step * 2.2)) : target - air[kind];
+        }
+        clock += moves ? step * (.7 + air.heat * .5) : 0;
         for (const axis of ["X", "Y"]) {
             hand[`now${axis}`] += (hand[`to${axis}`] - hand[`now${axis}`]) * (1 - Math.exp(-step * 7));
             hand[`to${axis}`] *= Math.exp(-step * 2.4);
         }
         last = drawn = now;
-        box = table.getBoundingClientRect();
+        box = canvas.getBoundingClientRect();
         draw();
     };
     const resize = () => {
-        box = table.getBoundingClientRect();
-        const density = Math.min(devicePixelRatio, 1.5) * scale;
-        const fit = Math.min(1, Math.sqrt(1_600_000 / (box.width * box.height * density ** 2)));
-        canvas.width = Math.max(1, Math.round(box.width * density * fit));
-        canvas.height = Math.max(1, Math.round(box.height * density * fit));
+        box = canvas.getBoundingClientRect();
+        const density = Math.min(Math.min(devicePixelRatio, 1.5) * scale, Math.sqrt(1.6e6 / (box.width * box.height)));
+        canvas.width = box.width * density;
+        canvas.height = box.height * density;
         gl.viewport(0, 0, canvas.width, canvas.height);
         wake();
     };
@@ -120,28 +128,28 @@ void main() { at = vec2(corner.x, -corner.y) * .5 + .5; gl_Position = vec4(corne
     const begin = () => {
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
         gl.useProgram(program);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(0);
-        gl.vertexAttribPointer(gl.getAttribLocation(program, "corner"), 2, gl.FLOAT, false, 0, 0);
-        for (const name of ["screen", "time", "dish", "hand", "shade"]) place[name] = gl.getUniformLocation(program, name);
+        for (const name of ["screen", "time", "dish", "hand", "light"]) place[name] = gl.getUniformLocation(program, name);
         settle();
-        // Small frames tell the cost of a full one. The first also prepares the program; an empty read shows what the reading costs.
+        draw();
+        const first = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        until(() => gl.getSyncParameter(first, gl.SYNC_STATUS) === gl.SIGNALED, start);
+    };
+    const start = () => {
+        // Three small frames tell the cost of a full one; an empty read shows what the reading costs.
         const spent = (paint) => {
             const from = performance.now();
             paint?.();
             gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
             return performance.now() - from;
         };
-        spent(draw);
-        const reading = spent();
-        const cost = Math.max(.1, spent(draw) - reading) / scale ** 2;
+        const reading = spent(), cost = Math.max(.1, Math.min(...[draw, draw, draw].map(spent)) - reading) / scale ** 2;
         if (cost > 45) return canvas.remove();
         scale = Math.max(.5, Math.min(1, Math.sqrt(9 / cost)));
         resize();
         addEventListener("resize", resize);
-        // A changed portion or an added ingredient lets out one breath.
-        addEventListener("breath", () => { heat = Math.min(2.2, heat + .9); wake(); });
+        // Only a hot dish breathes out.
+        addEventListener("breath", () => { if (air.heat > .1) air.heat = Math.min(2.2, air.heat + .9); wake(); });
         addEventListener("scroll", wake, { passive: true });
         document.addEventListener("visibilitychange", wake);
         new MutationObserver(wake).observe(root, { attributes: true });
@@ -157,8 +165,8 @@ void main() { at = vec2(corner.x, -corner.y) * .5 + .5; gl_Position = vec4(corne
             wake();
         }, { passive: true });
     };
-    // The shader compiles beside the page; asking for the result early would block it.
+    // The shader and its first frame are prepared beside the page; asking for either early would block it.
+    const until = (done, next) => done() ? next() : requestAnimationFrame(() => until(done, next));
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
-    const wait = () => !parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) ? begin() : requestAnimationFrame(wait);
-    wait();
+    until(() => !parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR), begin);
 })();
