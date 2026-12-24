@@ -9,7 +9,7 @@
     const base = Number(portions.dataset.yield);
     const noun = portions.dataset.noun;
 
-    // Keep a cooking session in this tab, not in a permanent cross-tab profile.
+    // A cooking session lives in this tab only.
     const prefix = `cook:${location.pathname}:`;
     const stored = (key) => {
         try { return sessionStorage.getItem(prefix + key); }
@@ -60,7 +60,7 @@
                 out.replaceChildren(strong, word);
                 if (ready) strong.className = "fresh";
             }
-            // Counted things carry their own plural ending: one avocado, two avocados.
+            // One avocado, two avocados.
             for (const s of li.querySelectorAll(".s")) s.hidden = qty <= 1;
         }
         count.value = String(servings);
@@ -108,7 +108,7 @@
             if (request !== wakeRequest) return;
             wantWake = false;
             wakeBtn.setAttribute("aria-pressed", "false");
-            wakeBtn.textContent = "Screen lock blocked. Retry";
+            wakeBtn.textContent = "The screen may turn off. Try again";
         }
     };
 
@@ -274,7 +274,7 @@
             deadline = Number(saved);
             if (Number.isSafeInteger(deadline) && deadline > 0) {
                 if (deadline > Date.now()) start();
-                else finish(); // Show an elapsed timer without replaying its sound.
+                else finish(); // No sound for a time that passed before.
             } else if (Number.isSafeInteger(deadline) && deadline < 0 && deadline >= -total * 1000) {
                 pause(-deadline);
             }
