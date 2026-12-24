@@ -62,13 +62,15 @@
             const turning = latest = document.startViewTransition(change);
             turning.finished.finally(() => { if (turning === latest) delete root.dataset.turn; });
         });
-        // While the theme changes the browser gives every press to the root, so the switch under the pointer is found here.
-        root.addEventListener("click", ({ target, clientX, clientY }) => {
+        // While the theme changes, every press lands on the root. The bar lies over the page; a table in the list is one link.
+        root.addEventListener("click", ({ target, clientX: x, clientY: y }) => {
             if (target !== root) return;
-            [motion, theme].find((button) => {
-                const { left, right, top, bottom } = button.getBoundingClientRect();
-                return clientX > left && clientX < right && clientY > top && clientY < bottom;
-            })?.click();
+            const under = (el) => {
+                const box = el.getBoundingClientRect();
+                return x > box.left && x < box.right && y > box.top && y < box.bottom;
+            };
+            const hit = [...(under(bar) ? bar : document).querySelectorAll("a, button, label, article, aside")].find(under);
+            (hit?.querySelector(".go") ?? hit)?.click();
         });
         darkSystem.addEventListener("change", show);
         lessMotion.addEventListener("change", show);
