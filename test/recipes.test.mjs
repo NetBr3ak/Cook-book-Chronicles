@@ -24,6 +24,12 @@ for (const page of recipes) {
         assert.deepEqual(shown, data.recipeIngredient.map(plain));
     });
 
+    test(`${page}: a reader who jumps to the main part meets the name and the picture of the dish`, () => {
+        const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
+        assert.match(main, /<h1>/);
+        assert.match(main, /<div class="dish">/);
+    });
+
     test(`${page}: every clock runs for a time its step states, and shows one stone a minute`, () => {
         let clocks = 0;
         for (const step of steps) {

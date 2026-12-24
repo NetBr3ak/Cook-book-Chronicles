@@ -6,9 +6,10 @@
     const write = (key, value) => { try { localStorage.setItem(`cook:${key}`, value); } catch { /* It holds for this page. */ } };
     const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const darkSystem = matchMedia("(prefers-color-scheme: dark)");
+    let motionChoice = read("motion");
 
     const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkSystem.matches;
-    const applyMotion = () => root.toggleAttribute("data-still", (read("motion") ?? (lessMotion.matches ? "still" : "")) === "still");
+    const applyMotion = () => root.toggleAttribute("data-still", motionChoice ? motionChoice === "still" : lessMotion.matches);
     const applyTheme = (theme) => {
         root.dataset.theme = theme;
         for (const meta of document.querySelectorAll("meta[name=theme-color]")) {
@@ -49,7 +50,8 @@
             theme.setAttribute("aria-pressed", String(isDark()));
         };
         motion.addEventListener("click", () => {
-            write("motion", root.hasAttribute("data-still") ? "moving" : "still");
+            motionChoice = root.hasAttribute("data-still") ? "moving" : "still";
+            write("motion", motionChoice);
             applyMotion();
             show();
         });

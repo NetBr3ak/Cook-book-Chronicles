@@ -62,8 +62,8 @@ Every page reads in full with JavaScript turned off. The scripts add the control
 The tests in `test/` check the quantity maths, that the page and its structured data give the same recipe, that every timer
 matches the time in its step, and that no file is missing or left over. Run them with `node --test` from the repository root.
 GitHub Actions runs the same command on Node.js 26 for every push and pull request.
-`styles.css`, `quantities.js` and `recipe.js` have a combined 10 KiB gzip budget. It excludes `site.js` and
-`steam.js` (about 5 KiB together), HTML, fonts and images, so it is not a measure of full page load time.
+The stylesheet and all scripts have a combined 14 KiB gzip budget. It excludes HTML, fonts and images, so it is not
+a measure of full page load time. The shared recipe stylesheet and scripts still have their 10 KiB combined budget.
 
 ## Credits
 

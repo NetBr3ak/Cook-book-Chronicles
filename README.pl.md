@@ -62,8 +62,8 @@ Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skr
 Testy w `test/` sprawdzają przeliczanie ilości, zgodność przepisu na stronie z danymi strukturalnymi, zgodność minutników
 z czasem w kroku oraz to, że żadnego pliku nie brakuje i żaden nie jest zbędny. Uruchom je komendą `node --test` w głównym folderze repozytorium.
 GitHub Actions uruchamia tę samą komendę na Node.js 26 przy każdym pushu i pull requeście.
-Pliki `styles.css`, `quantities.js` i `recipe.js` mają łączny limit 10 KiB po kompresji gzip. Limit nie obejmuje
-`site.js` i `steam.js` (razem około 5 KiB), HTML, fontów ani obrazów, więc nie jest pomiarem czasu ładowania całej strony.
+Arkusz stylów i wszystkie skrypty mają łączny limit 14 KiB po kompresji gzip. Limit nie obejmuje HTML, fontów
+ani obrazów, więc nie jest pomiarem czasu ładowania całej strony. Arkusz i skrypty wspólne dla przepisów nadal mają limit 10 KiB.
 
 ## Źródła
 
