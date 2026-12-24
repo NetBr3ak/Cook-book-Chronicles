@@ -1,4 +1,3 @@
-/* Loaded before the first paint: theme, motion, and the dish that travels between pages. */
 
 (() => {
     const root = document.documentElement;
@@ -22,7 +21,6 @@
     root.dataset.js = "";
     lessMotion.addEventListener("change", applyMotion);
 
-    /* ---- Page change: the chosen dish and its name travel --------------- */
 
     const turn = ({ viewTransition }, url) => {
         if (!viewTransition) return;
@@ -36,7 +34,6 @@
     addEventListener("pageswap", (event) => turn(event, event.activation?.entry.url));
     addEventListener("pagereveal", (event) => document.querySelector(".home") && turn(event, window.navigation?.activation?.from?.url));
 
-    /* ---- Switches ------------------------------------------------------ */
 
     addEventListener("DOMContentLoaded", () => {
         const bar = document.querySelector(".bar");
