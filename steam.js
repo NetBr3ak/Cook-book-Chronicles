@@ -1,5 +1,5 @@
 /* The air of the table: steam over a hot dish, and the light of a window on the lacquer beside it. One canvas
-   between the dish and the words: 30 frames a second at rest, every frame after a touch, none while hidden. */
+   between the dish and the words: 30 frames a second, every frame after a touch, none while hidden. */
 
 (() => {
     const root = document.documentElement;
@@ -35,7 +35,7 @@ float steam(vec2 p) {
     float thread = pow(1. - abs(2. * cloud(q * vec2(1.5, .8) + bend * 3.1) - 1.), 7.);
     float place = smoothstep(1., .25, abs(across)) * smoothstep(-.8, .1, up) * smoothstep(1.9, .3, up);
     float a = (smoothstep(.34, .78, body) * .8 + thread * .5 * smoothstep(.25, .6, body)) * place * dish.w;
-    return (.5 - .16 * smoothstep(1., .5, length((p - dish.xy) / dish.z))) * (1. - exp(-2.2 * a));
+    return mix(.34, .44 + light * .9, smoothstep(.5, 1., distance(p, dish.xy) / dish.z)) * (1. - exp(-2.2 * a));
 }
 float window(vec2 p) {
     float x = p.x + p.y * .62 + .07 * noise(p * 1.7 + time * .03) - .84 - .22 * sin(time * .045);

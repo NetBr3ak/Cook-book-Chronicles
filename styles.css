@@ -9,7 +9,7 @@
     --line: light-dark(#d3cabb, #3b312d);
     --stone: light-dark(#8f8375, #7a6b61);
     --red: light-dark(#ae2116, #d33527);
-    --hover: light-dark(#ae2116, #f26a58);
+    --hover: light-dark(#6e120b, #f26a58);
     --out: cubic-bezier(.16, 1, .3, 1);
     --calm: cubic-bezier(.65, 0, .35, 1);
     --edge: 1.25rem;
@@ -20,13 +20,13 @@
 }
 [data-theme=light] { color-scheme: light; }
 [data-theme=dark] { color-scheme: dark; }
-body, .soup { --table: light-dark(#d9d2c2, #0a0807); --fit: .27; --servings: 6; --heat: .8; --light: .22; }
+body, .soup { --table: light-dark(#c6bba5, #0a0807); --near: light-dark(#ddd6c8, #0a0807); --fit: .27; --servings: 6; --heat: .8; --light: .22; }
 [data-theme=dark] body { --light: .07; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) body { --light: .07; } }
-.roll { --table: light-dark(#c9bda6, #1c0f0c); --fit: .228; --servings: 4; --heat: 0; }
+.roll { --table: light-dark(#baad92, #1c0f0c); --near: light-dark(#cfc4ae, #1c0f0c); --fit: .228; --servings: 4; --heat: 0; }
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--table); font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif; }
+body { font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif; }
 [hidden] { display: none !important; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
@@ -34,7 +34,7 @@ a:hover { color: var(--hover); }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 h1, h2, .count, .qty b, .timer output { font-family: Bodoni, Didot, serif; font-weight: 400; line-height: .95; letter-spacing: -.025em; }
 
-/* A red block. The pointer fills it with the bowl: a flat rim above, a round below. */
+/* A red block. The pointer fills it with the bowl. */
 button, .go {
     font: 500 1rem/1 Archivo, system-ui, sans-serif; color: #fff; border: 0; text-decoration: none;
     background: var(--red) radial-gradient(farthest-side at 50% 0, #6e120b 98%, #0000) 50% 0 / 0 0 no-repeat;
@@ -58,7 +58,9 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
 [aria-pressed=true] .bowl { fill: currentColor; }
 [aria-pressed=true] .off, [aria-pressed=false] .on { display: none; }
 
-.table { position: relative; background: var(--table); }
+/* The far side is in shade, so the steam shows. */
+body, .table, .slab > .next { position: relative; background: linear-gradient(var(--table), var(--near) 80%); }
+body { background-attachment: fixed; }
 .table > :is(h1, h2, p) { position: relative; }
 .table > :is(h1, h2, p, .go) { z-index: 1; }
 .table > :is(h1, h2) { font-size: var(--size); width: min-content; }
@@ -110,12 +112,12 @@ footer p + p { margin-top: .5rem; }
 
 .ingredients li { border-top: 1px solid var(--line); }
 label { display: grid; grid-template-columns: min(2.75rem, 13vw) minmax(0, 1fr); overflow-wrap: anywhere; align-items: baseline; padding: .75rem 0; cursor: pointer; }
-/* With very large text on a narrow screen the words go under the number. */
+/* With very large text the words go under the number. */
 .ingredients label { --n: min(2.5rem, 11vw); --hang: clamp(0px, (100vw - 18rem) * 99, 2.4 * var(--n)); }
 .ingredients label > span { padding-left: var(--hang); text-indent: calc(-1 * var(--hang)); }
 .qty b { display: inline-block; min-width: 2.4em; white-space: nowrap; margin-right: -.25rem; text-indent: 0; font-size: var(--n); line-height: 1; font-feature-settings: "frac"; }
 .fresh { animation: fresh .9s var(--calm); }
-@keyframes fresh { from { color: var(--hover); } }
+@keyframes fresh { from { color: var(--red); } }
 input { appearance: none; width: min(1.5rem, 8vw); height: .8rem; border: 1.5px solid var(--ink); border-radius: 0 0 1rem 1rem; transition: background .28s; cursor: pointer; }
 input:checked { background: var(--red); border-color: var(--red); }
 :checked ~ * { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -150,8 +152,8 @@ input:checked { background: var(--red); border-color: var(--red); }
 
 .slab > .next {
     --size: min((100vw - 2 * var(--edge)) * var(--fit), 6rem); --d: min(100%, 24rem);
-    position: relative; display: grid; gap: 1.5rem; max-width: none; overflow: clip;
-    margin: 7rem calc(var(--side) * -1) 3rem; padding: 2rem var(--side); background: var(--table);
+    display: grid; gap: 1.5rem; max-width: none; overflow: clip;
+    margin: 7rem calc(var(--side) * -1) 3rem; padding: 2rem var(--side);
 }
 .slab .next h2 { font-size: var(--size); width: min-content; margin: 0; overflow-wrap: normal; }
 .next .go { z-index: 1; justify-self: start; }
@@ -160,7 +162,7 @@ input:checked { background: var(--red); border-color: var(--red); }
     :root { --edge: clamp(1.25rem, 3.4vw, 3rem); --bar: 3.5rem; }
     .home .table {
         --d: min(100svh - 192px, 50vw); --size: min((100vw - 3 * var(--edge) - var(--d)) * var(--fit), 24svh);
-        /* The clip cuts the fixed dish at the edge of its table. */
+        /* Cuts the fixed dish at the edge of its table. */
         clip-path: inset(0); overflow: visible; grid: auto 1fr auto / auto; justify-content: start; gap: 1.5rem;
     }
     .home p { align-self: end; }
@@ -204,10 +206,9 @@ input:checked { background: var(--red); border-color: var(--red); }
 /* The name and the dish travel, the sheet is laid beside them. */
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: .9s; animation-timing-function: var(--calm); }
-::view-transition-old(root) { animation-duration: .28s; }
-::view-transition-new(root) { animation-duration: .48s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .48s; }
 ::view-transition-new(slab) { animation: lay .9s var(--calm); }
-/* A sheet that replaces a sheet: the old one is gone at once, so two texts never cross. */
+/* Two sheets of text never cross: the old one is gone at once. */
 ::view-transition-group(slab) { animation: none; }
 ::view-transition-old(slab):not(:only-child) { display: none; }
 ::view-transition-old(slab):only-child { animation: lay .9s var(--calm) reverse both; }
