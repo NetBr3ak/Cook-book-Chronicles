@@ -1,11 +1,11 @@
 # Cook Book Chronicles
 
-Read this in English: [README.md](README.md)
+Wersja angielska: [README.md](README.md)
 
-Strona z dwoma przepisami: zuppa toscana i futomaki. Statyczny HTML, CSS i trochę JavaScriptu.
-Bez kroku budowania (build) i bez zależności.
+Witryna po angielsku z dwoma przepisami: na zupę toskańską (zuppa toscana) i na futomaki.
+Statyczny HTML, CSS i trochę JavaScriptu. Bez kompilacji i bez zależności.
 
-Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
+Adres strony: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 
 <img src="docs/screenshot.webp" width="640" alt="Strona zuppa toscana przy szerokości 1280 px: okrągłe zdjęcie zupy z pełną łyżką pod tytułem, trochę mniejsze niż zwykle, a obok bardzo duża cyfra 3 i lista składników przeliczona na 3 porcje w jednostkach metrycznych.">
 
@@ -23,15 +23,15 @@ Strona na żywo: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 - Strona główna pokazuje listę przepisów, jedno danie na ekran. Przy przewijaniu w szerokim oknie okrąg dania stoi
   w miejscu, a zmienia się tylko jego zawartość. Wybrane danie i jego nazwa przechodzą do przepisu, jeśli przeglądarka to obsługuje.
 - Każdy przepis ma swoją stronę ze składnikami i krokami.
-- Możesz przeliczyć porcje i przełączyć jednostki amerykańskie na metryczne.
+- Możesz przeliczyć porcje i przełączyć objętość i wagę między jednostkami amerykańskimi a metrycznymi.
 - Możesz odhaczać składniki i kroki w trakcie gotowania.
-- Każdy czas podany w kroku ma własny minutnik i własną ścieżkę, na której jeden kamień oznacza jedną minutę. Możesz go
-  włączyć, wstrzymać i wyzerować, a kamienie, które już minęły, robią się czerwone. Odświeżenie karty zachowuje stan odliczania.
-- Danie trochę rośnie i maleje razem z liczbą porcji. Zupa paruje. Sushi jest zimne, więc paruje tylko wtedy,
+- Każdy czas podany w kroku ma własny minutnik i rząd kamieni, po jednym na minutę. Minutnik możesz włączyć,
+  wstrzymać i wyzerować. Kamienie minut, które już upłynęły, robią się czerwone. Odświeżenie karty zachowuje stan odliczania.
+- Zdjęcie dania trochę rośnie i maleje razem z liczbą porcji. Zupa paruje. Sushi jest zimne, więc paruje tylko wtedy,
   gdy działa minutnik ryżu.
-- Możesz nie pozwolić ekranowi zgasnąć, jeśli przeglądarka to obsługuje.
-- Wskaż składnik kursorem albo ustaw na nim fokus, żeby zobaczyć, gdzie występuje w krokach.
-- Możesz wybrać jasny albo ciemny stół i zatrzymać cały ruch. Dopóki nie wybierzesz, strona trzyma się ustawień systemu.
+- Możesz zablokować wygaszanie ekranu na czas gotowania, jeśli przeglądarka to obsługuje.
+- Wskaż składnik kursorem albo przejdź do niego klawiaturą, żeby zobaczyć, gdzie występuje w krokach.
+- Możesz wybrać jasny albo ciemny stół i zatrzymać cały ruch. Dopóki nie wybierzesz, strona stosuje ustawienia systemu.
 
 Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skrypty dokładają do tego przyciski, minutniki i podświetlanie.
 
@@ -76,8 +76,8 @@ ani obrazów, więc nie jest pomiarem czasu ładowania całej strony. Arkusz i s
   - Zuppa toscana: [Zuppa Tosacana](https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg), fot. Joy.
   - Futomaki: [Futomaki (half order)](https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg),
     fot. Geoff Peters.
-- Fonty: Libre Bodoni i Archivo, hostowane lokalnie w `fonts/` jako podzbiory znaków łacińskich.
-  Używamy ich na licencji SIL Open Font License, wersja 1.1. Licencja i noty copyright są w `fonts/OFL.txt`.
+- Fonty: Libre Bodoni i Archivo, w folderze `fonts/`, ograniczone do znaków łacińskich.
+  Są na licencji SIL Open Font License, wersja 1.1. Licencja i noty o prawach autorskich są w `fonts/OFL.txt`.
 
 ## Licencja
 

@@ -16,18 +16,18 @@ Live site: <https://netbr3ak.github.io/Cook-book-Chronicles/>
 - [How to run it](#how-to-run-it)
 - [Tests](#tests)
 - [Credits](#credits)
-- [License](#license)
+- [Licence](#licence)
 
 ## What it does
 
 - The home page lists the recipes, one dish per screen. While you scroll on a wide window, the circle of the dish stays in
   place and only its content changes. The chosen dish and its name move into the recipe, where the browser supports it.
 - Each recipe has its own page with ingredients and steps.
-- Scale the servings, and switch between US and metric units.
+- Scale the servings, and switch volumes and weights between US and metric units.
 - Tick off ingredients and steps as you cook.
-- Every time that a step states has its own timer and its own path with one stone per minute. Start, pause or reset it,
-  and the stones that have passed turn red. Timers keep their state when you reload the tab.
-- The dish grows and shrinks a little with the number of servings. The soup steams. The sushi is cold, so it steams only
+- Each time given in a step has its own timer and a row of stones, one per minute. Start, pause or reset the timer.
+  The stones of the minutes that have passed turn red. Timers keep their state when you reload the tab.
+- The picture of the dish grows and shrinks a little with the number of servings. The soup steams. The sushi is cold, so it steams only
   while the timer of its rice runs.
 - Keep the screen awake while you cook, where the browser supports it.
 - Point at an ingredient, or move focus to it, to see where it is used in the directions.
@@ -78,7 +78,7 @@ a measure of full page load time. The shared recipe stylesheet and scripts still
 - Fonts: Libre Bodoni and Archivo, both self-hosted in `fonts/` as latin subsets. They are used under
   the SIL Open Font License, Version 1.1. The licence and the copyright lines are in `fonts/OFL.txt`.
 
-## License
+## Licence
 
-The code and the text are under the [MIT license](LICENSE). The photographs keep their CC BY 2.0 licence and the
+The code and the text are under the [MIT licence](LICENSE). The photographs keep their CC BY 2.0 licence and the
 fonts keep the SIL Open Font License 1.1, as listed in [Credits](#credits).
