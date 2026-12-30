@@ -25,8 +25,7 @@ const QTY = (() => {
         const whole = Math.floor(n);
         const rest = n - whole;
         if (rest > 0.94) return String(whole + 1);
-        // Scaled down far enough and the remainder sits below every fraction. A cookbook
-        // says "1/8 bunch", never "0.04 bunch", and never drops the ingredient entirely.
+        // Below every fraction it reads "1/8 bunch", never "0.04 bunch" or nothing.
         if (rest < 0.06) return whole ? String(whole) : FRACTIONS[0][1];
         const hit = FRACTIONS.reduce((best, f) =>
             Math.abs(rest - f[0]) < Math.abs(rest - best[0]) ? f : best);
