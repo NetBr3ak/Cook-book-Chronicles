@@ -72,12 +72,12 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
 .home .bar { position: absolute; inset: 0 0 auto; z-index: 2; }
 .home .table {
     --peek: clamp(3rem, 10svh, 5.5rem); --size: min((100vw - 2 * var(--edge)) * var(--fit), 17svh);
-    --d: max(60vw, min(100vw - 2 * var(--edge), 100svh - var(--bar) - var(--peek) - 1.9 * var(--size) - 7rem));
-    display: grid; grid: auto auto 1fr / auto auto; align-content: start; align-items: end; gap: 1rem;
+    --d: max(60vw, min(100vw - 2 * var(--edge), 100svh - var(--bar) - var(--peek) - 1.9 * var(--size) - 9.5rem));
+    display: grid; grid: auto auto auto 1fr / auto auto; align-content: start; align-items: end; gap: 1rem;
     min-height: 100svh; padding: 1.5rem var(--edge); overflow: clip;
 }
 .home .table:first-child { min-height: calc(100svh - var(--peek)); padding-top: calc(var(--bar) + 1rem); }
-.home :is(h2, .dish) { grid-column: 1 / -1; }
+.home :is(h2, .with, .dish) { grid-column: 1 / -1; }
 .home p { line-height: 1.4; }
 .home .dish { place-self: center; }
 .home .go { justify-self: end; }
@@ -173,9 +173,9 @@ input:checked { background: var(--red); border-color: var(--red); }
     .home .table {
         --d: min(100svh - 192px, 50vw); --size: min((100vw - 3 * var(--edge) - var(--d)) * var(--fit), 24svh);
         /* Cuts the fixed dish at the edge of its table. */
-        clip-path: inset(0); overflow: visible; grid: auto 1fr auto / auto; justify-content: start; gap: 1.5rem;
+        clip-path: inset(0); overflow: visible; grid: auto auto 1fr auto / auto; justify-content: start; gap: 1.5rem;
     }
-    .home p { align-self: end; }
+    .home p:not(.with) { align-self: end; }
     .home .go { justify-self: start; }
     .home .dish { position: fixed; right: var(--edge); top: calc(50svh - 16px - var(--d) / 2); }
     .home canvas { position: fixed; height: 100svh; }

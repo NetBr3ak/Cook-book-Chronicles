@@ -3,7 +3,7 @@
 One bowl, one table. The rules below are what is true now.
 
 - **Picture.** Each dish is one full circle, cut hard, on a table of lacquer. Its only shadow lies where it meets the table. The soup is one round crop of the real photograph, with nothing cut out or drawn; the sushi is one slice of a roll. In the light theme the far side of the table is darker, so the table has depth and the steam shows against it.
-- **List.** One table per window. On wide windows the circle is fixed and each table clips its own dish, so scrolling changes what is in the circle. The next table shows its upper edge, which is the sign that there is more.
+- **List.** One table per window. On wide windows the circle is fixed and each table clips its own dish, so scrolling changes what is in the circle. The next table shows its upper edge, which is the sign that there is more. Under the name of a dish stand its main ingredients; its time comes with the number of steps.
 - **Recipe.** The dish and its name travel from the list. They stay on the left while the sheet scrolls. The number of servings changes the size of the circle a little, with its logarithm, in both recipes the same way.
 - **Time.** One stone is one minute. Every stated time has its own row of stones and its own timer.
 - **Air.** Steam means heat: the soup has it, the sushi only while a timer runs. It is always lighter than the table. Beside it only the light of a window moves over the lacquer. Words are always above both.
