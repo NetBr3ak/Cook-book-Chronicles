@@ -139,7 +139,7 @@ input:checked { background: var(--red); border-color: var(--red); }
 .times { display: flex; flex-wrap: wrap; gap: .5rem 3rem; margin-bottom: 4rem; }
 .times dt { color: var(--soft); }
 
-.path { --u: 1.25rem; --in: 4rem; --digits: 6rem; }
+.path { --u: 1.25rem; --in: min(4rem, 10vw); --digits: min(6rem, 11vw); }
 .leg { position: relative; padding-left: var(--in); min-height: calc(var(--m, 0) * var(--u)); margin-bottom: 2.5rem; }
 .path li { padding-bottom: 1.5rem; }
 .leg::before, .leg::after {
