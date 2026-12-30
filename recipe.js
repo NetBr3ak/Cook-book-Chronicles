@@ -56,7 +56,7 @@
         const factor = servings / base;
         for (const li of items) {
             const { unit } = li.dataset;
-            const qty = li.dataset.qty * ("noscale" in li.dataset ? 1 : factor);
+            const qty = li.dataset.qty * ("noscale" in li.dataset ? Math.min(1, factor) : factor);
             const text = (useMetric && QTY.metric(unit, qty)) || QTY.label(unit, qty);
             const out = li.querySelector(".qty");
             if (out.textContent !== text) {
