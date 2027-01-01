@@ -6,9 +6,9 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zuppa Toscana | Cook Book Chronicles</title>
-    <meta name="description" content="Zuppa Toscana: a cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, three steps, ready in 1 hr 15 mins.">
+    <meta name="description" content="Zuppa Toscana: a cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, eight short steps, ready in 1 hr 15 mins.">
     <meta property="og:title" content="Zuppa Toscana">
-    <meta property="og:description" content="A cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, three steps, ready in 1 hr 15 mins.">
+    <meta property="og:description" content="A cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, eight short steps, ready in 1 hr 15 mins.">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://netbr3ak.github.io/Cook-book-Chronicles/recipes_list/zuppa_toscana.html">
@@ -26,13 +26,13 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="preload" as="font" type="font/woff2" href="../fonts/young-serif.woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../recipe.css">
     <script src="../site.js"></script>
     <script defer src="../steam.js"></script>
     <script defer src="../quantities.js"></script>
     <script defer src="../when.js"></script>
     <script defer src="../recipe.js"></script>
-    <script defer src="../clocks.js"></script>
-    <script defer src="../plan.js"></script>
+    <script defer src="../cooking.js"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -66,15 +66,35 @@
         "recipeInstructions": [
             {
                 "@type": "HowToStep",
-                "text": "Heat a Dutch oven over medium-high heat. Add 1 pound of sausage and 1 ¼ teaspoons of pepper flakes and break the meat up with a spoon as it browns. After 10 to 15 minutes no pink should be left. Lift the sausage out onto a plate and pour away the fat."
+                "text": "Cut 4 slices of bacon into ½-inch (1 cm) pieces. Dice 1 large onion and slice 6 medium potatoes thinly. Mince the garlic and strip the tough stems from the spinach or kale."
             },
             {
                 "@type": "HowToStep",
-                "text": "Turn the heat down to medium and fry 4 slices of bacon in the same pot for about 10 minutes, until crisp. Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add 1 onion and 1 tablespoon of garlic and cook for about 5 minutes more, until the onion is soft and see-through."
+                "text": "Heat a Dutch oven over medium-high heat. Add 1 pound of sausage and 1 ¼ teaspoons of pepper flakes. Break the meat up with a spoon for 10 to 15 minutes, as it browns."
             },
             {
                 "@type": "HowToStep",
-                "text": "Pour in 5 cans of broth, turn the heat to high and bring it to a boil. Add 6 potatoes and boil them gently for about 20 minutes, until a fork slides in easily. Turn the heat down to medium. Stir in 1 cup of cream, the browned sausage and ¼ bunch of spinach or kale, and cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away."
+                "text": "Check the thickest piece of sausage with a thermometer: 71°C (160°F) for pork, 74°C (165°F) for poultry. Lift it out onto a plate and pour away the fat."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Turn the heat down to medium and fry 4 slices of bacon in the same pot for about 10 minutes, until crisp."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add 1 onion and 1 tablespoon of garlic and cook for about 5 minutes, until the onion is soft and see-through."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Pour in 5 cans of broth (about 2 litres), turn the heat to high and bring it to a boil."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Add 6 potatoes to the boiling broth and boil them gently for about 20 minutes, until a fork slides in easily."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Turn the heat down to medium. Stir in 1 cup of cream, the browned sausage and ¼ bunch of spinach or kale. Cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away."
             }
         ]
     }
@@ -82,7 +102,7 @@
 </head>
 
 <body class="recipe soup" data-recipe="zuppa">
-    <header class="bar"><a href="../index.html#zuppa">Cook Book Chronicles</a><a class="lang" href="../pl/zuppa_toscana.html" hreflang="pl" lang="pl" aria-label="Polski">PL</a></header>
+    <header class="bar"><a href="../index.html#zuppa">Cook Book Chronicles</a><a class="lang" href="../pl/zuppa_toscana.html" hreflang="pl" lang="pl" aria-label="PL, Polski">PL</a></header>
 
     <nav class="strip" aria-label="Recipe">
         <a href="#ingredients">Ingredients <span></span></a>
@@ -93,9 +113,10 @@
             <h1>Zuppa Toscana</h1>
             <p class="lede">A cream soup with Italian sausage, bacon, potato, and spinach or kale. It reheats well, so cook a full pot.</p>
             <div class="when" data-total="75">
-                <p><label>I want to eat at <select aria-label="Hour of the meal"><option>19:00</option></select></label></p>
+                <p><label>I want to eat at <select><option>19:00</option></select></label></p>
                 <p><span>Start at</span> <output>17:45</output></p>
                 <p class="hint"></p>
+                <a class="go" href="#cook">Cook step by step</a>
             </div>
             <div class="dish">
                 <img src="../images/soup-800.webp" width="1200" height="1200" srcset="../images/soup-480.webp 480w, ../images/soup-800.webp 800w, ../images/soup-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="A spoon of zuppa toscana over its bowl: kale, sausage and potato in cream broth.">
@@ -108,15 +129,17 @@
                 <div role="listitem" class="board" data-from="0" data-len="20" data-lane="Board"><time></time><i></i><span>Cut and slice everything</span></div>
                 <div role="listitem" class="pot" data-from="20" data-len="15" data-clock="sausage" data-lane="Pot"><time></time><i></i><span>Brown the sausage</span></div>
                 <div role="listitem" class="pot" data-from="35" data-len="10" data-clock="bacon"><time></time><i></i><span>Fry the bacon</span></div>
-                <div role="listitem" class="pot" data-from="45" data-len="5" data-clock="onion"><time></time><i></i><span>Onion, garlic</span></div>
+                <div role="listitem" class="pot" data-from="45" data-len="5" data-clock="onion"><time></time><i></i><span>Onion</span></div>
                 <div role="listitem" class="pot" data-from="50" data-len="25" data-clock="potato"><time></time><i></i><span>Boil the broth and the potatoes, add the cream</span></div>
-                <div role="listitem" class="free" data-from="53" data-len="20" data-lane="Free"><time></time><i></i><span>About 20 minutes while the potatoes boil</span></div>
+                <div role="listitem" class="free open" data-from="50" data-len="25" data-lane="Free"><time></time><i></i><span>About 20 of these minutes, while the potatoes boil</span></div>
                 <div role="listitem" class="end"><time></time><span>Eat</span></div>
                 </div>
-                <p class="lanenote">The recipe gives the stove 55 minutes and times 50 of them. The other 5 bring the broth to a boil and wilt the leaves.</p>
+                <p class="lanenote">The soup is on the stove for about 55 minutes. Clocks cover 50 of them. The other 5 bring the broth to a boil and wilt the leaves.</p>
+                <p class="lanenote guess" hidden>These times are for 6 servings. For another number they are an estimate.</p>
             </section>
 
             <section id="ingredients" aria-label="Ingredients">
+                <div>
                 <p class="portions" data-yield="6" data-forms="serving|servings"><output class="count">6</output> <span>servings</span></p>
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Fewer servings">&minus;</button>
@@ -153,6 +176,7 @@
                     </li>
                 </ul>
                 <p class="note">The amount of pepper flakes stays the same above 6 servings. You can add more to the finished soup.</p>
+                </div>
             </section>
 
             <section class="work">
@@ -164,19 +188,43 @@
                 </dl>
                 <ol class="path">
                     <li>
-                        <div class="leg" data-timer="900" data-clock="sausage" data-name="Sausage">
-                            <label><input type="checkbox"><span>Heat a Dutch oven over medium-high heat. Add <b data-ing="sausage"><span class="qty"><b>1</b> pound</span> of sausage</b> and <b data-ing="flakes"><span class="qty"><b>1 ¼</b> teaspoons</span> of pepper flakes</b> and break the meat up with a spoon as it browns. After 10 to 15 minutes no pink should be left. Lift the sausage out onto a plate and pour away the fat.</span></label>
+                        <div class="leg" data-part="0" data-was="Heat a Dutch oven">
+                            <label><input type="checkbox"><span>Cut <b data-ing="bacon"><span class="qty"><b>4</b> slices</span> of bacon</b> into ½-inch (1 cm) pieces. Dice <b data-ing="onion"><span class="qty"><b>1</b></span> large onion<span class="s" hidden>s</span></b> and slice <b data-ing="potato"><span class="qty"><b>6</b></span> medium potato<span class="s">es</span></b> thinly. Mince the garlic and strip the tough stems from the spinach or kale.</span></label>
                         </div>
                     </li>
                     <li>
-                        <div class="leg" data-timer="600" data-clock="bacon" data-name="Bacon">
-                            <label><input type="checkbox"><span>Turn the heat down to medium and fry <b data-ing="bacon"><span class="qty"><b>4</b> slices</span> of bacon</b> in the same pot for about 10 minutes, until crisp. Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add <b data-ing="onion"><span class="qty"><b>1</b></span> onion<span class="s" hidden>s</span></b> and <b data-ing="garlic"><span class="qty"><b>1</b> tablespoon</span> of garlic</b> and cook for about 5 minutes more, until the onion is soft and see-through.</span></label>
+                        <div class="leg" data-part="1" data-timer="900" data-clock="sausage" data-name="Sausage" data-was="Heat a Dutch oven">
+                            <label><input type="checkbox"><span>Heat a Dutch oven over medium-high heat. Add <b data-ing="sausage"><span class="qty"><b>1</b> pound</span> of sausage</b> and <b data-ing="flakes"><span class="qty"><b>1 ¼</b> teaspoons</span> of pepper flakes</b>. Break the meat up with a spoon for 10 to 15 minutes, as it browns.</span></label>
                         </div>
-                        <div class="leg" data-timer="300" data-clock="onion" data-name="Onion"></div>
                     </li>
                     <li>
-                        <div class="leg" data-timer="1200" data-clock="potato" data-name="Potatoes">
-                            <label><input type="checkbox"><span>Pour in <b data-ing="broth"><span class="qty"><b>5</b> cans</span> of broth</b>, turn the heat to high and bring it to a boil. Add <b data-ing="potato"><span class="qty"><b>6</b></span> potato<span class="s">es</span></b> and boil them gently for about 20 minutes, until a fork slides in easily. Turn the heat down to medium. Stir in <b data-ing="cream"><span class="qty"><b>1</b> cup</span> of cream</b>, the browned <b data-ing="sausage">sausage</b> and <b data-ing="spinach"><span class="qty"><b>¼</b> bunch</span> of spinach or kale</b>, and cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away.</span></label>
+                        <div class="leg" data-part="1" data-was="Heat a Dutch oven">
+                            <label><input type="checkbox"><span>Check the thickest piece of <b data-ing="sausage">sausage</b> with a thermometer: 71°C (160°F) for pork, 74°C (165°F) for poultry. Lift it out onto a plate and pour away the fat.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="2" data-timer="600" data-clock="bacon" data-name="Bacon" data-was="Turn the heat down">
+                            <label><input type="checkbox"><span>Turn the heat down to medium and fry <b data-ing="bacon"><span class="qty"><b>4</b> slices</span> of bacon</b> in the same pot for about 10 minutes, until crisp.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="3" data-timer="300" data-clock="onion" data-name="Onion" data-was="Turn the heat down">
+                            <label><input type="checkbox"><span>Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add <b data-ing="onion"><span class="qty"><b>1</b></span> onion<span class="s" hidden>s</span></b> and <b data-ing="garlic"><span class="qty"><b>1</b> tablespoon</span> of garlic</b> and cook for about 5 minutes, until the onion is soft and see-through.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="4" data-was="Pour in the">
+                            <label><input type="checkbox"><span>Pour in <b data-ing="broth"><span class="qty"><b>5</b> cans</span> of broth</b> (<span class="litres">about 2 litres</span>), turn the heat to high and bring it to a boil.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="4" data-timer="1200" data-clock="potato" data-name="Potatoes" data-was="Pour in the">
+                            <label><input type="checkbox"><span>Add <b data-ing="potato"><span class="qty"><b>6</b></span> potato<span class="s">es</span></b> to the boiling broth and boil them gently for about 20 minutes, until a fork slides in easily.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="4" data-was="Pour in the">
+                            <label><input type="checkbox"><span>Turn the heat down to medium. Stir in <b data-ing="cream"><span class="qty"><b>1</b> cup</span> of cream</b>, the browned <b data-ing="sausage">sausage</b> and <b data-ing="spinach"><span class="qty"><b>¼</b> bunch</span> of spinach or kale</b>. Cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away.</span></label>
                         </div>
                     </li>
                 </ol>
@@ -191,9 +239,9 @@
                 <div><h2>Serve with</h2>
                 <p>Crusty bread for the broth, and a sharp green salad to cut the cream.</p></div>
                 <div><h2>Storing</h2>
-                <p>Cool it first, then keep it in a shallow airtight container in the fridge for up to three days. Reheat it thoroughly on the stove or in the microwave.</p></div>
+                <p>Divide it into shallow containers and put them in the fridge within two hours. Eat it within three days, reheated to 74°C (165°F).</p></div>
                 <div><h2>Freezing</h2>
-                <p>It freezes for up to three months. Thaw it in the fridge overnight, then reheat it gently but thoroughly on the stove.</p></div>
+                <p>It freezes for up to three months. Thaw it in the fridge overnight, then reheat it to 74°C (165°F).</p></div>
             </section>
         </div>
 
@@ -211,7 +259,7 @@
         <div>
             <p>Adapted from “Super-Delicious Zuppa Toscana” on Allrecipes. The ingredients follow it, with kale as a second choice; the steps are written fresh.</p>
             <p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana by Joy</a> and <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki by Geoff Peters</a>, both <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. They are cropped and lightened. The roll on its own is cut out and retouched.</p>
-            <p>Set in Young Serif and Ysabeau. The book in the evening sun is computed, not photographed.</p>
+            <p>Set in Young Serif and Ysabeau.</p>
             <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Source code</a>, MIT licence.</p>
         </div>
     </footer>

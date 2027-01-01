@@ -1,8 +1,11 @@
+const KEEP = {
+    read: (key) => { try { return localStorage.getItem(`cook:${key}`); } catch { return null; } },
+    write: (key, value) => { try { localStorage.setItem(`cook:${key}`, value); } catch { } },
+};
+
 (() => {
-    const root = document.documentElement;
+    const root = document.documentElement, { read, write } = KEEP;
     const pl = root.lang === "pl";
-    const read = (key) => { try { return localStorage.getItem(`cook:${key}`); } catch { return null; } };
-    const write = (key, value) => { try { localStorage.setItem(`cook:${key}`, value); } catch { /* It holds for this page. */ } };
     const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const darkSystem = matchMedia("(prefers-color-scheme: dark)");
     let motionChoice = read("motion");

@@ -6,9 +6,9 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Futomaki Sushi | Cook Book Chronicles</title>
-    <meta name="description" content="Futomaki sushi: thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, four steps, 45 mins plus time to cool the rice.">
+    <meta name="description" content="Futomaki sushi: thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, six short steps, 45 mins plus time to cool the rice.">
     <meta property="og:title" content="Futomaki Sushi">
-    <meta property="og:description" content="Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, four steps, 45 mins plus time to cool the rice.">
+    <meta property="og:description" content="Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, six short steps, 45 mins plus time to cool the rice.">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://netbr3ak.github.io/Cook-book-Chronicles/recipes_list/futomaki_sushi.html">
@@ -26,12 +26,12 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="preload" as="font" type="font/woff2" href="../fonts/young-serif.woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../recipe.css">
     <script src="../site.js"></script>
     <script defer src="../quantities.js"></script>
     <script defer src="../when.js"></script>
     <script defer src="../recipe.js"></script>
-    <script defer src="../clocks.js"></script>
-    <script defer src="../plan.js"></script>
+    <script defer src="../cooking.js"></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -66,7 +66,15 @@
         "recipeInstructions": [
             {
                 "@type": "HowToStep",
-                "text": "Cook 2 cups of sushi rice according to the package instructions, about 20 minutes. Mix 2 tablespoons of rice vinegar, 1 tablespoon of sugar and ½ teaspoon of salt in a small bowl, fold the mixture into the cooked rice and let it cool to room temperature."
+                "text": "Cook 2 cups of sushi rice according to the package instructions, about 20 minutes."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Mix 2 tablespoons of rice vinegar, 1 tablespoon of sugar and ½ teaspoon of salt in a small bowl and fold the mixture into the cooked rice. Take the rice out of the pot and cool it to room temperature, ideally within an hour."
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Cut 1 cucumber into matchsticks and slice 1 avocado."
             },
             {
                 "@type": "HowToStep",
@@ -74,7 +82,7 @@
             },
             {
                 "@type": "HowToStep",
-                "text": "Arrange the fillings in a line across the rice. For 4 rolls you have 8 shrimp, 4 crab sticks, 1 cucumber, 1 avocado and 4 slices of tamagoyaki."
+                "text": "Arrange the fillings across the rice. For 4 rolls you have 8 shrimp, 4 crab sticks, 4 slices of tamagoyaki, the cucumber and the avocado."
             },
             {
                 "@type": "HowToStep",
@@ -86,7 +94,7 @@
 </head>
 
 <body class="recipe roll" data-recipe="futomaki">
-    <header class="bar"><a href="../index.html#futomaki">Cook Book Chronicles</a><a class="lang" href="../pl/futomaki_sushi.html" hreflang="pl" lang="pl" aria-label="Polski">PL</a></header>
+    <header class="bar"><a href="../index.html#futomaki">Cook Book Chronicles</a><a class="lang" href="../pl/futomaki_sushi.html" hreflang="pl" lang="pl" aria-label="PL, Polski">PL</a></header>
 
     <nav class="strip" aria-label="Recipe">
         <a href="#ingredients">Ingredients <span></span></a>
@@ -97,9 +105,10 @@
             <h1>Futomaki Sushi</h1>
             <p class="lede">Thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Cool the rice fully before you roll it.</p>
             <div class="when" data-total="45" data-open="Start at">
-                <p><label>I want to eat at <select aria-label="Hour of the meal"><option>19:00</option></select></label></p>
+                <p><label>I want to eat at <select><option>19:00</option></select></label></p>
                 <p><span>Start before</span> <output>18:15</output></p>
                 <p class="hint"></p>
+                <a class="go" href="#cook">Cook step by step</a>
             </div>
             <div class="dish">
                 <img src="../images/roll-800.webp" width="1200" height="1200" srcset="../images/roll-480.webp 480w, ../images/roll-800.webp 800w, ../images/roll-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="One cut futomaki roll from above: rice in seaweed around omelette, crab stick, cucumber and pickles.">
@@ -117,9 +126,11 @@
                 </div>
             <p class="cooling"><span>The rice cools for</span> <button type="button" data-cool="-10" aria-label="Fewer">&minus;</button><output></output><button type="button" data-cool="10" aria-label="More">+</button></p>
                 <p class="lanenote">The recipe gives no time for cooling, only the goal: room temperature. Set the time your rice needs and the whole plan moves.</p>
+                <p class="lanenote guess" hidden>These times are for 4 rolls. For another number they are an estimate.</p>
             </section>
 
             <section id="ingredients" aria-label="Ingredients">
+                <div>
                 <p class="portions" data-yield="4" data-forms="roll|rolls"><output class="count">4</output> <span>rolls</span></p>
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Fewer rolls">&minus;</button>
@@ -159,6 +170,7 @@
                     </li>
                 </ul>
                 <p class="note">The amount of salt stays the same above 4 rolls. Adjust it to your taste, and try the rice before you roll it.</p>
+                </div>
             </section>
 
             <section class="work">
@@ -170,22 +182,32 @@
                 </dl>
                 <ol class="path">
                     <li>
-                        <div class="leg" data-timer="1200" data-clock="rice" data-name="Rice">
-                            <label><input type="checkbox"><span>Cook <b data-ing="rice"><span class="qty"><b>2</b> cups</span> of sushi rice</b> according to the package instructions, about 20 minutes. Mix <b data-ing="vinegar"><span class="qty"><b>2</b> tablespoons</span> of rice vinegar</b>, <b data-ing="sugar"><span class="qty"><b>1</b> tablespoon</span> of sugar</b> and <b data-ing="salt"><span class="qty"><b>½</b> teaspoon</span> of salt</b> in a small bowl, fold the mixture into the cooked rice and let it cool to room temperature.</span></label>
+                        <div class="leg" data-part="0" data-timer="1200" data-clock="rice" data-name="Rice" data-was="Cook the sushi rice">
+                            <label><input type="checkbox"><span>Cook <b data-ing="rice"><span class="qty"><b>2</b> cups</span> of sushi rice</b> according to the package instructions, about 20 minutes.</span></label>
                         </div>
                     </li>
                     <li>
-                        <div class="leg">
+                        <div class="leg" data-part="1" data-was="Cook the sushi rice">
+                            <label><input type="checkbox"><span>Mix <b data-ing="vinegar"><span class="qty"><b>2</b> tablespoons</span> of rice vinegar</b>, <b data-ing="sugar"><span class="qty"><b>1</b> tablespoon</span> of sugar</b> and <b data-ing="salt"><span class="qty"><b>½</b> teaspoon</span> of salt</b> in a small bowl and fold the mixture into the cooked rice. Take the rice out of the pot and cool it to room temperature, ideally within an hour.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="2" data-was="Arrange the fillings">
+                            <label><input type="checkbox"><span>Cut <b data-ing="cucumber"><span class="qty"><b>1</b></span> cucumber<span class="s" hidden>s</span></b> into matchsticks and slice <b data-ing="avocado"><span class="qty"><b>1</b></span> avocado<span class="s" hidden>s</span></b>.</span></label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="leg" data-part="2" data-was="Place a sheet">
                             <label><input type="checkbox"><span>Place a sheet of <b data-ing="nori">nori</b> on a bamboo mat. With wet hands, spread a thin, even layer of <b data-ing="rice">rice</b> over the nori and leave a small border at the top.</span></label>
                         </div>
                     </li>
                     <li>
-                        <div class="leg">
-                            <label><input type="checkbox"><span>Arrange the fillings in a line across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have <b data-ing="shrimp"><span class="qty"><b>8</b></span> shrimp</b>, <b data-ing="crab"><span class="qty"><b>4</b></span> crab stick<span class="s">s</span></b>, <b data-ing="cucumber"><span class="qty"><b>1</b></span> cucumber<span class="s" hidden>s</span></b>, <b data-ing="avocado"><span class="qty"><b>1</b></span> avocado<span class="s" hidden>s</span></b> and <b data-ing="tamago"><span class="qty"><b>4</b> slices</span> of tamagoyaki</b>.</span></label>
+                        <div class="leg" data-part="2" data-was="Arrange the fillings">
+                            <label><input type="checkbox"><span>Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have <b data-ing="shrimp"><span class="qty"><b>8</b></span> shrimp</b>, <b data-ing="crab"><span class="qty"><b>4</b></span> crab stick<span class="s">s</span></b>, <b data-ing="tamago"><span class="qty"><b>4</b> slices</span> of tamagoyaki</b>, the <b data-ing="cucumber">cucumber</b> and the <b data-ing="avocado">avocado</b>.</span></label>
                         </div>
                     </li>
                     <li>
-                        <div class="leg">
+                        <div class="leg" data-part="2" data-was="Roll the sushi">
                             <label><input type="checkbox"><span>Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the <b data-ing="nori">nori</b> with a little water and slice the roll with a sharp wet knife.</span></label>
                         </div>
                     </li>
@@ -201,7 +223,7 @@
                 <div><h2>Serve with</h2>
                 <p>Pickled ginger, wasabi and soy sauce for dipping. Miso soup and edamame turn it into a full meal.</p></div>
                 <div><h2>Storing</h2>
-                <p>Keep leftovers in an airtight container in the fridge for up to 24 hours. The rice hardens, so it is much better on the day.</p></div>
+                <p>Put leftovers in the fridge in an airtight container, ideally within an hour, and eat them within 24 hours. The rice hardens, so the rolls are best on the same day.</p></div>
             </section>
         </div>
 
@@ -219,7 +241,7 @@
         <div>
             <p>Recipe written up from home practice. It follows no single published source.</p>
             <p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana by Joy</a> and <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki by Geoff Peters</a>, both <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. They are cropped and lightened. The roll on its own is cut out and retouched.</p>
-            <p>Set in Young Serif and Ysabeau. The book in the evening sun is computed, not photographed.</p>
+            <p>Set in Young Serif and Ysabeau.</p>
             <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Source code</a>, MIT licence.</p>
         </div>
     </footer>
