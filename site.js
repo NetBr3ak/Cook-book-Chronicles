@@ -1,6 +1,6 @@
-
 (() => {
     const root = document.documentElement;
+    const pl = root.lang === "pl";
     const read = (key) => { try { return localStorage.getItem(`cook:${key}`); } catch { return null; } };
     const write = (key, value) => { try { localStorage.setItem(`cook:${key}`, value); } catch { /* It holds for this page. */ } };
     const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -19,32 +19,21 @@
     if (read("theme")) applyTheme(read("theme"));
     applyMotion();
     root.dataset.js = "";
-    lessMotion.addEventListener("change", applyMotion);
 
-
-    const turn = ({ viewTransition }, url) => {
-        if (!viewTransition) return;
-        if (root.hasAttribute("data-still")) return viewTransition.skipTransition();
-        const chosen = [...document.querySelectorAll(".go")].find((link) => link.href === url)?.parentElement;
-        if (!chosen) return;
-        const named = [...document.querySelectorAll(".dish, h1, h2")];
-        for (const el of named) el.style.viewTransitionName = el.parentElement !== chosen ? "none" : el.matches(".dish") ? "dish" : "name";
-        viewTransition.finished.finally(() => { for (const el of named) el.style.viewTransitionName = ""; });
-    };
-    addEventListener("pageswap", (event) => turn(event, event.activation?.entry.url));
-    addEventListener("pagereveal", (event) => document.querySelector(".home") && turn(event, window.navigation?.activation?.from?.url));
-
+    for (const type of ["pageswap", "pagereveal"]) addEventListener(type, ({ viewTransition }) => {
+        if (root.hasAttribute("data-still")) viewTransition?.skipTransition();
+    });
 
     addEventListener("DOMContentLoaded", () => {
         const bar = document.querySelector(".bar");
         bar.insertAdjacentHTML("beforeend",
-            `<button type="button" aria-label="Motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8 5v14m8-14v14"/><path class="off" d="M7 5v14l12-7z"/></svg></button>
-            <button type="button" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bowl" d="M2 9h20a10 10 0 0 1-20 0z"/></svg></button>`);
+            `<button type="button" aria-label="${pl ? "Ruch" : "Motion"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8.5 5v14m7-14v14"/><path class="off" d="M8 5v14l11-7z"/></svg></button>
+            <button type="button" aria-label="${pl ? "Ciemny motyw" : "Dark theme"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M4 16a8 8 0 0 1 16 0zM10 16a2 2 0 0 0 4 0"/><path class="off" d="M5 20l-1 2m8-2v2m7-2l1 2"/></svg></button>`);
         const [motion, theme] = bar.querySelectorAll("button");
-        let latest;
         const show = () => {
             motion.setAttribute("aria-pressed", String(!root.hasAttribute("data-still")));
             theme.setAttribute("aria-pressed", String(isDark()));
+            dispatchEvent(new Event("look"));
         };
         motion.addEventListener("click", () => {
             motionChoice = root.hasAttribute("data-still") ? "moving" : "still";
@@ -54,25 +43,12 @@
         });
         theme.addEventListener("click", () => {
             const next = isDark() ? "light" : "dark";
-            const change = () => { applyTheme(next); show(); };
             write("theme", next);
-            if (!document.startViewTransition || root.hasAttribute("data-still")) return change();
-            root.dataset.turn = "";
-            const turning = latest = document.startViewTransition(change);
-            turning.finished.finally(() => { if (turning === latest) delete root.dataset.turn; });
-        });
-        // While the theme changes, every press lands on the root. The bar lies over the page; a table in the list is one link.
-        root.addEventListener("click", ({ target, clientX: x, clientY: y }) => {
-            if (target !== root) return;
-            const under = (el) => {
-                const box = el.getBoundingClientRect();
-                return x > box.left && x < box.right && y > box.top && y < box.bottom;
-            };
-            const hit = [...(under(bar) ? bar : document).querySelectorAll("a, button, label, article, aside")].find(under);
-            (hit?.querySelector(".go") ?? hit)?.click();
+            applyTheme(next);
+            show();
         });
         darkSystem.addEventListener("change", show);
-        lessMotion.addEventListener("change", show);
+        lessMotion.addEventListener("change", () => { applyMotion(); show(); });
         show();
     });
 })();
