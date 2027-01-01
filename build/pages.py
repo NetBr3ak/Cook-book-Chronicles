@@ -62,14 +62,14 @@ zuppa=dict(id='zuppa',cls='soup',file='zuppa_toscana.html',img='soup',other='fut
   lanes=[('Board','Cut and slice everything'),('Pot','Brown the sausage'),('','Fry the bacon'),('','Onion'),('','Boil the broth and the potatoes, add the cream'),('Free','About 20 of these minutes, while the potatoes boil')],
   lanenote='The soup is on the stove for about 55 minutes. Clocks cover 50 of them. The other 5 bring the broth to a boil and wilt the leaves.',
   steps=[
-   (None,0,'Heat a Dutch oven',f'Cut {q("bacon","4","slices"," of bacon")} into ½-inch (1 cm) pieces. Dice {q("onion","1",""," large onion"+s("s",True))} and slice {q("potato","6",""," medium potato"+s("es"))} thinly. Mince the garlic and strip the tough stems from the spinach or kale.'),
-   (('sausage',900,'Sausage'),1,'Heat a Dutch oven',f'Heat a Dutch oven over medium-high heat. Add {q("sausage","1","pound"," of sausage")} and {q("flakes","1 ¼","teaspoons"," of pepper flakes")}. Break the meat up with a spoon for 10 to 15 minutes, as it browns.'),
-   (None,1,'Heat a Dutch oven',f'Check the thickest piece of {i("sausage","sausage")} with a thermometer: 71°C (160°F) for pork, 74°C (165°F) for poultry. Lift it out onto a plate and pour away the fat.'),
-   (('bacon',600,'Bacon'),2,'Turn the heat down',f'Turn the heat down to medium and fry {q("bacon","4","slices"," of bacon")} in the same pot for about 10 minutes, until crisp.'),
-   (('onion',300,'Onion'),3,'Turn the heat down',f'Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add {q("onion","1","", " onion"+s("s",True))} and {q("garlic","1","tablespoon"," of garlic")} and cook for about 5 minutes, until the onion is soft and see-through.'),
-   (None,4,'Pour in the',f'Pour in {q("broth","5","cans"," of broth")} (<span class="litres">about 2 litres</span>), turn the heat to high and bring it to a boil.'),
-   (('potato',1200,'Potatoes'),4,'Pour in the',f'Add {q("potato","6",""," potato"+s("es"))} to the boiling broth and boil them gently for about 20 minutes, until a fork slides in easily.'),
-   (None,4,'Pour in the',f'Turn the heat down to medium. Stir in {q("cream","1","cup"," of cream")}, the browned {i("sausage","sausage")} and {q("spinach","¼","bunch"," of spinach or kale")}. Cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away.')],
+   (None,0,f'Cut {q("bacon","4","slices"," of bacon")} into ½-inch (1 cm) pieces. Dice {q("onion","1",""," large onion"+s("s",True))} and slice {q("potato","6",""," medium potato"+s("es"))} thinly. Mince the garlic and strip the tough stems from the spinach or kale.'),
+   (('sausage',900,'Sausage'),1,f'Heat a Dutch oven over medium-high heat. Add {q("sausage","1","pound"," of sausage")} and {q("flakes","1 ¼","teaspoons"," of pepper flakes")}. Break the meat up with a spoon for 10 to 15 minutes, as it browns.'),
+   (None,1,f'Check the thickest piece of {i("sausage","sausage")} with a thermometer: 71°C (160°F) for pork, 74°C (165°F) for poultry. Lift it out onto a plate and pour away the fat.'),
+   (('bacon',600,'Bacon'),2,f'Turn the heat down to medium and fry {q("bacon","4","slices"," of bacon")} in the same pot for about 10 minutes, until crisp.'),
+   (('onion',300,'Onion'),3,f'Pour off most of the fat, keeping a few spoonfuls in the pot with the bacon. Add {q("onion","1","", " onion"+s("s",True))} and {q("garlic","1","tablespoon"," of garlic")} and cook for about 5 minutes, until the onion is soft and see-through.'),
+   (None,4,f'Pour in {q("broth","5","cans"," of broth")} (<span class="litres">about 2 litres</span>), turn the heat to high and bring it to a boil.'),
+   (('potato',1200,'Potatoes'),4,f'Add {q("potato","6",""," potato"+s("es"))} to the boiling broth and boil them gently for about 20 minutes, until a fork slides in easily.'),
+   (None,4,f'Turn the heat down to medium. Stir in {q("cream","1","cup"," of cream")}, the browned {i("sausage","sausage")} and {q("spinach","¼","bunch"," of spinach or kale")}. Cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away.')],
   notes=[('Serve with','Crusty bread for the broth, and a sharp green salad to cut the cream.'),('Storing','Divide it into shallow containers and put them in the fridge within two hours. Eat it within three days, reheated to 74°C (165°F).'),('Freezing','It freezes for up to three months. Thaw it in the fridge overnight, then reheat it to 74°C (165°F).')],
   source='Adapted from “Super-Delicious Zuppa Toscana” on Allrecipes. The ingredients follow it, with kale as a second choice; the steps are written fresh.'),
  pl=dict(name='Zuppa toscana',go='Ugotuj zupę',with_='Kiełbasa, boczek, ziemniaki, szpinak lub jarmuż',meta='1 godz. 15 min, 6 porcji',
@@ -90,14 +90,14 @@ zuppa=dict(id='zuppa',cls='soup',file='zuppa_toscana.html',img='soup',other='fut
   lanes=[('Deska','Pokrój wszystkie składniki'),('Garnek','Zrumień kiełbasę'),('','Usmaż boczek'),('','Cebula'),('','Zagotuj bulion i ziemniaki, dodaj śmietankę'),('Wolne','Około 20 z tych minut, gdy gotują się ziemniaki')],
   lanenote='Gotowanie zajmuje około 55 minut. Minutniki odmierzają 50, a pozostałe 5 to zagotowanie bulionu i zmiękczenie liści.',
   steps=[
-   (None,0,'',f'Pokrój {q("bacon","4","plastry"," boczku")} na kawałki po 1\u00a0cm, {q("onion","1","", " "+noun("dużą cebulę|duże cebule|dużych cebul|dużej cebuli",0))} w kostkę, a {q("potato","6",""," "+noun("średni ziemniak|średnie ziemniaki|średnich ziemniaków|średniego ziemniaka",2))} w cienkie plastry. Posiekaj czosnek i odetnij twarde łodygi szpinaku lub jarmużu.'),
-   (('sausage',900,'Kiełbasa'),1,'',f'Rozgrzej żeliwny garnek na średnio dużym ogniu. Wrzuć {q("sausage","450","g"," kiełbasy")} i {q("flakes","1 ¼","łyżeczki"," płatków chili")}. Smaż przez 10–15 minut i rozdrabniaj mięso łyżką, aż się zrumieni.'),
-   (None,1,'',f'Zmierz termometrem najgrubszy kawałek {i("sausage","kiełbasy")}: wieprzowa musi mieć 71°C, a drobiowa 74°C. Przełóż ją na talerz i wylej tłuszcz.'),
-   (('bacon',600,'Boczek'),2,'',f'Zmniejsz ogień do średniego i smaż {q("bacon","4","plastry"," boczku")} w tym samym garnku przez około 10 minut, aż będzie chrupiący.'),
-   (('onion',300,'Cebula'),3,'',f'Odlej większość tłuszczu, a kilka łyżek zostaw w garnku razem z boczkiem. Dodaj {q("onion","1","", " "+noun("cebulę|cebule|cebul|cebuli",0))} i {q("garlic","1","łyżkę"," czosnku")}. Smaż około 5 minut, aż cebula zmięknie i się zeszkli.'),
-   (None,4,'',f'Wlej {q("broth","5","puszek"," bulionu")} (<span class="litres">około 2 l</span>), zwiększ ogień do dużego i zagotuj.'),
-   (('potato',1200,'Ziemniaki'),4,'',f'Dodaj {q("potato","6",""," "+noun("ziemniak|ziemniaki|ziemniaków|ziemniaka",2))} do wrzącego bulionu i gotuj łagodnie przez około 20 minut, aż widelec wejdzie w nie bez oporu.'),
-   (None,4,'',f'Zmniejsz ogień do średniego. Wmieszaj {q("cream","240","ml"," śmietanki")}, podsmażoną {i("sausage","kiełbasę")} i {q("spinach","¼","pęczka"," szpinaku lub jarmużu")}. Gotuj kilka minut, aż liście zmiękną, a kiełbasa będzie gorąca. Podawaj od razu.')],
+   (None,0,f'Pokrój {q("bacon","4","plastry"," boczku")} na kawałki po 1\u00a0cm, {q("onion","1","", " "+noun("dużą cebulę|duże cebule|dużych cebul|dużej cebuli",0))} w kostkę, a {q("potato","6",""," "+noun("średni ziemniak|średnie ziemniaki|średnich ziemniaków|średniego ziemniaka",2))} w cienkie plastry. Posiekaj czosnek i odetnij twarde łodygi szpinaku lub jarmużu.'),
+   (('sausage',900,'Kiełbasa'),1,f'Rozgrzej żeliwny garnek na średnio dużym ogniu. Wrzuć {q("sausage","450","g"," kiełbasy")} i {q("flakes","1 ¼","łyżeczki"," płatków chili")}. Smaż przez 10–15 minut i rozdrabniaj mięso łyżką, aż się zrumieni.'),
+   (None,1,f'Zmierz termometrem najgrubszy kawałek {i("sausage","kiełbasy")}: wieprzowa musi mieć 71°C, a drobiowa 74°C. Przełóż ją na talerz i wylej tłuszcz.'),
+   (('bacon',600,'Boczek'),2,f'Zmniejsz ogień do średniego i smaż {q("bacon","4","plastry"," boczku")} w tym samym garnku przez około 10 minut, aż będzie chrupiący.'),
+   (('onion',300,'Cebula'),3,f'Odlej większość tłuszczu, a kilka łyżek zostaw w garnku razem z boczkiem. Dodaj {q("onion","1","", " "+noun("cebulę|cebule|cebul|cebuli",0))} i {q("garlic","1","łyżkę"," czosnku")}. Smaż około 5 minut, aż cebula zmięknie i się zeszkli.'),
+   (None,4,f'Wlej {q("broth","5","puszek"," bulionu")} (<span class="litres">około 2 l</span>), zwiększ ogień do dużego i zagotuj.'),
+   (('potato',1200,'Ziemniaki'),4,f'Dodaj {q("potato","6",""," "+noun("ziemniak|ziemniaki|ziemniaków|ziemniaka",2))} do wrzącego bulionu i gotuj łagodnie przez około 20 minut, aż widelec wejdzie w nie bez oporu.'),
+   (None,4,f'Zmniejsz ogień do średniego. Wmieszaj {q("cream","240","ml"," śmietanki")}, podsmażoną {i("sausage","kiełbasę")} i {q("spinach","¼","pęczka"," szpinaku lub jarmużu")}. Gotuj kilka minut, aż liście zmiękną, a kiełbasa będzie gorąca. Podawaj od razu.')],
   notes=[('Podawaj z','Chrupiącym chlebem do bulionu i ostrą zieloną sałatą, która przełamie śmietankę.'),('Przechowywanie','Rozlej do płytkich pojemników i wstaw do lodówki w ciągu dwóch godzin. Zjedz w ciągu trzech dni, odgrzaną do 74°C.'),('Mrożenie','Możesz ją mrozić do trzech miesięcy. Rozmroź przez noc w lodówce, a potem odgrzej do 74°C.')],
   source='Na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes. Składniki są te same, a jarmuż jest drugą możliwością; kroki napisano od nowa.'))
 
@@ -120,12 +120,12 @@ futo=dict(id='futomaki',cls='roll',file='futomaki_sushi.html',img='roll',other='
   lanenote='The recipe gives no time for cooling, only the goal: room temperature. Set the time your rice needs and the whole plan moves.',
   cool='The rice cools for',
   steps=[
-   (('rice',1200,'Rice'),0,'Cook the sushi rice',f'Cook {q("rice","2","cups"," of sushi rice")} according to the package instructions, about 20 minutes.'),
-   (None,1,'Cook the sushi rice',f'Mix {q("vinegar","2","tablespoons"," of rice vinegar")}, {q("sugar","1","tablespoon"," of sugar")} and {q("salt","½","teaspoon"," of salt")} in a small bowl and fold the mixture into the cooked rice. Take the rice out of the pot and cool it to room temperature, ideally within an hour.'),
-   (None,2,'Arrange the fillings',f'Cut {q("cucumber","1",""," cucumber"+s("s",True))} into matchsticks and slice {q("avocado","1",""," avocado"+s("s",True))}.'),
-   (None,2,'Place a sheet',f'Place a sheet of {i("nori","nori")} on a bamboo mat. With wet hands, spread a thin, even layer of {i("rice","rice")} over the nori and leave a small border at the top.'),
-   (None,2,'Arrange the fillings',f'Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have {q("shrimp","8",""," shrimp")}, {q("crab","4",""," crab stick"+s("s"))}, {q("tamago","4","slices"," of tamagoyaki")}, the {i("cucumber","cucumber")} and the {i("avocado","avocado")}.'),
-   (None,2,'Roll the sushi',f'Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the {i("nori","nori")} with a little water and slice the roll with a sharp wet knife.')],
+   (('rice',1200,'Rice'),0,f'Cook {q("rice","2","cups"," of sushi rice")} according to the package instructions, about 20 minutes.'),
+   (None,1,f'Mix {q("vinegar","2","tablespoons"," of rice vinegar")}, {q("sugar","1","tablespoon"," of sugar")} and {q("salt","½","teaspoon"," of salt")} in a small bowl and fold the mixture into the cooked rice. Take the rice out of the pot and cool it to room temperature, ideally within an hour.'),
+   (None,2,f'Cut {q("cucumber","1",""," cucumber"+s("s",True))} into matchsticks and slice {q("avocado","1",""," avocado"+s("s",True))}.'),
+   (None,2,f'Place a sheet of {i("nori","nori")} on a bamboo mat. With wet hands, spread a thin, even layer of {i("rice","rice")} over the nori and leave a small border at the top.'),
+   (None,2,f'Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have {q("shrimp","8",""," shrimp")}, {q("crab","4",""," crab stick"+s("s"))}, {q("tamago","4","slices"," of tamagoyaki")}, the {i("cucumber","cucumber")} and the {i("avocado","avocado")}.'),
+   (None,2,f'Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the {i("nori","nori")} with a little water and slice the roll with a sharp wet knife.')],
   notes=[('Serve with','Pickled ginger, wasabi and soy sauce for dipping. Miso soup and edamame turn it into a full meal.'),('Storing','Put leftovers in the fridge in an airtight container, ideally within an hour, and eat them within 24 hours. The rice hardens, so the rolls are best on the same day.')],
   source='Recipe written up from home practice. It follows no single published source.'),
  pl=dict(name='Futomaki',go='Zwiń sushi',with_='Krewetki, paluszki krabowe, awokado, tamagoyaki',meta='45 min i czas studzenia, 4 rolki',
@@ -145,12 +145,12 @@ futo=dict(id='futomaki',cls='roll',file='futomaki_sushi.html',img='roll',other='
   lanenote='Przepis nie podaje czasu studzenia, tylko cel: temperaturę pokojową. Ustaw czas, jakiego potrzebuje twój ryż, a przesunie się cały plan.',
   cool='Ryż stygnie przez',
   steps=[
-   (('rice',1200,'Ryż'),0,'',f'Ugotuj {q("rice","470","ml"," ryżu do sushi")} zgodnie z instrukcją na opakowaniu, około 20 minut.'),
-   (None,1,'',f'W małej misce wymieszaj {q("vinegar","2","łyżki"," octu ryżowego")}, {q("sugar","1","łyżkę"," cukru")} i {q("salt","½","łyżeczki"," soli")} i delikatnie połącz z ugotowanym ryżem. Przełóż ryż z garnka i ostudź go do temperatury pokojowej, najlepiej w ciągu godziny.'),
-   (None,2,'',f'Pokrój {q("cucumber","1",""," "+noun("ogórek|ogórki|ogórków|ogórka",0))} w słupki, a {q("avocado","1",""," awokado")} w plasterki.'),
-   (None,2,'',f'Połóż arkusz {i("nori","nori")} na macie bambusowej. Mokrymi dłońmi rozprowadź na nim cienką, równą warstwę {i("rice","ryżu")} i zostaw wąski margines u góry.'),
-   (None,2,'',f'Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz {q("shrimp","8",""," "+noun("krewetkę|krewetki|krewetek|krewetki",2))}, {q("crab","4",""," "+noun("paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi",1))}, {q("tamago","4","plastry"," tamagoyaki")}, {i("cucumber","ogórek")} i {i("avocado","awokado")}.'),
-   (None,2,'',f'Zwiń ciasno rolkę za pomocą maty, lekko ją dociskając. Sklej brzeg {i("nori","nori")} odrobiną wody i pokrój rolkę ostrym, mokrym nożem.')],
+   (('rice',1200,'Ryż'),0,f'Ugotuj {q("rice","470","ml"," ryżu do sushi")} zgodnie z instrukcją na opakowaniu, około 20 minut.'),
+   (None,1,f'W małej misce wymieszaj {q("vinegar","2","łyżki"," octu ryżowego")}, {q("sugar","1","łyżkę"," cukru")} i {q("salt","½","łyżeczki"," soli")} i delikatnie połącz z ugotowanym ryżem. Przełóż ryż z garnka i ostudź go do temperatury pokojowej, najlepiej w ciągu godziny.'),
+   (None,2,f'Pokrój {q("cucumber","1",""," "+noun("ogórek|ogórki|ogórków|ogórka",0))} w słupki, a {q("avocado","1",""," awokado")} w plasterki.'),
+   (None,2,f'Połóż arkusz {i("nori","nori")} na macie bambusowej. Mokrymi dłońmi rozprowadź na nim cienką, równą warstwę {i("rice","ryżu")} i zostaw wąski margines u góry.'),
+   (None,2,f'Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz {q("shrimp","8",""," "+noun("krewetkę|krewetki|krewetek|krewetki",2))}, {q("crab","4",""," "+noun("paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi",1))}, {q("tamago","4","plastry"," tamagoyaki")}, {i("cucumber","ogórek")} i {i("avocado","awokado")}.'),
+   (None,2,f'Zwiń ciasno rolkę za pomocą maty, lekko ją dociskając. Sklej brzeg {i("nori","nori")} odrobiną wody i pokrój rolkę ostrym, mokrym nożem.')],
   notes=[('Podawaj z','Marynowanym imbirem, wasabi i sosem sojowym do maczania. Z zupą miso i edamame to pełny posiłek.'),('Przechowywanie','Resztę włóż do lodówki w szczelnym pojemniku, najlepiej w ciągu godziny, i zjedz w ciągu 24 godzin. Ryż twardnieje, więc rolki najlepiej zjeść tego samego dnia.')],
   source='Przepis spisany z domowej praktyki. Nie opiera się na jednym opublikowanym źródle.'))
 REC={'zuppa':zuppa,'futomaki':futo}
@@ -258,13 +258,12 @@ def recipe(L,r):
     plain=[words(x) for x in re.findall(r'<li[^>]*>(.*?)</li>',ings,re.S)]
     if L is en: plain=[x.replace('1 ¼','1 1/4').replace('¼','1/4') if not x.startswith('4 slices') else x for x in plain]; plain=[x.replace('½ teaspoon','1/2 teaspoon') for x in plain]
     ld["recipeIngredient"]=plain
-    ld["recipeInstructions"]=[{"@type":"HowToStep","text":words(x[3])} for x in t['steps']]
+    ld["recipeInstructions"]=[{"@type":"HowToStep","text":words(x[2])} for x in t['steps']]
     steps=''
-    for f,part,was,st in t['steps']:
+    for f,part,st in t['steps']:
         a=f' data-timer="{f[1]}" data-clock="{f[0]}" data-name="{f[2]}"' if f else ''
-        # data-was: how the step of the first version began, so that its ticks can be moved over.
         steps+=f'''                    <li>
-                        <div class="leg" data-part="{part}"{a}{f' data-was="{was}"' if was else ''}>
+                        <div class="leg" data-part="{part}"{a}>
                             <label><input type="checkbox"><span>{st}</span></label>
                         </div>
                     </li>

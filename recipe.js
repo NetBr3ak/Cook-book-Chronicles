@@ -26,23 +26,11 @@ const COOK = (() => {
     const breathe = () => dispatchEvent(new Event("breath"));
 
     const boxes = $$("main input[type=checkbox]").map((input) => {
-        const item = input.closest("[data-qty]"), { part, was } = input.closest(".leg")?.dataset ?? {};
+        const item = input.closest("[data-qty]"), part = input.closest(".leg")?.dataset.part;
         const key = `check:${item ? item.dataset.ing : [...input.closest("ol").children].indexOf(input.closest("li")) + 1}`;
-        return { input, key, step: !item, part, was: was ?? input.labels[0].textContent.trim() };
+        return { input, key, step: !item, part };
     });
     const steps = boxes.filter((box) => box.step).map((box) => box.input);
-
-    // Keys of the first version held the text of the step. One goes only when all that replace it are there.
-    try {
-        const before = `cook:${location.pathname}:`;
-        for (const old of Object.keys(sessionStorage).filter((key) => key.startsWith(before))) {
-            const [, name, rest] = /^(\w+):?(.*)$/s.exec(old.slice(before.length));
-            const to = name === "check" ? boxes.filter((box) => box.step ? rest.startsWith(box.was) : rest === box.was).map((box) => box.key)
-                : name === "timer" ? $$(`[data-timer="${parseInt(rest)}"]`).map((leg) => `clock:${leg.dataset.clock}`) : [name];
-            for (const key of to) if (stored(key) === null) save(key, name === "check" ? Date.now() : sessionStorage.getItem(old));
-            if (to.length && to.every(stored)) sessionStorage.removeItem(old);
-        }
-    } catch { }
 
     const lanes = $$(".lanes [data-from]:not(.free)");
     const parts = () => lanes.map((lane, n) => {
