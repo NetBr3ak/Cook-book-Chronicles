@@ -1,6 +1,3 @@
-/* The leaf of the open book. The pages are ordinary HTML; only the sheet that turns is drawn, on a WebGL mesh that
-   curls round a cylinder. The cylinder follows the finger. Without WebGL or without motion the pages change at once. */
-
 (() => {
     const root = document.documentElement;
     const book = document.querySelector(".book");
@@ -9,7 +6,8 @@
     const wide = matchMedia("(min-width: 900px), (min-width: 640px) and (orientation: landscape)");
     const night = matchMedia("(prefers-color-scheme: dark)");
     const still = () => root.hasAttribute("data-still");
-    let at = Math.max(0, spreads.findIndex((spread) => `#${spread.id}` === location.hash));
+    const named = () => spreads.findIndex((spread) => `#${spread.id}` === location.hash);
+    let at = Math.max(0, named());
 
     const settle = () => {
         spreads.forEach((spread, i) => { spread.inert = i !== at; });
@@ -19,15 +17,12 @@
         const held = document.activeElement === tabs[next];
         at = next;
         settle();
-        // The tab of the open page is hidden, so the hand stays on the tab of the other one.
         if (held) tabs[next ? 0 : 1].focus({ preventScroll: true });
-        // The way back from a recipe leads to the page that was open.
         history.replaceState(null, "", at ? `#${spreads[at].id}` : location.pathname);
     };
     settle();
     if (location.hash) scrollTo(0, 0);
 
-    /* Drawing of a page: the browser has laid it out, this only copies places, colours and words. */
     const RATIO = () => Math.min(devicePixelRatio, wide.matches ? 2 : 1.5);
     const paint = (page) => {
         const sheet = document.createElement("canvas"), pen = sheet.getContext("2d"), from = page.getBoundingClientRect(), ratio = RATIO();
@@ -68,7 +63,6 @@
                 pen.drawImage(el, box.left + (box.width - w) * x, box.top + (box.height - h) * y, w, h);
                 pen.restore();
             } else if (el.matches("select")) {
-                // The same arrow as in styles.css.
                 const em = parseFloat(style.fontSize), right = box.right - 2 - .34 * em, foot = box.top + 2 + .54 * (box.height - 4 - .23 * em) + .23 * em;
                 pen.beginPath();
                 pen.moveTo(right, foot - .23 * em);
@@ -96,13 +90,12 @@
     canvas.setAttribute("aria-hidden", "true");
     const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: false });
 
-    /* A point q of the sheet with s = q.n - fold: before the fold it lies, then it goes round the cylinder, then it lies on its back. */
+    // s = q.n - fold: the sheet lies, goes round the cylinder, lies on its back.
     const SHARED = `#version 300 es
 precision highp float;
 uniform vec2 view, origin, size; uniform vec3 fold; uniform float radius, side, flat_, dark;
 const float PI = 3.14159265;
 float away(vec2 q) { vec2 d = abs(q - size * .5) - size * .5; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
-/* How dark the part that lies on its back makes the paper below at p. */
 float under(vec2 p) {
     float roll = PI * radius, lift = 2. * radius;
     vec2 q = p + vec2(-.25, -.45) * lift;
@@ -110,7 +103,6 @@ float under(vec2 p) {
     vec2 u = q + fold.xy * (2. * s - roll);
     return .42 * smoothstep(roll * .1, roll * .95, s) * (1. - smoothstep(-lift * .5, lift * .8 + 2., away(u))) * smoothstep(0., 6., radius);
 }
-/* And how dark it is beside the cylinder. */
 float beside(vec2 p) {
     float t = dot(p, fold.xy) - fold.z;
     vec2 e = abs(p - size * .5) - size * .5;
@@ -146,7 +138,6 @@ void main() {
         float through = dot(texture(front, face, 1.5).rgb, vec3(.3, .6, .1));
         ink = texture(back, behind).rgb * mix(dark > .5 ? 1. : .9, 1., through);
         ink *= mix(.62, 1., smoothstep(0., .95, -up)) + .08 * (1. - smoothstep(0., .25, abs(up + .6)));
-        // Dark paper shows its bend by the lamp on it, not by its shade.
         ink += dark * smoothstep(0., 6., radius) * vec3(.75, 1., .98) * (.05 + .1 * through + .17 * (1. - smoothstep(0., .5, abs(up + .55))));
     }
     colour = vec4(ink * gutter(q.x), 1.);
@@ -159,7 +150,7 @@ in vec2 p; out vec4 colour;
 void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && away(p) < 0. && dot(p, fold.xy) < fold.z + 2. ? 0. : beside(p)); }`],
     };
     const COLUMNS = 90, ROWS = 24;
-    let programs, pages = new Map(), stale = true, box, leaf = null, asked = 0;
+    let programs, pages = new Map(), stale = true, box, leaf = null, finger = null, asked = 0;
 
     const build = () => {
         programs = {};
@@ -215,38 +206,35 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
         for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     };
-    const blank = () => {
-        const sheet = document.createElement("canvas"), pen = sheet.getContext("2d");
-        sheet.width = sheet.height = 4;
-        pen.fillStyle = getComputedStyle(spreads[0]).backgroundColor;
-        pen.fillRect(0, 0, 4, 4);
-        return sheet;
-    };
     const prepare = () => {
         if (!stale || !gl || gl.isContextLost()) return;
         if (!canvas.isConnected) book.append(canvas);
         measure();
         const [one, two] = spreads;
         upload("front", paint(wide.matches ? one.children[1] : one));
-        upload("back", wide.matches ? paint(two.children[0]) : blank());
+        upload("back", paint(two.children[0]));
         stale = false;
     };
 
-    /* Where the grabbed corner is gives the fold: its line halves the way, and it may never cross the spine. */
+    // The fold halves the way of the grabbed corner and never crosses the spine.
     const bend = ({ grip, hand }) => {
         const { width: w, height: h } = box;
-        let x = w - hand.x, y = grip - hand.y;
+        // Else the first pixel up or down would fold the whole sheet.
+        const x = w - hand.x, y = Math.max(-.7 * x, Math.min(.7 * x, grip - hand.y));
         const gone = Math.hypot(x, y) || .001, done = Math.min(1, gone / (2 * w));
         const ease = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
         const radius = Math.max(.01, w * .24 / Math.PI * ease(gone / (w * .5)) * 1.5 * (1 - ease((done - .62) / .38)) + Math.min(gone * .14, 14) * (1 - ease(done * 3)));
         const reach = Math.min(w, (gone + Math.PI * radius) / 2);
-        let tilt = Math.atan2(y, x), nx, ny;
-        for (let i = 0; i < 24; i++, tilt *= .8) {
-            nx = Math.cos(tilt);
-            ny = Math.sin(tilt);
-            if (Math.max(-grip * ny, (h - grip) * ny) <= w * nx - reach + .5) break;
-            if (i === 23) { nx = 1; ny = 0; }
+        let low = 0, tilt = Math.atan2(y, x), nx, ny;
+        for (let i = 0, high = 1, part = 1; i < 14; i++, part = (low + high) / 2) {
+            nx = Math.cos(tilt * part);
+            ny = Math.sin(tilt * part);
+            if (Math.max(-grip * ny, (h - grip) * ny) <= w * nx - reach + .5) low = part;
+            else high = part;
+            if (low === 1) break;
         }
+        nx = Math.cos(tilt * low);
+        ny = Math.sin(tilt * low);
         return { nx, ny, fold: w * nx + grip * ny - reach, radius };
     };
     const draw = () => {
@@ -279,7 +267,7 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
             gl.drawElements(gl.TRIANGLES, COLUMNS * ROWS * 6, gl.UNSIGNED_SHORT, 0);
         }
         if (leaf.corner) {
-            // The lying part stays HTML, cut along the fold, a pixel under the sheet so that no seam shows.
+            // A pixel under the sheet, so that no seam shows.
             const right = Math.max(0, (fold + 1 - w * nx) / ny), foot = Math.max(0, (fold + 1 - h * ny) / nx);
             const cut = [[0, 0], [w, 0], [w, right], [foot, h], [0, h]].map(([px, py]) => `${leaf.side > 0 ? px : w - px}px ${py}px`);
             page.style.clipPath = `polygon(${cut.join()})`;
@@ -288,7 +276,6 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
     };
     const ask = () => { asked ||= requestAnimationFrame(draw); };
 
-    /* While a sheet is in the air its own page is hidden, and the page below it shows. */
     const lift = (on) => {
         const [one, two] = spreads;
         for (const el of book.querySelectorAll(".is-off")) el.classList.remove("is-off");
@@ -301,7 +288,6 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
         const { width: w, height: h } = box, room = Math.min(w * .15, 84);
         return { x: w - room, y: h - room * .62 };
     };
-    // At rest the corner of the page that can turn stands up a little.
     const rest = (time = 0) => {
         if (!programs || stale) return;
         lift(false);
@@ -315,9 +301,10 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
         };
         ask();
     };
-    /* From where the hand is to the other side, or back. On a phone the sheet always turns to the left and returns from there. */
+    // On a phone the sheet always turns to the left and returns from there.
     const fly = (to, time, curve) => {
         const w = box.width, back = !wide.matches && at === 1;
+        leaf.to = to;
         const from = { ...leaf.hand }, begun = performance.now(), turned = to !== at;
         const end = { x: turned !== back ? -w : w, y: leaf.grip };
         const arc = Math.min(box.height * .16, Math.abs(end.x - from.x) * .12) * (leaf.grip > box.height / 2 ? -1 : 1);
@@ -328,7 +315,6 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
             leaf = null;
             if (turned) open(to);
             rest(420);
-            draw();
         };
         ask();
     };
@@ -337,17 +323,24 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
         leaf = { side: wide.matches && at ? -1 : 1, grip, hand: hand ?? { x: back ? -box.width : box.width, y: grip } };
         lift(true);
     };
+    // Whatever breaks a turn leaves a whole book and a free hand.
+    const cancel = () => {
+        if (finger?.on && book.hasPointerCapture(finger.id)) book.releasePointerCapture(finger.id);
+        finger = leaf = null;
+        lift(false);
+        for (const el of book.querySelectorAll(".page")) el.style.clipPath = "";
+    };
     const ready = () => {
         if (still() || !programs || gl.isContextLost()) return false;
         prepare();
         return !stale;
     };
     const turn = (to) => {
-        if (to < 0 || to >= spreads.length || (to === at && !leaf?.step)) return;
-        if (!ready()) { leaf = null; lift(false); draw(); open(to); return rest(); }
-        if (leaf?.step && !leaf.corner) return;
+        if (!spreads[to] || finger?.on) return;
+        if (leaf?.step && !leaf.corner) return to !== leaf.to && fly(to, 420, out);
         if (to === at) return;
-        take(box.height, leaf?.corner && wide.matches || leaf?.corner && !at ? leaf.hand : undefined);
+        if (!ready()) { cancel(); draw(); open(to); return rest(); }
+        take(box.height, leaf?.corner ? leaf.hand : undefined);
         fly(to, 420, inOut);
     };
 
@@ -355,17 +348,12 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
     addEventListener("keydown", (event) => {
         const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
         if (!way || event.altKey || event.ctrlKey || event.metaKey || event.target.matches("select")) return;
-        turn(at + way);
+        turn(leaf?.step && !leaf.corner ? Math.max(0, way) : at + way);
     });
-    addEventListener("hashchange", () => {
-        const i = spreads.findIndex((spread) => `#${spread.id}` === location.hash);
-        if (i >= 0 && i !== at) turn(i);
-    });
+    addEventListener("hashchange", () => turn(named()));
 
-    /* The finger. A sideways move turns the sheet, an upright one scrolls the page. */
-    let finger = null;
     book.addEventListener("pointerdown", (event) => {
-        if (event.button || event.target.closest("a, button, select, label")) return;
+        if (finger || event.button || event.target.closest("a, button, select, label")) return;
         finger = { id: event.pointerId, x: event.clientX, y: event.clientY, last: event.clientX, time: event.timeStamp, speed: 0, on: false };
     });
     addEventListener("pointermove", (event) => {
@@ -374,14 +362,20 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
         if (!finger.on) {
             if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) return finger = null;
             if (Math.abs(dx) < 8) return;
-            if ((dx < 0 ? 1 : -1) + at < 0 || (dx < 0 ? 1 : -1) + at >= spreads.length || (leaf?.step && !leaf.corner) || !ready()) return finger = null;
+            const flies = leaf?.step && !leaf.corner, to = at + (dx < 0 ? 1 : -1);
+            if (!flies && !spreads[to]) return finger = null;
+            if (!flies && !ready()) {
+                if (Math.abs(dx) > 40) { finger = null; turn(to); }
+                return;
+            }
             finger.on = true;
             finger.x = event.clientX;
             book.setPointerCapture(event.pointerId);
-            const top = spreads[at].getBoundingClientRect().top, y = event.clientY - top;
-            // Near the middle the sheet bends evenly; near a corner the corner comes first.
-            finger.grip = y > box.height * .5 ? box.height : 0;
-            finger.pull = y - finger.grip;
+            if (flies) {
+                leaf.step = null;
+                return Object.assign(finger, { grip: leaf.grip, from: leaf.hand.x, gain: 1.4 });
+            }
+            finger.grip = event.clientY - spreads[at].getBoundingClientRect().top > box.height * .5 ? box.height : 0;
             take(finger.grip);
             const room = wide.matches ? finger.x - (at ? box.left : box.left + 2 * box.width) : finger.x - (at ? box.left + box.width * 1.02 : box.left - 20);
             finger.from = leaf.hand.x;
@@ -398,26 +392,25 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
     });
     const release = (event) => {
         if (event.pointerId !== finger?.id) return;
+        if (finger.on && !leaf) return cancel();
         const { on, speed, x: fromX, y: fromY } = finger;
         finger = null;
         if (!on) {
-            // A tap on the corner that stands up.
             const page = spreads[at].getBoundingClientRect(), near = Math.min(box?.width * .15, 84) || 0;
             const side = leaf?.corner && leaf.side < 0 ? fromX - page.left : page.right - fromX;
-            if (leaf?.corner && event.type === "pointerup" && side < near && page.bottom - fromY < near) turn(at ? 0 : 1);
+            if (leaf?.corner && event.type === "pointerup" && side < near && page.bottom - fromY < near) turn(1 - at);
             return;
         }
-        const to = at ? 0 : 1, way = wide.matches && at ? -1 : 1, back = !wide.matches && at === 1;
-        const fast = Math.abs(speed) > .35, left = fast ? speed * way < 0 : leaf.hand.x < 0;
-        const turned = left !== back, end = left ? -box.width : box.width;
-        fly(turned && event.type !== "pointercancel" ? to : at, Math.max(180, 420 * Math.abs(end - leaf.hand.x) / (2 * box.width)), out);
+        const left = Math.abs(speed) > .35 ? speed * (wide.matches && at ? -1 : 1) < 0 : leaf.hand.x < 0, end = left ? -box.width : box.width;
+        const turned = left !== (!wide.matches && at === 1);
+        fly(turned && event.type !== "pointercancel" ? 1 - at : at, Math.max(180, 420 * Math.abs(end - leaf.hand.x) / (2 * box.width)), out);
     };
     for (const type of ["pointerup", "pointercancel"]) addEventListener(type, release);
     book.addEventListener("dragstart", (event) => event.target.matches("img") && event.preventDefault());
 
     if (!gl) return;
     build();
-    canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); leaf = null; programs = null; lift(false); for (const el of book.querySelectorAll(".page")) el.style.clipPath = ""; });
+    canvas.addEventListener("webglcontextlost", (event) => { event.preventDefault(); programs = null; cancel(); });
     canvas.addEventListener("webglcontextrestored", () => { build(); refresh(); });
     let waiting;
     const refresh = () => {
@@ -432,7 +425,7 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
     for (const type of ["resize", "look"]) addEventListener(type, refresh);
     let words;
     addEventListener("plan", () => { if (words !== (words = book.textContent)) refresh(); });
-    wide.addEventListener("change", () => { leaf = null; lift(false); draw(); });
+    wide.addEventListener("change", () => { cancel(); draw(); });
     const begin = async () => {
         await Promise.allSettled([document.fonts.ready, ...[...book.querySelectorAll("img")].map((img) => img.decode())]);
         prepare();
