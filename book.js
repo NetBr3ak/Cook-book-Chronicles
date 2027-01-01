@@ -344,7 +344,7 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
     };
     const turn = (to) => {
         if (to < 0 || to >= spreads.length || (to === at && !leaf?.step)) return;
-        if (!ready()) { leaf = null; lift(false); open(to); return rest(); }
+        if (!ready()) { leaf = null; lift(false); draw(); open(to); return rest(); }
         if (leaf?.step && !leaf.corner) return;
         if (to === at) return;
         take(box.height, leaf?.corner && wide.matches || leaf?.corner && !at ? leaf.hand : undefined);
@@ -365,7 +365,7 @@ void main() { colour = vec4(.0, .035, .045, 1.) * max(under(p), flat_ > .5 && aw
     /* The finger. A sideways move turns the sheet, an upright one scrolls the page. */
     let finger = null;
     book.addEventListener("pointerdown", (event) => {
-        if (event.button || event.target.closest("a, button, select, label") || still()) return;
+        if (event.button || event.target.closest("a, button, select, label")) return;
         finger = { id: event.pointerId, x: event.clientX, y: event.clientY, last: event.clientX, time: event.timeStamp, speed: 0, on: false };
     });
     addEventListener("pointermove", (event) => {
