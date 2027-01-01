@@ -1,6 +1,3 @@
-/* Steam over the photograph of the hot soup, one WebGL2 shader at 30 frames a second. It rests in a hidden tab, out of
-   sight and with motion off, and it is not there without WebGL2 or on a machine that draws it slowly. */
-
 (() => {
     const root = document.documentElement;
     const dish = document.querySelector(".table .dish"), table = document.querySelector(".table");
@@ -9,7 +6,6 @@
     const gl = canvas.getContext("webgl2", { antialias: false, depth: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
     if (!gl) return;
 
-    // The canvas is as wide as the dish and half as high again; "at" counts in radiuses from the middle of the dish.
     const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 at; out vec4 colour; uniform float time, heat;
@@ -52,9 +48,9 @@ void main() { at = vec2(p.x * 2. - 1., p.y * 3. - 1.); gl_Position = vec4(p * 2.
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    let scale = .6, asked = 0, drawn = 0, clock = 20, heat = 0, seen = true, time, warmth;
+    let asked = 0, drawn = 0, clock = 20, heat = 0, seen = true, time, warmth;
     const resize = () => {
-        const width = Math.round(dish.clientWidth * Math.min(devicePixelRatio, 1.5) * scale);
+        const width = Math.round(dish.clientWidth * Math.min(devicePixelRatio, 1.5) * .8);
         canvas.width = width;
         canvas.height = width * 1.5;
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -84,28 +80,21 @@ void main() { at = vec2(p.x * 2. - 1., p.y * 3. - 1.); gl_Position = vec4(p * 2.
         time = gl.getUniformLocation(program, "time");
         warmth = gl.getUniformLocation(program, "heat");
         resize();
-        // Three frames tell the cost of one; an empty read shows what the reading costs.
-        const spent = (paint) => {
-            const from = performance.now();
-            paint?.();
-            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-            return performance.now() - from;
-        };
-        const reading = spent(), cost = Math.min(...[draw, draw, draw].map(spent)) - reading;
-        if (cost > 14) return;
-        if (cost < 4) scale = 1;
+        // A slow machine goes without: the read waits for the frame.
+        const from = performance.now();
+        draw();
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+        if (performance.now() - from > 40) return;
         dish.append(canvas);
         resize();
         new ResizeObserver(resize).observe(dish);
         new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; ask(); }).observe(canvas);
-        // A change in the recipe lifts the lid for a moment.
         addEventListener("breath", () => { heat = Math.min(2, heat + .9); ask(); });
         addEventListener("look", ask);
         document.addEventListener("visibilitychange", ask);
     };
-    // Asking for the shader before it is ready would block the page. A lost context never answers.
-    const parallel = gl.getExtension("KHR_parallel_shader_compile");
-    const wait = () => gl.isContextLost() || (!parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) ? begin() : requestAnimationFrame(wait));
-    if (document.readyState === "complete") wait();
-    else addEventListener("load", wait);
+    // Asking before the shader is ready would block the page.
+    const later = () => setTimeout(begin, 300);
+    if (document.readyState === "complete") later();
+    else addEventListener("load", later);
 })();
