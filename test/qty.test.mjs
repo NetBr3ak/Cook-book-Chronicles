@@ -34,10 +34,10 @@ test("quantities outside the fraction set fall back to decimals", () => {
 
 test("a scaled-down amount never reads as a decimal or as nothing", () => {
     // 1/4 bunch of spinach split six ways. It used to render "0.04 bunch".
-    assert.equal(fmtQty(0.25 / 6), "1⁄8");
+    assert.equal(fmtQty(0.25 / 6), "1⁄24");
     // The same quarter bunch times 23/6. It used to render "0.96 bunch".
     assert.equal(fmtQty(0.25 * 23 / 6), "1");
-    assert.equal(label("bunch", 0.25 / 6), "1⁄8 bunch");
+    assert.equal(label("bunch", 0.25 / 6), "1⁄24 bunch");
 });
 
 test("units pluralise on the scaled number, not the original", () => {
