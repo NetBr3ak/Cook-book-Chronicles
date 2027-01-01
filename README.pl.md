@@ -26,14 +26,30 @@ Adres strony: <https://netbr3ak.github.io/Cook-book-Chronicles/>
   jeśli przeglądarka to obsługuje.
 - Powiedz, o której chcesz jeść. Przepis odlicza wstecz i pokazuje, kiedy zacząć każdą pracę, na osobnych torach deski,
   garnka i wolnego czasu. Używa tylko czasów z przepisu. Przepis na futomaki nie podaje czasu studzenia ryżu, więc ustawiasz go samodzielnie.
-- Każdy czas podany w kroku ma własny minutnik i rząd kamieni, po jednym na minutę. Działające minutniki widać też na pasku
-  u dołu okna. Odświeżenie karty zachowuje ich stan. Dźwięk na koniec jest wyłączony, dopóki go nie włączysz.
+- Gdy zaczniesz gotować, dzień posiłku się nie zmienia. Spóźniony krok przesuwa resztę planu, a strona podaje nową godzinę posiłku.
+- Gotuj krok po kroku: jedno polecenie wypełnia ekran razem z ilościami i odliczaniem, literami czytelnymi z drugiego końca kuchni.
+  „Wstecz” i „Dalej” leżą pod kciukiem.
+- Każdy czas podany w kroku ma własny minutnik i krąg kamieni, po jednym na minutę: pełne to minuty, które zostały, puste to
+  te, które minęły. Działające minutniki widać też na pasku u dołu okna. Odświeżenie karty zachowuje ich stan.
+  Dźwięk jest włączony, dopóki go nie wyłączysz. Po odświeżeniu przeglądarka czeka na jedno dotknięcie, zanim pozwoli zadzwonić.
 - Możesz przeliczyć porcje i przełączyć jednostki. Ilości w krokach zmieniają się razem z listą.
+  Kroki podają dokładną część, a lista dodaje, ile kupić: „2 1/2 puszki, kup 3”.
 - Możesz odhaczać składniki i kroki. Wskaż składnik, żeby zobaczyć, gdzie występuje w krokach.
 - Możesz zablokować wygaszanie ekranu, jeśli przeglądarka to obsługuje. Przycisk pokazuje, co przeglądarka naprawdę zrobiła.
+  Zablokowany telefon może nie zadzwonić.
 - Możesz wybrać jasną albo ciemną kuchnię i zatrzymać cały ruch. Dopóki nie wybierzesz, strona stosuje ustawienia systemu.
 
 Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skrypty dokładają do tego przyciski, minutniki i podświetlanie.
+
+### Bezpieczeństwo jedzenia
+
+Kroki podają temperatury z oficjalnych zaleceń:
+
+- kiełbasa wieprzowa 71 °C, drobiowa i odgrzewane resztki 74 °C, zupa w płytkich pojemnikach w lodówce w ciągu dwóch godzin:
+  [FDA](https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling) i
+  [CDC](https://www.cdc.gov/food-safety/prevention/index.html);
+- ugotowany ryż ostudzony najlepiej w ciągu godziny i zjedzony w ciągu 24 godzin:
+  [GOV.UK](https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker).
 
 ## Jak jest zbudowana
 
@@ -41,16 +57,17 @@ Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skr
 |---|---|
 | `index.html`, `pl/index.html` | Książkę po angielsku i po polsku. |
 | `recipes_list/*.html`, `pl/*.html` | Po jednej stronie na przepis i język. Ilość ma liczbę i jednostkę w `data-qty` i `data-unit`, krok z czasem ma sekundy w `data-timer`, a tor planu minuty w `data-from` i `data-len`. |
-| `book.js`, `book.css` | Kartkę, która się przewraca: siatkę WebGL2 z rysunkiem strony HTML. Bez WebGL2 albo bez ruchu strona zmienia się od razu. |
+| `build/pages.py` | Program, który zapisuje sześć stron wymienionych wyżej. Tekst zmieniaj tutaj, nie w HTML. |
+| `book.js` | Kartkę, która się przewraca: siatkę WebGL2 z rysunkiem strony HTML. Bez WebGL2 albo bez ruchu strona zmienia się od razu. |
 | `when.js` | Godzinę startu liczoną wstecz od posiłku i cyfry, które się obracają. |
-| `plan.js` | Tory planu. |
-| `clocks.js` | Minutniki kroków, ich dźwięk i pasek. |
+| `cooking.js` | Tory planu, minutniki kroków z dźwiękiem i widok krok po kroku. |
 | `quantities.js` | Przeliczanie ilości: porcje, ułamki, jednostki metryczne, polska odmiana. |
 | `recipe.js` | Resztę strony przepisu: porcje, jednostki, odhaczanie, blokadę wygaszania ekranu, podświetlanie składników. |
 | `site.js` | Przełączniki motywu i ruchu. |
 | `steam.js` | Parę nad zupą. Zatrzymuje się, gdy jej nie widać. |
 | `404.html` | Stronę dla adresu, który nie istnieje. |
-| `styles.css` | Arkusz stylów wszystkich stron, razem z układem do druku. |
+| `styles.css` | Arkusz stylów wszystkich stron, razem z książką. |
+| `recipe.css` | To, czego potrzebuje tylko strona przepisu: plan, kroki, widok krok po kroku i układ do druku. |
 | `DESIGN.md` | Zasady wyglądu (po angielsku). |
 
 ## Jak uruchomić
@@ -61,9 +78,13 @@ Każdą stronę da się przeczytać w całości z wyłączonym JavaScriptem. Skr
    `cd Cook-book-Chronicles && python3 -m http.server 8000`
 3. Otwórz <http://localhost:8000/> w przeglądarce.
 
+Żeby zmienić tekst, ilość albo krok, popraw `build/pages.py` i uruchom `python3 build/pages.py`. Wystarczy Python 3.
+`python3 build/pages.py --check` niczego nie zapisuje i kończy się błędem, gdy strona różni się od tego, co zapisałby program.
+
 ## Testy
 
-Testy w `test/` sprawdzają przeliczanie ilości, liczenie wstecz od posiłku, zgodność przepisu na stronie z danymi
+Testy w `test/` sprawdzają przeliczanie ilości, liczenie wstecz od posiłku, spóźnione kroki i dzień posiłku, zgodność
+sześciu stron z programem `build/pages.py`, zgodność przepisu na stronie z danymi
 strukturalnymi, te same ilości i czasy w obu językach, zgodność minutników z czasem w kroku oraz to, że żadnego pliku nie
 brakuje i żaden nie jest zbędny. Uruchom je komendą `node --test` w głównym folderze repozytorium.
 GitHub Actions uruchamia tę samą komendę na Node.js 26 przy każdym pushu i pull requeście.
