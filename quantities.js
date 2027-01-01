@@ -1,15 +1,16 @@
-/* Pure quantity maths for the servings scaler. No DOM. Checked by test/qty.test.mjs. */
+/* Pure quantity maths for the servings scaler. No DOM. Checked by test/qty.test.mjs and test/polish.test.mjs. */
 
 const QTY = (() => {
+    // Polish forms: one, two to four, many, a part, and one after a verb.
     const UNITS = {
-        tsp: { one: "teaspoon", many: "teaspoons", ml: 4.92892 },
-        tbsp: { one: "tablespoon", many: "tablespoons", ml: 14.7868 },
-        cup: { one: "cup", many: "cups", ml: 236.588 },
-        lb: { one: "pound", many: "pounds", g: 453.592 },
-        bunch: { one: "bunch", many: "bunches" },
-        can: { one: "can", many: "cans", whole: true },
-        sheet: { one: "sheet", many: "sheets", whole: true },
-        slice: { one: "slice", many: "slices", whole: true },
+        tsp: { en: ["teaspoon", "teaspoons"], pl: ["łyżeczka", "łyżeczki", "łyżeczek", "łyżeczki", "łyżeczkę"], ml: 4.92892 },
+        tbsp: { en: ["tablespoon", "tablespoons"], pl: ["łyżka", "łyżki", "łyżek", "łyżki", "łyżkę"], ml: 14.7868 },
+        cup: { en: ["cup", "cups"], ml: 236.588 },
+        lb: { en: ["pound", "pounds"], g: 453.592 },
+        bunch: { en: ["bunch", "bunches"], pl: ["pęczek", "pęczki", "pęczków", "pęczka"] },
+        can: { en: ["can", "cans"], pl: ["puszka", "puszki", "puszek", "puszki", "puszkę"], whole: true },
+        sheet: { en: ["sheet", "sheets"], pl: ["arkusz", "arkusze", "arkuszy"], whole: true },
+        slice: { en: ["slice", "slices"], pl: ["plaster", "plastry", "plastrów"], whole: true },
     };
 
     // Only fractions the site fonts carry: precomposed vulgar glyphs, else U+2044.
@@ -42,12 +43,23 @@ const QTY = (() => {
         return `${Math.round(raw / step) * step} ${u.ml ? "ml" : "g"}`;
     };
 
-    // Whole units cannot be halved in a shop, so they round up.
-    const label = (unit, qty) => {
-        const u = UNITS[unit];
-        const n = u && u.whole ? Math.ceil(qty - 1e-9) : qty;
-        return u ? `${fmtQty(n)} ${n <= 1 ? u.one : u.many}` : fmtQty(n);
+    // The word follows the number that the reader sees, not the one before rounding.
+    const form = (forms, qty) => {
+        if (forms.length < 3) return forms[qty <= 1 ? 0 : 1];
+        const n = Number(fmtQty(qty));
+        if (!Number.isInteger(n)) return forms[3];
+        return forms[n === 1 ? 0 : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2];
     };
 
-    return { fmtQty, metric, label };
+    // Whole units cannot be halved in a shop, so they round up. Polish kitchens have no cup and no pound.
+    const label = (unit, qty, lang = "en", afterVerb = false) => {
+        const u = UNITS[unit];
+        if (!u) return fmtQty(qty);
+        const n = u.whole ? Math.ceil(qty - 1e-9) : qty;
+        if (!u[lang]) return metric(unit, n);
+        const word = form(u[lang], n);
+        return `${fmtQty(n)} ${afterVerb && word === u[lang][0] && u[lang][4] || word}`;
+    };
+
+    return { fmtQty, metric, label, form };
 })();
