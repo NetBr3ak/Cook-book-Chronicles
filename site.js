@@ -26,16 +26,21 @@ const KEEP = {
     for (const type of ["pageswap", "pagereveal"]) addEventListener(type, ({ viewTransition }) => {
         if (root.hasAttribute("data-still")) viewTransition?.skipTransition();
     });
+    // The first frame may come before book.js, and two open spreads would share one transition name.
+    addEventListener("pagereveal", () => {
+        const spreads = [...document.querySelectorAll(".spread")], open = spreads.find(({ id }) => `#${id}` === location.hash) ?? spreads[0];
+        for (const spread of spreads) spread.inert = spread !== open;
+    });
 
     addEventListener("DOMContentLoaded", () => {
         const bar = document.querySelector(".bar");
         bar.insertAdjacentHTML("beforeend",
-            `<button type="button" aria-label="${pl ? "Ruch" : "Motion"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8.5 5v14m7-14v14"/><path class="off" d="M8 5v14l11-7z"/></svg></button>
-            <button type="button" aria-label="${pl ? "Ciemny motyw" : "Dark theme"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M4 16a8 8 0 0 1 16 0zM10 16a2 2 0 0 0 4 0"/><path class="off" d="M5 20l-1 2m8-2v2m7-2l1 2"/></svg></button>`);
+            `<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 20c-3-4 3-6 0-10m5.5 10c-4-6 4-10 0-16m5.5 16c-3-4 3-6 0-10"/><path class="off" d="M3 4l18 17"/></svg>${pl ? "Ruch" : "Motion"}</button>
+            <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M4 16a8 8 0 0 1 16 0zM10 16a2 2 0 0 0 4 0"/><path class="on" d="M5 20l-1 2m8-2v2m7-2l1 2"/></svg>${pl ? "Światło" : "Light"}</button>`);
         const [motion, theme] = bar.querySelectorAll("button");
         const show = () => {
             motion.setAttribute("aria-pressed", String(!root.hasAttribute("data-still")));
-            theme.setAttribute("aria-pressed", String(isDark()));
+            theme.setAttribute("aria-pressed", String(!isDark()));
             dispatchEvent(new Event("look"));
         };
         motion.addEventListener("click", () => {

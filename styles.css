@@ -39,11 +39,12 @@
 body {
     font: 500 1.25rem/1.5 var(--text); overflow-x: clip;
     background:
-        linear-gradient(var(--grout) 2px, var(--shine) 2px 3px, transparent 9px) 0 0 / var(--t) var(--t),
-        linear-gradient(90deg, var(--grout) 2px, var(--shine) 2px 3px, transparent 9px) 0 0 / var(--t) var(--t),
-        radial-gradient(75% 60% at 32% 24%, var(--shine), transparent) 0 0 / var(--t) var(--t),
+        linear-gradient(var(--grout) 2px, var(--shine) 2px 3px, transparent 9px) 0 4rem / var(--t) var(--t),
+        linear-gradient(90deg, var(--grout) 2px, var(--shine) 2px 3px, transparent 9px) 0 4rem / var(--t) var(--t),
+        var(--light) 0 4rem / var(--t) var(--t),
         linear-gradient(115deg, oklch(.5 .1 205 / .1), transparent 40% 60%, oklch(.5 .1 205 / .08)) 0 0 / calc(3 * var(--t)) calc(2 * var(--t)),
         var(--tile);
+    --light: radial-gradient(75% 60% at 32% 24%, var(--shine), transparent);
     --t: clamp(84px, 10vw, 150px);
 }
 [hidden], :root:not([data-js]) :is(.when, .plan, .controls) { display: none !important; }
@@ -65,12 +66,14 @@ button, .go { font: 600 1.25rem/1 var(--text); min-width: 3.5rem; min-height: 3.
     .go:hover { background: color-mix(in oklch, var(--red) 86%, var(--ink)); }
 }
 
-.bar { display: flex; align-items: center; height: 4rem; padding: 0 var(--edge); gap: .25rem; }
-.bar > :first-child { margin-right: auto; font: 400 1.25rem/1.1 var(--display); letter-spacing: 0; text-decoration: none; padding: .75rem 0; }
-.bar :is(button, .lang) { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-width: 0; min-height: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.125rem; font-weight: 600; text-decoration: none; }
-.bar > :last-child { margin-right: -.6rem; }
+/* One long tile: no joint runs behind small letters. */
+.bar { display: flex; flex-wrap: wrap; align-items: center; min-height: 4rem; padding: 0 var(--edge); gap: .25rem; background: var(--light), var(--tile); }
+.bar > :first-child { flex: 1 1 0; margin-right: auto; font: 400 1.25rem/1.1 var(--display); letter-spacing: 0; text-decoration: none; padding: .75rem 0; }
+.bar :is(button, .lang) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; width: 3.375rem; height: 3rem; min-width: 0; min-height: 0; border: 0; border-radius: .5rem; background: none; color: inherit; font-size: .9375rem; text-decoration: none; }
+.bar .lang { width: 2.75rem; font-size: 1.125rem; font-weight: 600; }
+.bar > :last-child { margin-right: -.4rem; }
 /* Room for what site.js adds. */
-[data-js] .bar:not(:has(button))::after { content: ""; flex: 0 0 5.75rem; }
+[data-js] .bar:not(:has(button))::after { content: ""; flex: 0 0 6.6rem; }
 svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 [aria-pressed=true] .off, [aria-pressed=false] .on { display: none; }
 
@@ -79,7 +82,8 @@ svg { width: 1.625rem; fill: none; stroke: currentColor; stroke-width: 2; stroke
 .when option { font-size: 1.25rem; }
 .when output { white-space: nowrap; }
 .when .is-late { text-decoration: line-through .06em; }
-.hint { font: 500 1.25rem/1.4 var(--text); letter-spacing: 0; min-height: 1.4em; margin-top: .5rem; }
+.hint { font: 500 1.25rem/1.4 var(--text); letter-spacing: 0; }
+.hint:not(:empty) { margin-top: .5rem; }
 .hint button { display: block; margin-top: .5rem; padding: 0 1.25rem; }
 
 /* Digits that roll stay inside their line. */
@@ -97,6 +101,8 @@ footer p { max-width: 24rem; text-wrap: pretty; }
 footer :focus-visible { outline-color: #fff; box-shadow: none; }
 
 @media (min-width: 700px) {
+    .bar :is(button, .lang) { flex-direction: row; gap: .4rem; width: auto; padding: 0 .5rem; font-size: 1.0625rem; }
+    [data-js] .bar:not(:has(button))::after { flex-basis: 10.75rem; }
     footer > * { grid-area: 1 / 1; }
     footer img { height: 100%; min-height: 36rem; object-position: 100% 50%; }
     footer div { padding-top: 4rem; z-index: 1; background: linear-gradient(90deg, oklch(.25 .05 205 / .55), #0000 42%); }
@@ -126,19 +132,20 @@ footer :focus-visible { outline-color: #fff; box-shadow: none; }
 .book > canvas { position: absolute; z-index: 4; pointer-events: none; }
 
 .tabs { display: flex; gap: .5rem; }
-.tabs a { flex: 1; display: grid; place-items: center; min-height: 3.5rem; padding: .5rem; border-radius: .5rem; background: var(--binding); color: #fff; text-align: center; text-decoration: none; font: 400 1.125rem/1.1 var(--display); transition: scale .14s var(--out); }
+.tabs a { flex: 1; min-width: 0; display: grid; place-items: center; min-height: 3.5rem; padding: .5rem; border-radius: .5rem; background: var(--binding); color: #fff; text-align: center; text-decoration: none; font: 400 min(1.125rem, 5.7vw)/1.1 var(--display); transition: scale .14s var(--out); }
 .tabs [aria-current] { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--ink); }
 
 [data-js] .book { gap: 1.5rem; }
-[data-js] .spread { grid-area: 1 / 1; z-index: 2; }
+/* A link to one recipe still shows the bar and the tabs. */
+[data-js] .spread { grid-area: 1 / 1; z-index: 2; scroll-margin-top: 12rem; }
 [data-js] .spread[inert] { z-index: 1; --fall: 0 0 #0000; }
 [data-js] .tabs { grid-row: 2; }
 .is-off { visibility: hidden; }
 /* Under a lifted corner lies the other spread. */
 [data-js] .spread:not([inert]) { background: none; }
-.spread:not([inert]) { view-transition-name: sheet; }
-.spread:not([inert]) .dish { view-transition-name: dish; }
-.spread:not([inert]) h2 { view-transition-name: name; }
+[data-js] .spread:not([inert]) { view-transition-name: sheet; }
+[data-js] .spread:not([inert]) .dish { view-transition-name: dish; }
+[data-js] .spread:not([inert]) h2 { view-transition-name: name; }
 :root:has(.home)::view-transition-image-pair(dish) { border-radius: 0; animation-name: square; }
 @keyframes square { from { border-radius: 50%; } }
 
@@ -194,6 +201,6 @@ footer :focus-visible { outline-color: #fff; box-shadow: none; }
     .book, .spread { display: block; height: auto; }
     .spread { visibility: visible; box-shadow: none; margin: 0 0 2rem; }
     .page { padding: 0 !important; }
-    .page:has(img), .tabs, .page::after { display: none; }
+    .page:has(img), .tabs, .page::after, .slab::before { display: none; }
     .page h2 { font-size: 3rem !important; }
 }
