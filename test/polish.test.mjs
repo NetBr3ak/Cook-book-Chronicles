@@ -79,8 +79,9 @@ test("no page or script uses a long dash", () => {
     for (const file of files) assert.ok(!read(file).includes("\u2014"), file);
 });
 
-test("everything a page loads as code stays within 32 KiB gzipped", () => {
+test("everything a page loads as code stays within 36 KiB gzipped", () => {
     const files = readdirSync(root).filter((name) => /\.(css|js)$/.test(name));
     const size = files.reduce((total, file) => total + gzipSync(read(file), { level: 9 }).length, 0);
-    assert.ok(size <= 32 * 1024, `All CSS and JavaScript total ${size} bytes gzipped, limit 32768`);
+    // 36 KiB since January 2027: words beside every icon, drawings in the plan and the two-sided switch of units.
+    assert.ok(size <= 36 * 1024, `All CSS and JavaScript total ${size} bytes gzipped, limit 36864`);
 });
