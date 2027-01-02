@@ -37,8 +37,8 @@ const WHEN = (() => {
     };
     // "Zacznij o" and "jutro" make "Zacznij jutro o": the day stands before the last word.
     const phrase = (text, word) => word ? text.replace(/\s*(\S+\s*)$/, ` ${word} $1`) : text;
-    // Cooked rice should not stand longer than an hour.
-    const cooling = () => Math.min(60, Math.max(0, Number(KEEP.read("cooling")) || 0));
+    // Cooked rice should not stand longer than an hour, so that hour is the plan until the cook sets less.
+    const cooling = () => Math.min(60, Math.max(0, Number(KEEP.read("cooling") ?? 60) || 0));
     return { plan, follow, clock, span, day, phrase, cooling };
 })();
 
@@ -100,18 +100,18 @@ const roll = (el, text) => {
             first ??= { ...plan, ...course, cooking, now };
             // Summer time skips an hour, and the meal with it.
             choice.value = clock(plan.eat);
-            want.data = phrase(plan.eat < now ? `Plan: ${pl ? "o" : "at"} ` : ask, day(plan.eat, now, pl));
+            want.data = phrase(plan.eat < now ? pl ? "Planowo o " : "I wanted to eat at " : ask, day(plan.eat, now, pl));
             const shown = cooking ? course.meal : plan.start, open = "open" in block.dataset && !extra;
             roll(out, clock(shown));
             before.textContent = phrase(cooking ? course.at === cook.parts().length ? pl ? "Gotowe o" : "Ready at" : pl ? "Zjesz o" : "You will eat at" : extra && block.dataset.open || start, day(shown, now, pl));
             out.classList.toggle("is-late", late);
             const over = Math.round((course.meal - plan.eat) / 60000);
             const then = clock(plan.soonest);
-            const text = cooking ? over ? pl ? `${WHEN.span(over, pl)} później. Reszta planu też się przesunęła.` : `${WHEN.span(over)} later. The rest of the plan has moved too.` : ""
+            const text = cooking ? over ? `${WHEN.span(over, pl)} ${pl ? "później" : "later"}` : ""
                 : late ? (pl ? `Na ${clock(plan.eat)} już za późno. ` : `Too late for ${clock(plan.eat)}. `)
                     + phrase(pl ? `Zacznij teraz, a zjesz ${open ? "po" : "o"}` : `Start now and eat ${open ? "after" : "at"}`, day(plan.soonest, now, pl)) + ` ${then}.`
-                : (pl ? `Masz jeszcze ${WHEN.span(plan.wait, pl)}.` : `You have ${WHEN.span(plan.wait)} until then.`)
-                    + (open ? pl ? " Dolicz czas studzenia ryżu." : " Add the time the rice needs to cool." : "");
+                : open || day(plan.start, now) ? ""
+                : plan.wait ? `Start ${pl ? "za" : "in"} ${WHEN.span(plan.wait, pl)}` : pl ? "Zacznij teraz" : "Start now";
             if (hint.firstChild.data !== text) hint.firstChild.data = text;
             button.textContent = `${pl ? "Ustaw" : "Set"} ${then}`;
             if (!late) button.remove();

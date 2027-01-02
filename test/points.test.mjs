@@ -34,7 +34,9 @@ const sushi = { total: "45", open: "start at" }, soup = { total: "75" };
 test("the book counts the cooling that was set on the recipe, and only for the rice", () => {
     assert.equal(book({ cooling: "30" }, at(12), sushi).start, "start at 17:45");
     assert.equal(book({ cooling: "30" }, at(12), soup).start, "start before 17:45");
-    assert.equal(book({}, at(12), sushi).start, "start before 18:15");
+    // The recipe says "ideally within an hour", so an hour is the plan until the cook sets less.
+    assert.equal(book({}, at(12), sushi).start, "start at 17:15");
+    assert.equal(book({ cooling: "0" }, at(12), sushi).start, "start before 18:15");
     assert.equal(book({ cooling: "500" }, at(12), sushi).start, "start at 17:15");
 });
 
