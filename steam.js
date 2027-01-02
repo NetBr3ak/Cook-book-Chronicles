@@ -48,7 +48,7 @@ void main() { at = vec2(p.x * 2. - 1., p.y * 3. - 1.); gl_Position = vec4(p * 2.
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    let asked = 0, drawn = 0, clock = 20, heat = 0, seen = true, time, warmth;
+    let asked = 0, drawn = 0, due = 0, clock = 20, heat = 0, seen = true, time, warmth;
     const resize = () => {
         const width = Math.round(dish.clientWidth * Math.min(devicePixelRatio, 1.5) * .8);
         canvas.width = width;
@@ -67,7 +67,8 @@ void main() { at = vec2(p.x * 2. - 1., p.y * 3. - 1.); gl_Position = vec4(p * 2.
         if (document.hidden || !seen || gl.isContextLost()) return;
         const moves = !root.hasAttribute("data-still");
         if (moves) ask();
-        if (moves && now - drawn < 30) return;
+        if (moves && now < due) return;
+        due = Math.max(due, now - 16) + 1000 / 30;
         const step = Math.min(100, now - drawn) / 1000, target = Number(getComputedStyle(table).getPropertyValue("--heat"));
         heat += moves ? (target - heat) * (1 - Math.exp(-step * 1.6)) : target - heat;
         clock += moves ? step * (.7 + heat * .4) : 0;
