@@ -6,9 +6,9 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Futomaki | Cook Book Chronicles</title>
-    <meta name="description" content="Futomaki: grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.">
+    <meta name="description" content="Futomaki: grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.">
     <meta property="og:title" content="Futomaki">
-    <meta property="og:description" content="Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.">
+    <meta property="og:description" content="Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pl_PL">
     <meta property="og:url" content="https://netbr3ak.github.io/Cook-book-Chronicles/pl/futomaki_sushi.html">
@@ -37,7 +37,7 @@
         "@context": "https://schema.org",
         "@type": "Recipe",
         "name": "Futomaki",
-        "description": "Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki.",
+        "description": "Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.",
         "image": "https://netbr3ak.github.io/Cook-book-Chronicles/images/og-futomaki.jpg",
         "author": {
             "@type": "Person",
@@ -58,7 +58,7 @@
             "4 paluszki krabowe (surimi)",
             "1 ogórek, w słupki",
             "1 awokado, w plasterkach",
-            "4 plastry tamagoyaki (japońskiego zwijanego omletu)",
+            "4 plastry omletu japońskiego (tamagoyaki)",
             "2 łyżki octu ryżowego",
             "1 łyżka cukru",
             "½ łyżeczki soli"
@@ -82,7 +82,7 @@
             },
             {
                 "@type": "HowToStep",
-                "text": "Ułóż dodatki w poprzek ryżu. Na 4 rolki masz 8 krewetek, 4 paluszki surimi, 4 plastry tamagoyaki, ogórek i awokado."
+                "text": "Ułóż dodatki w poprzek ryżu. Na 4 rolki masz 8 krewetek, 4 paluszki surimi, 4 plastry omletu, ogórek i awokado."
             },
             {
                 "@type": "HowToStep",
@@ -102,13 +102,16 @@
     </nav>
     <main>
         <div class="table">
+            <div class="slab">
             <h1>Futomaki</h1>
-            <p class="lede">Grube rolki z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki. Ryż musi całkiem ostygnąć, zanim zaczniesz zwijać.</p>
+            <p class="lede">Grube rolki z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.</p>
             <div class="when" data-total="45" data-open="Zacznij o">
                 <p><label>Chcę jeść o <select><option>19:00</option></select></label></p>
-                <p><span>Zacznij przed</span> <output>18:15</output></p>
+                <p><span>Zacznij przed</span> <output>17:15</output></p>
                 <p class="hint"></p>
                 <a class="go" href="#cook">Gotuj krok po kroku</a>
+            </div>
+                <p class="meta photo">Zdjęcie: inne nadzienie niż w przepisie</p>
             </div>
             <div class="dish">
                 <img src="../images/roll-800.webp" width="1200" height="1200" srcset="../images/roll-480.webp 480w, ../images/roll-800.webp 800w, ../images/roll-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="Przekrojona rolka futomaki z góry: ryż w wodoroście wokół omletu, paluszka krabowego, ogórka i marynat.">
@@ -118,15 +121,14 @@
         <div class="sheet">
             <section class="plan" aria-label="Kiedy zacząć każdą część">
                 <div role="list" class="lanes" data-total="45" data-open>
-                <div role="listitem" class="pot" data-from="0" data-len="20" data-clock="rice" data-lane="Garnek"><time></time><i></i><span>Ugotuj ryż</span></div>
-                <div role="listitem" class="cool" data-from="20" data-len="0" data-lane="Studzenie"><time></time><i></i><span>Ryż, do temperatury pokojowej</span></div>
-                <div role="listitem" class="board" data-from="20" data-len="25" data-lane="Deska"><time></time><i></i><span>Pokrój dodatki, zwiń i potnij rolki</span></div>
-                <div role="listitem" class="free" data-from="0" data-len="20" data-lane="Wolne"><time></time><i></i><span>20 minut, gdy gotuje się ryż</span></div>
-                <div role="listitem" class="end"><time></time><span>Jesz</span></div>
+                <div role="listitem" class="pot" data-from="0" data-len="20" data-clock="rice"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M2 10h20M7 10a5 4 0 0 1 10 0M12 6V4"/></svg>Garnek</strong><time></time><i></i><span><b>20 min</b> Ugotuj ryż</span></div>
+                <div role="listitem" class="cool" data-from="20" data-len="0"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 13.5V5a2.5 2.5 0 0 1 5 0v8.5a4.5 4.5 0 1 1-5 0zM12 17v-6"/></svg>Studzenie</strong><time></time><i></i><span><b>0 min</b> Ostudź ryż do temperatury pokojowej</span></div>
+                <div role="listitem" class="board" data-from="20" data-len="25"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9h6.5M7.5 7h14c0 4-5 8-14 8z"/></svg>Deska</strong><time></time><i></i><span><b>25 min</b> Pokrój dodatki, zwiń rolki</span></div>
+                <div role="listitem" class="free" data-from="0" data-len="20"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 11h2a2.5 2.5 0 0 1 0 5h-2M8 5.5v-2m4 2v-2"/></svg>Przerwa</strong><time></time><i></i><span><b>20 min</b>, gdy gotuje się ryż</span></div>
+                <div role="listitem" class="end"><time></time><span>Na stole</span></div>
                 </div>
             <p class="cooling"><span>Ryż stygnie przez</span> <button type="button" data-cool="-10" aria-label="Skróć studzenie o 10 minut">&minus;</button><output></output><button type="button" data-cool="10" aria-label="Wydłuż studzenie o 10 minut">+</button></p>
-                <p class="lanenote">Przepis nie podaje czasu studzenia, tylko cel: temperaturę pokojową. Ustaw czas, jakiego potrzebuje twój ryż, a przesunie się cały plan.</p>
-                <p class="lanenote guess" hidden>Te czasy są dla 4 rolek. Przy innej liczbie to przybliżenie.</p>
+                <p class="guess" hidden>Czasy są dla 4 rolek. Przy innej liczbie są przybliżone.</p>
             </section>
 
             <section id="ingredients" aria-label="Składniki">
@@ -135,7 +137,7 @@
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Mniej rolek">&minus;</button>
                     <button type="button" data-delta="1" aria-label="Więcej rolek">+</button>
-                    <button class="plain" type="button" data-units aria-pressed="false">Łyżki w ml</button>
+                    <div class="units" role="group" aria-label="Miary"><button class="plain" type="button" data-units="us" aria-pressed="true">łyżki</button><button class="plain" type="button" data-units="metric" aria-pressed="false">ml</button></div>
                 </div>
                 <ul class="ingredients">
                     <li data-qty="2" data-unit="cup" data-ing="rice">
@@ -157,7 +159,7 @@
                         <label><input type="checkbox"><span><span class="qty"><b>1</b></span> awokado, w plasterkach</span></label>
                     </li>
                     <li data-qty="4" data-unit="slice" data-ing="tamago">
-                        <label><input type="checkbox"><span><span class="qty"><b>4</b> plastry</span> tamagoyaki (japońskiego zwijanego omletu)</span></label>
+                        <label><input type="checkbox"><span><span class="qty"><b>4</b> plastry</span> omletu japońskiego (tamagoyaki)</span></label>
                     </li>
                     <li data-qty="2" data-unit="tbsp" data-ing="vinegar">
                         <label><input type="checkbox"><span><span class="qty"><b>2</b> łyżki</span> octu ryżowego</span></label>
@@ -169,7 +171,7 @@
                         <label><input type="checkbox"><span><span class="qty"><b>½</b> łyżeczki</span> soli</span></label>
                     </li>
                 </ul>
-                <p class="note">Powyżej 4 rolek ilość soli już nie rośnie. Dopasuj ją do smaku i spróbuj ryżu, zanim zaczniesz zwijać.</p>
+                <p class="note">Powyżej 4 rolek ilość soli już nie rośnie. Spróbuj ryżu i dosól go w razie potrzeby.</p>
                 </div>
             </section>
 
@@ -203,7 +205,7 @@
                     </li>
                     <li>
                         <div class="leg" data-part="2">
-                            <label><input type="checkbox"><span>Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz <b data-ing="shrimp"><span class="qty"><b>8</b></span> <span class="noun" data-forms="krewetkę|krewetki|krewetek|krewetki">krewetek</span></b>, <b data-ing="crab"><span class="qty"><b>4</b></span> <span class="noun" data-forms="paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi">paluszki surimi</span></b>, <b data-ing="tamago"><span class="qty"><b>4</b> plastry</span> tamagoyaki</b>, <b data-ing="cucumber">ogórek</b> i <b data-ing="avocado">awokado</b>.</span></label>
+                            <label><input type="checkbox"><span>Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz <b data-ing="shrimp"><span class="qty"><b>8</b></span> <span class="noun" data-forms="krewetkę|krewetki|krewetek|krewetki">krewetek</span></b>, <b data-ing="crab"><span class="qty"><b>4</b></span> <span class="noun" data-forms="paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi">paluszki surimi</span></b>, <b data-ing="tamago"><span class="qty"><b>4</b> plastry</span> omletu</b>, <b data-ing="cucumber">ogórek</b> i <b data-ing="avocado">awokado</b>.</span></label>
                         </div>
                     </li>
                     <li>
@@ -213,7 +215,7 @@
                     </li>
                 </ol>
                 <div class="done" role="status" hidden>
-                    <h2 tabindex="-1">Kolacja gotowa</h2>
+                    <h2 tabindex="-1">Smacznego!</h2>
                     <p></p>
                     <button type="button">Gotuj jeszcze raz</button>
                 </div>
@@ -229,7 +231,7 @@
 
         <aside class="next soup">
             <h2>Zuppa toscana</h2>
-            <a class="go" href="zuppa_toscana.html">Ugotuj zupę</a>
+            <a class="go" href="zuppa_toscana.html">Otwórz przepis</a>
             <div class="dish">
                 <img src="../images/soup-800.webp" width="1200" height="1200" srcset="../images/soup-480.webp 480w, ../images/soup-800.webp 800w, ../images/soup-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 70vw" loading="lazy" alt="">
             </div>
@@ -239,9 +241,8 @@
     <footer>
         <img src="../images/dusk-1600.webp" srcset="../images/dusk-900.webp 900w, ../images/dusk-1600.webp 1600w, ../images/dusk-2000.webp 2000w" sizes="(min-width: 700px) 100vw, 200vw" width="2000" height="880" loading="lazy" alt="">
         <div>
-            <p>Przepis spisany z domowej praktyki. Nie opiera się na jednym opublikowanym źródle.</p>
-            <p>Zdjęcia: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana, Joy</a> i <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki, Geoff Peters</a>, oba na licencji <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Są przycięte i rozjaśnione. Pojedyncza rolka jest wycięta i wyretuszowana.</p>
-            <p>Złożone krojami Young Serif i Ysabeau.</p>
+            <p>Przepis domowy.</p>
+            <p>Zdjęcia: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana, Joy</a> i <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki, Geoff Peters</a>, oba na licencji <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, przycięte, rozjaśnione i wyretuszowane.</p>
             <p>Autor: <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Kod źródłowy</a>, licencja MIT.</p>
         </div>
     </footer>

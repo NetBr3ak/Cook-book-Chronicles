@@ -2,11 +2,15 @@
 .dish img { width: 100%; height: auto; }
 .recipe .dish { aspect-ratio: 1; border-radius: 50%; box-shadow: var(--fall); }
 .dish canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 150%; pointer-events: none; }
-.table { position: relative; max-width: 92rem; margin: auto; padding: 1rem var(--edge) 3rem; }
-.table h1 { font-size: max(3.4rem, min(18.5vw, 7.5rem, 26svh)); }
+.table { --out-left: calc(var(--edge) + max(0px, (100vw - 92rem) / 2)); max-width: 92rem; margin: auto; padding: 0 var(--edge) 3rem; }
+/* The words stand on one large tile, cut along the joints of the small ones. */
+.slab { position: relative; padding: 1rem 0 1.75rem; }
+.slab::before { content: ""; position: absolute; z-index: -1; top: 0; left: calc(-1 * var(--out-left)); width: 100vw; height: round(up, 100%, var(--t)); background: linear-gradient(var(--grout) 2px, var(--shine) 2px 3px, transparent 9px), var(--light), var(--tile); }
+.table h1 { font-size: min(18.5vw, max(3.4rem, min(7.5rem, 26svh))); }
 .lede { max-width: 26em; margin: 1.25rem 0; font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); line-height: 1.4; text-wrap: pretty; }
 .table .dish { width: min(100%, 26rem); margin: 2rem auto 0; }
-.table .go { margin-top: 1rem; }
+.slab .go { margin-top: 1rem; }
+.photo { margin-top: 1rem; color: var(--soft); line-height: 1.3; }
 
 .sheet { --leaves: 0 3px var(--red), 0 5px var(--page), 0 8px var(--red), 0 10px var(--page), 0 14px var(--red); --pad: clamp(1.25rem, 5vw, 5rem); --deep: light-dark(oklch(.3 .055 212), oklch(.2 .035 212)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 84rem; margin: auto; background: var(--page); box-shadow: var(--leaves), 0 20px var(--binding), var(--fall); }
 .sheet > * { padding: clamp(2.5rem, 5vw, 5rem) var(--pad); }
@@ -20,17 +24,17 @@
 .lanes i::before, .lanes i::after { content: ""; grid-area: 1 / 1; background: radial-gradient(circle closest-side, var(--on, var(--teal)) 84%, #0000) 0 0 / calc(100% / var(--m)) 100%; clip-path: inset(0 0 0 var(--at)); }
 .lanes i::before { background-image: radial-gradient(circle closest-side, #0000 54%, var(--red) 60% 84%, #0000 92%); clip-path: inset(0 calc(100% - var(--at)) 0 0); }
 .lanes span { grid-column: 2; }
-.lanes [data-now]::after { content: attr(data-now); display: block; font-weight: 700; }
-.lanes [data-lane]::before { content: attr(data-lane); grid-column: 2; font: 400 1.5rem/1.2 var(--display); }
-.lanes [data-lane] :is(time, i) { grid-row: 2; }
+.lanes strong { grid-column: 2; display: flex; align-items: center; gap: .35em; font: 400 1.5rem/1.2 var(--display); }
+.lanes svg { width: 1.2em; }
+.lanes strong ~ :is(time, i) { grid-row: 2; }
 .lanes :is(.free, .cool) i { --on: var(--stone); }
 .lanes .open i { background: linear-gradient(90deg, var(--stone) 60%, #0000 0) 0 50% / .9rem 3px repeat-x; }
 .lanes .open i::before, .lanes .open i::after { content: none; }
-.lanes .end { display: flex; align-items: baseline; gap: .35em; font: 400 min(8.4vw, 2.5rem)/1 var(--display); white-space: nowrap; }
+.lanes .end { display: flex; align-items: baseline; gap: .35em; flex-wrap: wrap; font: 400 min(8.4vw, 2.5rem)/1.1 var(--display); }
 .lanes .end time { order: 1; font-size: 1em; }
 .cooling { display: flex; flex-flow: wrap; align-items: center; gap: .75rem; line-height: 1.2; margin-top: 2.5rem; font-weight: 700; }
 .cooling output { min-width: 4.5rem; }
-.lanenote { max-width: 34em; margin-top: 1.25rem; color: var(--soft); text-wrap: pretty; }
+.guess { max-width: 34em; margin-top: 1.25rem; color: var(--soft); text-wrap: pretty; }
 
 #ingredients { --ink: #fff; --soft: oklch(.86 .05 198); --line: oklch(.52 .06 208); --teal: oklch(.863 .08 198); --on-teal: oklch(.22 .035 215); --page: var(--deep); background: var(--deep); color: #fff; }
 #ingredients :focus-visible { outline-color: #fff; }
@@ -38,7 +42,10 @@
 .count { font-size: clamp(8rem, 19vw, 17rem); min-width: .6em; line-height: .86; color: var(--teal); }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.75rem 0 1.25rem; }
 :is(.controls, .cooling) button:not(.plain) { font-size: 2rem; }
-.plain { padding: 0 1.25rem; }
+.units { display: flex; margin-left: .5rem; }
+.plain { padding: 0 1rem; }
+.plain:first-child { border-radius: .5rem 0 0 .5rem; border-right: 0; }
+.plain + .plain { border-radius: 0 .5rem .5rem 0; }
 .note { margin-top: 1rem; color: var(--soft); line-height: 1.3; }
 [data-js] .note:not(.is-on) { display: none; }
 label { cursor: pointer; }
@@ -83,6 +90,7 @@ input:checked + span { color: var(--soft); }
 .timer button { padding: 0 1.1rem; align-self: start; }
 .timer button:first-of-type { background: var(--red); border-color: var(--red); color: var(--on-red); }
 .done { margin-top: 3rem; padding: 2.5rem clamp(1.25rem, 4vw, 3rem); background: var(--red); color: var(--on-red); animation: serve .5s var(--out); }
+.done h2 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
 .done p { margin: 1rem 0 1.5rem; font-size: 1.5rem; line-height: 1.3; }
 .done button { color: inherit; padding: 0 1.5rem; }
 [data-back] { --wipe: inset(0 0 0 100%); }
@@ -94,20 +102,22 @@ input:checked + span { color: var(--soft); }
 .notes p { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); line-height: 1.4; max-width: 30em; text-wrap: pretty; }
 
 .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .25rem; background: var(--binding); color: #fff; padding: .25rem var(--edge); }
-.strip :is(a, button) { display: flex; align-items: center; gap: .45em; min-height: 3.5rem; padding: 0 .75rem; border: 0; border-radius: .5rem; color: #fff; text-decoration: none; font-size: 1.125rem; font-weight: 600; }
-.strip [aria-pressed=true] { background: none; }
+.strip :is(a, button) { display: flex; align-items: center; gap: .45em; min-height: 56px; padding: 0 .75rem; border: 0; border-radius: .5rem; color: #fff; text-decoration: none; font-size: 1.125rem; font-weight: 600; }
+.strip [aria-pressed=true] { background: none; color: oklch(.863 .08 198); }
+.strip [aria-pressed=true] .lit { fill: currentColor; }
+.strip > a span::before { content: ""; display: inline-block; width: .3em; height: .6em; margin: 0 .35em .08em .15em; rotate: 45deg; border: solid; border-width: 0 2px 2px 0; }
 .strip button { min-width: clamp(44px, 14vw, 56px); justify-content: center; }
 .strip ul { display: flex; flex: 1 0 100%; order: -1; flex-flow: wrap; gap: 0 .5rem; }
 .strip li a { background: oklch(.34 .05 212); white-space: nowrap; margin: .25rem 0; }
 .strip li b { font: 400 2.25rem/1 var(--display); }
-.strip :is(.up, .next) { background: oklch(.545 .2 30); }
+.strip :is(.up, button.next) { background: oklch(.545 .2 30); }
 .strip li .up b { font-size: 1.5rem; }
-.strip ul:has(li:not([hidden]) ~ li:not([hidden])) a { flex-direction: column; justify-content: center; gap: 0; font-size: 1rem; line-height: 1.2; b { font-size: 1.5rem; } }
+.strip ul:has(li:not([hidden]) ~ li:not([hidden])) a { flex-direction: column; justify-content: center; gap: 0; font-size: min(1rem, var(--big, 1rem)); line-height: 1.1; b { font-size: 1.5em; } }
 .strip small { order: -1; flex: 1 0 100%; font-size: 1rem; line-height: 1.2; padding: .4rem 0 0 .5rem; }
 :root:not(:has(.timer.on)) .strip small { display: none; }
 .say + button { margin-left: auto; }
 .say { flex: 1 0 100%; order: -2; }
-.say:not(:empty) { padding: .5rem 0; }
+.say:not(:empty) { padding: .5rem .5rem 0; font-size: 1.125rem; line-height: 1.25; }
 .strip :focus-visible { outline-color: #fff; outline-offset: -3px; box-shadow: none; }
 :root:not([data-cook]) .strip :is(.back, .next, .shut) { display: none; }
 [data-js] .strip { position: fixed; inset: auto 0 0; z-index: 5; padding-bottom: max(.25rem, env(safe-area-inset-bottom)); }
@@ -118,11 +128,18 @@ aside h2 { font-size: clamp(3rem, 12vw, 7.5rem); }
 aside .dish { width: min(70vw, 22rem); }
 
 @media (max-width: 699.9px), (max-height: 30rem) {
-    .strip svg + span { position: absolute; clip-path: inset(50%); }
+    .strip [data-short] span { position: absolute; clip-path: inset(50%); }
+    .strip [data-short]::after { content: attr(data-short); content: attr(data-short) / ""; }
+    .strip button { padding: 0; }
+    .strip button:has(svg) { flex-direction: column; gap: .2rem; font-size: min(5.6vw, clamp(.8125rem, 3.9vw, .9375rem)); }
 }
 @media (max-width: 699.9px) {
     .strip { padding-inline: .75rem; gap: 0; }
-    .strip :is(a, button) { padding: 0 .4rem; font-size: clamp(.9375rem, 4.4vw, 1.125rem); }
+    /* Large text grows to 1.4 times here, else the strip would cover the step. */
+    .strip { --big: 7vw; }
+    .strip :is(a, button) { padding: 0 min(.4rem, 2vw); font-size: min(var(--big), clamp(.9375rem, 4.4vw, 1.125rem)); }
+    .strip svg { width: min(1.625rem, 9vw); }
+    .strip small { font-size: min(1rem, 6vw); }
     .cooling > span { width: 100%; }
     .timer { grid-template-columns: 9rem auto 1fr; column-gap: .75rem; }
     .timer button + button { grid-area: 3 / 2; }
@@ -132,33 +149,30 @@ aside .dish { width: min(70vw, 22rem); }
     .timer { margin-left: calc(3.75rem + clamp(1rem, 2vw, 1.75rem)); }
 }
 @media (min-width: 1200px), (min-width: 700px) and (max-height: 30rem) {
-    .strip ul { flex: auto; order: 0; }
-    .strip small { order: 0; flex: 0 1 9.5rem; padding: 0; }
+    .strip ul { flex: 1 1 0; order: 0; }
 }
 @media (min-width: 900px) {
     .done { display: grid; grid-template-columns: 1fr 15rem; column-gap: 2rem; }
     .done > * { grid-column: 1; justify-self: start; }
     .done .dish { grid-area: 1 / 2 / span 3; margin: -4rem -1rem -1rem 0; align-self: center; }
-    .table { display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 3rem; padding-bottom: 2.5rem; }
+    .table { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 3rem; }
+    .slab { padding-bottom: 2.5rem; }
+    .slab::before { width: round(up, 100% + var(--out-left), var(--t)); }
     .table h1 { font-size: clamp(4.5rem, 8.4vw, 8rem); }
-    .table > * { grid-column: 1; }
-    .table .dish { grid-area: 1 / 2 / span 3; width: min(100%, 62svh); margin: 0 0 0 auto; align-self: center; }
+    .table .dish { width: min(100%, 62svh); margin: 1rem 0 1.5rem auto; align-self: center; }
     .when { font-size: clamp(2.25rem, 3.5vw, 3.25rem); }
-    .sheet { grid-template-columns: minmax(20rem, 5fr) 8fr; }
+    .sheet { grid-template-columns: minmax(20rem, 5fr) minmax(0, 8fr); }
     .plan, .notes { grid-column: 1 / -1; }
     #ingredients > div { position: sticky; top: min(3rem, calc(100svh - var(--list, 0px) - var(--strip, 0px) - 2rem)); }
     .work { box-shadow: inset 3rem 0 3rem -3rem oklch(.2 .04 215 / .45); }
-    .lanes { position: relative; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); gap: 2.5rem 0; padding-left: clamp(7.5rem, 12.5vw, 12rem); }
-    .lanes div { grid-column: calc(var(--from) + 1) / span var(--m); grid-template-columns: 1fr; gap: .6rem; align-content: start; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
+    .lanes { position: relative; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); gap: 1.75rem 0; padding-left: clamp(7.5rem, 12.5vw, 12rem); }
+    .lanes div { grid-area: var(--row) / calc(var(--from) + 1) / auto / -1; grid-template-columns: auto 1fr; gap: .5rem .75rem; align-items: baseline; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
     .lanes time { font-size: clamp(1rem, 1.3vw, 1.25rem); white-space: nowrap; text-align: left; }
-    .lanes div > *, .lanes [data-lane] :is(time, i) { grid-column: 1; grid-row: auto; }
-    .lanes i { width: 100%; }
-    .lanes span { padding-right: .5rem; }
-    .lanes [data-lane]::before { position: absolute; left: 0; grid-area: auto; font-size: clamp(1.5rem, 2.8vw, 2.5rem); line-height: 1; }
-    .board { grid-row: 1; } .pot { grid-row: 2; } .free { grid-row: 3; }
-    .roll .pot { grid-row: 1; } .roll .cool { grid-row: 2; } .roll .board { grid-row: 3; } .roll .free { grid-row: 4; }
+    .lanes div :is(time, span) { grid-row: 1; }
+    .lanes div i { grid-area: 2 / 1 / auto / -1; width: calc(100% * var(--m) / (var(--all) - var(--from))); }
+    .lanes time:empty + i + span { grid-column: 1 / -1; }
+    .lanes strong { position: absolute; left: 0; grid-area: auto; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1; }
     .lanes .end { grid-area: auto / 1 / auto / -1; justify-content: end; font-size: min(5vw, 5.5rem); }
-    .lanes .end span { padding: 0; }
     aside { grid-template-columns: 1fr auto; align-items: center; }
     aside .dish { grid-area: 1 / 2 / span 2; width: 30vw; max-width: 26rem; }
     aside h2 { align-self: end; }
@@ -176,22 +190,22 @@ aside .dish { width: min(70vw, 22rem); }
     .path label { display: block; overflow: auto; cursor: auto; line-height: 1.16; padding: calc(var(--pad) + 3rem) var(--pad) var(--pad); background: var(--page); box-shadow: var(--leaves), var(--fall); animation: serve .42s var(--in-out); }
     .path label > span { margin: 0; color: var(--ink); hyphens: none; }
     .path [data-ing] { background-size: 100% .08em; }
-    .timer { --d: min(100vw - 2rem, 42svh); grid-template: 1fr / 1fr; place-items: center; margin: 0; padding: 1.75rem 1rem 1rem; }
+    .timer { --d: min(100vw - 2rem, 42svh, .54 * (100svh - var(--strip))); grid-template: 1fr / 1fr; place-items: center; margin: 0; padding: 1.75rem 1rem 1rem; }
     .timer > * { grid-area: 1 / 1; }
     .dial { width: var(--d); background: var(--page); box-shadow: var(--fall); }
     .timer output { margin-bottom: 8cqi; }
     .dial small { margin: 0 0 42cqi; }
-    .timer button { align-self: center; translate: 0 calc(var(--d) * .22); }
+    .timer button { align-self: center; translate: 0 calc(var(--d) * .22); min-height: 56px; font-size: min(1.25rem, 6.2vw); }
     .timer button + button { place-self: end; translate: 0; background: var(--page); }
-    .strip :is(.back, .next) { font-size: 1.375rem; }
-    .strip .next { padding: 0 clamp(.9rem, 4vw, 1.75rem); }
+    .strip :is(.back, .next) { font-size: min(var(--big, 1.375rem), clamp(1.125rem, 5.6vw, 1.375rem)); }
+    .strip .next { margin-left: auto; padding: 0 clamp(8px, 3.6vw, 1.75rem); }
     .done { height: 100%; margin: 0; align-content: center; }
     @media (min-aspect-ratio: 1) {
         .leg:has(.timer) { grid-template: minmax(0, 1fr) / 60% 40%; }
         .timer { --d: min(40vw - 2rem, 100svh - var(--strip) - 2rem); padding: 1rem; }
         .done { display: grid; grid-template: 1fr auto 1fr / 1fr 40%; }
         .done > * { grid-column: 1; place-self: start; }
-        .done h2 { align-self: end; }
+        .done h2 { align-self: end; font-size: clamp(2.5rem, 7vw, 7rem); }
         .done .dish { grid-area: 1 / 2 / span 3; width: min(100%, 70svh); margin: auto; }
         .work:has(.now .timer) .head { right: calc(40% + var(--pad)); }
     }

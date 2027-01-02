@@ -13,30 +13,35 @@ def q(ing,num,unit,rest): return f'<b data-ing="{ing}"><span class="qty"><b>{num
 def s(t,hidden=False): return f'<span class="s"{" hidden" if hidden else ""}>{t}</span>'
 def noun(forms,i): return f'<span class="noun" data-forms="{forms}">{forms.split("|")[i]}</span>'
 i=lambda ing,t: f'<b data-ing="{ing}">{t}</b>'
+photo=lambda t: f'\n                <p class="meta photo">{t["photo"]}</p>' if 'photo' in t else ''
+LANE={k:f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>' for k,d in dict(
+ board='M1 9h6.5M7.5 7h14c0 4-5 8-14 8z',
+ pot='M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M2 10h20M7 10a5 4 0 0 1 10 0M12 6V4',
+ cool='M9.5 13.5V5a2.5 2.5 0 0 1 5 0v8.5a4.5 4.5 0 1 1-5 0zM12 17v-6',
+ free='M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 11h2a2.5 2.5 0 0 1 0 5h-2M8 5.5v-2m4 2v-2').items()}
 
 en=dict(code='en',home='index.html',other='pl',skip='Skip to the recipe',
  site='Cook Book Chronicles',
  home_title='Cook Book Chronicles: zuppa toscana and futomaki recipes',
  home_desc='A cookbook with two recipes, zuppa toscana and futomaki sushi. Say when you want to eat and it tells you when to start.',
- switch=('Polski','PL'),recipes='Recipes',eat='To eat at',want='I want to eat at',start='start at',Start='Start at',before='start before',Before='Start before',
- nav='Recipe',ing='Ingredients',steps='Steps',plan='When to start each part',free='Free',
- fewer='Shorten cooling by 10 minutes',more='Extend cooling by 10 minutes',metric='Metric',serve='Eat',cook='Cook step by step',guess='These times are for {}. For another number they are an estimate.',
- times=('Prep','Cook','Total'),directions='Directions',
- done='Dinner is ready',again='Cook it again',
- notes='Notes',next='Next recipe',
- photos='Photographs',fonts='Typefaces',
- colo=f'<p>Photographs: <a href="{ZP}">zuppa toscana by Joy</a> and <a href="{FP}">futomaki by Geoff Peters</a>, both <a href="{CC}">CC BY 2.0</a>. They are cropped and lightened. The roll on its own is cut out and retouched.</p>\n            <p>Set in Young Serif and Ysabeau.</p>\n            <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Source code</a>, MIT licence.</p>')
+ switch=('Polski','PL'),recipes='Recipes',want='I want to eat at',start='Start at',before='Start before',
+ nav='Recipe',ing='Ingredients',steps='Steps',plan='When to start each part',go='Open the recipe',
+ fewer='Shorten cooling by 10 minutes',more='Extend cooling by 10 minutes',units=('Units','US','Metric'),serve='On the table',cook='Cook step by step',guess='Times are for {}. For any other number they are estimates.',
+ times=('Prep','Cook','Total'),
+ done='Enjoy your meal!',again='Cook it again',
+ notes='Notes',
+ colo=f'<p>Photographs: <a href="{ZP}">zuppa toscana by Joy</a> and <a href="{FP}">futomaki by Geoff Peters</a>, both <a href="{CC}">CC BY 2.0</a>, cropped, lightened and retouched.</p>\n            <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Source code</a>, MIT licence.</p>')
 pl=dict(code='pl',home='index.html',other='en',skip='Przejdź do przepisu',
  site='Cook Book Chronicles',
  home_title='Cook Book Chronicles: przepisy na zuppę toscanę i futomaki',
  home_desc='Książka kucharska z dwoma przepisami: zuppa toscana i futomaki. Powiedz, o której chcesz jeść, a podpowie, kiedy zacząć.',
- switch=('English','EN'),recipes='Przepisy',eat='Żeby zjeść o',want='Chcę jeść o',start='zacznij o',Start='Zacznij o',before='zacznij przed',Before='Zacznij przed',
- nav='Przepis',ing='Składniki',steps='Kroki',plan='Kiedy zacząć każdą część',free='Wolne',
- fewer='Skróć studzenie o 10 minut',more='Wydłuż studzenie o 10 minut',metric='Łyżki w ml',serve='Jesz',cook='Gotuj krok po kroku',guess='Te czasy są dla {}. Przy innej liczbie to przybliżenie.',
- times=('Przygotowanie','Gotowanie','Razem'),directions='Kroki',
- done='Kolacja gotowa',again='Gotuj jeszcze raz',
- notes='Uwagi',next='Następny przepis',
- colo=f'<p>Zdjęcia: <a href="{ZP}">zuppa toscana, Joy</a> i <a href="{FP}">futomaki, Geoff Peters</a>, oba na licencji <a href="{CC}">CC BY 2.0</a>. Są przycięte i rozjaśnione. Pojedyncza rolka jest wycięta i wyretuszowana.</p>\n            <p>Złożone krojami Young Serif i Ysabeau.</p>\n            <p>Autor: <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Kod źródłowy</a>, licencja MIT.</p>')
+ switch=('English','EN'),recipes='Przepisy',want='Chcę jeść o',start='Zacznij o',before='Zacznij przed',
+ nav='Przepis',ing='Składniki',steps='Kroki',plan='Kiedy zacząć każdą część',go='Otwórz przepis',
+ fewer='Skróć studzenie o 10 minut',more='Wydłuż studzenie o 10 minut',units=('Miary','łyżki','ml'),serve='Na stole',cook='Gotuj krok po kroku',guess='Czasy są dla {}. Przy innej liczbie są przybliżone.',
+ times=('Przygotowanie','Gotowanie','Razem'),
+ done='Smacznego!',again='Gotuj jeszcze raz',
+ notes='Uwagi',
+ colo=f'<p>Zdjęcia: <a href="{ZP}">zuppa toscana, Joy</a> i <a href="{FP}">futomaki, Geoff Peters</a>, oba na licencji <a href="{CC}">CC BY 2.0</a>, przycięte, rozjaśnione i wyretuszowane.</p>\n            <p>Autor: <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Kod źródłowy</a>, licencja MIT.</p>')
 
 def ingr(ing,qty,unit,shown,rest,noscale=False):
     n,_,u=shown.partition('~')
@@ -44,23 +49,22 @@ def ingr(ing,qty,unit,shown,rest,noscale=False):
 
 zuppa=dict(id='zuppa',cls='soup',file='zuppa_toscana.html',img='soup',other='futomaki',total=75,base=6,date='2023-11-26',iso=('PT20M','PT55M','PT1H15M'),og='og-zuppa.jpg',
  lanes=[('board','board',0,20,''),('pot','pot',20,15,'sausage'),('','pot',35,10,'bacon'),('','pot',45,5,'onion'),('','pot',50,25,'potato'),('free','free open',50,25,'')],
- en=dict(name='Zuppa Toscana',go='Cook the soup',with_='Sausage, bacon, potato, spinach or kale',meta='1 hr 15 min, serves 6',
+ en=dict(name='Zuppa Toscana',with_='Sausage, bacon, potato, spinach or kale',meta='1 hr 15 min, serves 6',
   title='Zuppa Toscana | Cook Book Chronicles',
-  desc='Zuppa Toscana: a cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, eight short steps, ready in 1 hr 15 mins.',
-  ogd='A cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, eight short steps, ready in 1 hr 15 mins.',
+  desc='Zuppa Toscana: a cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, eight short steps, ready in 1 hr 15 min.',
+  ogd='A cream soup with Italian sausage, bacon, potato, and spinach or kale. Ingredients, eight short steps, ready in 1 hr 15 min.',
   ld='A cream soup with Italian sausage, bacon, potato, and spinach or kale.',cat='Soup',cui='Italian',yield_='6 servings',base_='6 servings',
   alt='A spoon of zuppa toscana over its bowl: kale, sausage and potato in cream broth.',
   lede='A cream soup with Italian sausage, bacon, potato, and spinach or kale. It reheats well, so cook a full pot.',
   forms='serving|servings',fm=('Fewer servings','More servings'),
   note='The amount of pepper flakes stays the same above 6 servings. You can add more to the finished soup.',
-  times=('20 mins','55 mins','1 hr 15 mins'),
+  times=('20 min','55 min','1 hr 15 min'),
   ings=[ingr('sausage','1','lb','1~pound',' bulk mild Italian sausage'),ingr('flakes','1.25','tsp','1 ¼~teaspoons',' crushed red pepper flakes',True),
    ingr('bacon','4','slice','4~slices',' bacon, cut into ½-inch (1 cm) pieces'),ingr('onion','1','','1',' large onion'+s('s',True)+', diced'),
    ingr('garlic','1','tbsp','1~tablespoon',' minced garlic'),ingr('broth','5','can','5~cans',' chicken broth, 13.75 ounces (about 400 ml) each'),
    ingr('potato','6','','6',' medium potato'+s('es')+', thinly sliced'),ingr('cream','1','cup','1~cup',' heavy cream'),
    ingr('spinach','0.25','bunch','¼~bunch',' fresh spinach or kale, tough stems removed')],
-  lanes=[('Board','Cut and slice everything'),('Pot','Brown the sausage'),('','Fry the bacon'),('','Onion'),('','Boil the broth and the potatoes, add the cream'),('Free','About 20 of these minutes, while the potatoes boil')],
-  lanenote='The soup is on the stove for about 55 minutes. Clocks cover 50 of them. The other 5 bring the broth to a boil and wilt the leaves.',
+  lanes=[('Board','Cut and slice everything'),('Pot','Brown the sausage'),('','Fry the bacon'),('','Soften the onion'),('','Boil the broth and the potatoes, add the cream'),('Break','while the potatoes boil')],
   steps=[
    (None,0,f'Cut {q("bacon","4","slices"," of bacon")} into ½-inch (1 cm) pieces. Dice {q("onion","1",""," large onion"+s("s",True))} and slice {q("potato","6",""," medium potato"+s("es"))} thinly. Mince the garlic and strip the tough stems from the spinach or kale.'),
    (('sausage',900,'Sausage'),1,f'Heat a Dutch oven over medium-high heat. Add {q("sausage","1","pound"," of sausage")} and {q("flakes","1 ¼","teaspoons"," of pepper flakes")}. Break the meat up with a spoon for 10 to 15 minutes, as it browns.'),
@@ -70,9 +74,9 @@ zuppa=dict(id='zuppa',cls='soup',file='zuppa_toscana.html',img='soup',other='fut
    (None,4,f'Pour in {q("broth","5","cans"," of broth")} (<span class="litres">about 2 litres</span>), turn the heat to high and bring it to a boil.'),
    (('potato',1200,'Potatoes'),4,f'Add {q("potato","6",""," potato"+s("es"))} to the boiling broth and boil them gently for about 20 minutes, until a fork slides in easily.'),
    (None,4,f'Turn the heat down to medium. Stir in {q("cream","1","cup"," of cream")}, the browned {i("sausage","sausage")} and {q("spinach","¼","bunch"," of spinach or kale")}. Cook for a few minutes, until the leaves wilt and the sausage is hot. Serve straight away.')],
-  notes=[('Serve with','Crusty bread for the broth, and a sharp green salad to cut the cream.'),('Storing','Divide it into shallow containers and put them in the fridge within two hours. Eat it within three days, reheated to 74°C (165°F).'),('Freezing','It freezes for up to three months. Thaw it in the fridge overnight, then reheat it to 74°C (165°F).')],
-  source='Adapted from “Super-Delicious Zuppa Toscana” on Allrecipes. The ingredients follow it, with kale as a second choice; the steps are written fresh.'),
- pl=dict(name='Zuppa toscana',go='Ugotuj zupę',with_='Kiełbasa, boczek, ziemniaki, szpinak lub jarmuż',meta='1 godz. 15 min, 6 porcji',
+  notes=[('Serve with','Crusty bread for the broth and a green salad with vinaigrette.'),('Storing','Divide it into shallow containers and put them in the fridge within two hours. Eat it within three days, reheated to 74°C (165°F).'),('Freezing','It freezes for up to three months. Thaw it in the fridge overnight, then reheat it to 74°C (165°F).')],
+  source='Adapted from “Super-Delicious Zuppa Toscana” on Allrecipes.'),
+ pl=dict(name='Zuppa toscana',with_='Kiełbasa, boczek, ziemniaki, szpinak lub jarmuż',meta='1 godz. 15 min, 6 porcji',
   title='Zuppa toscana | Cook Book Chronicles',
   desc='Zuppa toscana: zupa śmietankowa z włoską kiełbasą, boczkiem, ziemniakami i szpinakiem lub jarmużem. Składniki, osiem krótkich kroków, gotowa w 1 godz. 15 min.',
   ogd='Zupa śmietankowa z włoską kiełbasą, boczkiem, ziemniakami i szpinakiem lub jarmużem. Składniki, osiem krótkich kroków, gotowa w 1 godz. 15 min.',
@@ -87,8 +91,7 @@ zuppa=dict(id='zuppa',cls='soup',file='zuppa_toscana.html',img='soup',other='fut
    ingr('garlic','1','tbsp','1~łyżka',' posiekanego czosnku'),ingr('broth','5','can','5~puszek',' bulionu z kurczaka, po około 400~ml'),
    ingr('potato','6','','6',' '+noun('średni ziemniak|średnie ziemniaki|średnich ziemniaków|średniego ziemniaka',2)+', w cienkich plastrach'),ingr('cream','1','cup','240~ml',' śmietanki kremówki'),
    ingr('spinach','0.25','bunch','¼~pęczka',' świeżego szpinaku lub jarmużu, bez twardych łodyg')],
-  lanes=[('Deska','Pokrój wszystkie składniki'),('Garnek','Zrumień kiełbasę'),('','Usmaż boczek'),('','Cebula'),('','Zagotuj bulion i ziemniaki, dodaj śmietankę'),('Wolne','Około 20 z tych minut, gdy gotują się ziemniaki')],
-  lanenote='Gotowanie zajmuje około 55 minut. Minutniki odmierzają 50, a pozostałe 5 to zagotowanie bulionu i zmiękczenie liści.',
+  lanes=[('Deska','Pokrój wszystkie składniki'),('Garnek','Zrumień kiełbasę'),('','Usmaż boczek'),('','Zeszklij cebulę'),('','Zagotuj bulion i ziemniaki, dodaj śmietankę'),('Przerwa',', gdy gotują się ziemniaki')],
   steps=[
    (None,0,f'Pokrój {q("bacon","4","plastry"," boczku")} na kawałki po 1\u00a0cm, {q("onion","1","", " "+noun("dużą cebulę|duże cebule|dużych cebul|dużej cebuli",0))} w kostkę, a {q("potato","6",""," "+noun("średni ziemniak|średnie ziemniaki|średnich ziemniaków|średniego ziemniaka",2))} w cienkie plastry. Posiekaj czosnek i odetnij twarde łodygi szpinaku lub jarmużu.'),
    (('sausage',900,'Kiełbasa'),1,f'Rozgrzej żeliwny garnek na średnio dużym ogniu. Wrzuć {q("sausage","450","g"," kiełbasy")} i {q("flakes","1 ¼","łyżeczki"," płatków chili")}. Smaż przez 10–15 minut i rozdrabniaj mięso łyżką, aż się zrumieni.'),
@@ -98,61 +101,59 @@ zuppa=dict(id='zuppa',cls='soup',file='zuppa_toscana.html',img='soup',other='fut
    (None,4,f'Wlej {q("broth","5","puszek"," bulionu")} (<span class="litres">około 2 l</span>), zwiększ ogień do dużego i zagotuj.'),
    (('potato',1200,'Ziemniaki'),4,f'Dodaj {q("potato","6",""," "+noun("ziemniak|ziemniaki|ziemniaków|ziemniaka",2))} do wrzącego bulionu i gotuj łagodnie przez około 20 minut, aż widelec wejdzie w nie bez oporu.'),
    (None,4,f'Zmniejsz ogień do średniego. Wmieszaj {q("cream","240","ml"," śmietanki")}, podsmażoną {i("sausage","kiełbasę")} i {q("spinach","¼","pęczka"," szpinaku lub jarmużu")}. Gotuj kilka minut, aż liście zmiękną, a kiełbasa będzie gorąca. Podawaj od razu.')],
-  notes=[('Podawaj z','Chrupiącym chlebem do bulionu i ostrą zieloną sałatą, która przełamie śmietankę.'),('Przechowywanie','Rozlej do płytkich pojemników i wstaw do lodówki w ciągu dwóch godzin. Zjedz w ciągu trzech dni, odgrzaną do 74°C.'),('Mrożenie','Możesz ją mrozić do trzech miesięcy. Rozmroź przez noc w lodówce, a potem odgrzej do 74°C.')],
-  source='Na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes. Składniki są te same, a jarmuż jest drugą możliwością; kroki napisano od nowa.'))
+  notes=[('Podawaj z','Chrupiącym chlebem do bulionu i sałatą z winegretem.'),('Przechowywanie','Rozlej do płytkich pojemników i wstaw do lodówki w ciągu dwóch godzin. Zjedz w ciągu trzech dni, odgrzaną do 74°C.'),('Mrożenie','Możesz ją mrozić do trzech miesięcy. Rozmroź przez noc w lodówce, a potem odgrzej do 74°C.')],
+  source='Na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes.'))
 
 futo=dict(id='futomaki',cls='roll',file='futomaki_sushi.html',img='roll',other='zuppa',total=45,base=4,date='2024-03-25',iso=('PT25M','PT20M','PT45M'),og='og-futomaki.jpg',ogalt={'en':'Futomaki rolls in a row on a wooden board, the first one cut open to show rice, omelette, crab stick and pickles.','pl':'Rolki futomaki w rzędzie na drewnianej desce, pierwsza przekrojona: ryż, omlet, paluszek krabowy i marynaty.'},
  lanes=[('pot','pot',0,20,'rice'),('cool','cool',20,0,''),('board','board',20,25,''),('free','free',0,20,'')],
- en=dict(name='Futomaki Sushi',go='Roll the sushi',with_='Shrimp, crab stick, avocado, tamagoyaki',meta='45 min plus cooling, makes 4 rolls',
+ en=dict(name='Futomaki Sushi',with_='Shrimp, crab stick, avocado, Japanese omelette',meta='45 min plus up to 1 hr cooling, makes 4 rolls',
   title='Futomaki Sushi | Cook Book Chronicles',
-  desc='Futomaki sushi: thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, six short steps, 45 mins plus time to cool the rice.',
-  ogd='Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, six short steps, 45 mins plus time to cool the rice.',
-  ld='Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki.',cat='Main course',cui='Japanese',yield_='4 rolls',base_='4 rolls',
+  desc='Futomaki sushi: thick rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette. Ingredients, six short steps, 45 min plus time to cool the rice.',
+  ogd='Thick sushi rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette. Ingredients, six short steps, 45 min plus time to cool the rice.',
+  ld='Thick sushi rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.',cat='Main course',cui='Japanese',yield_='4 rolls',base_='4 rolls',
   alt='One cut futomaki roll from above: rice in seaweed around omelette, crab stick, cucumber and pickles.',
-  lede='Thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Cool the rice fully before you roll it.',
+  lede='Thick rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.',photo='Photo: the filling differs from the recipe',
   forms='roll|rolls',fm=('Fewer rolls','More rolls'),
-  note='The amount of salt stays the same above 4 rolls. Adjust it to your taste, and try the rice before you roll it.',
-  times=('25 mins','20 mins','45 mins plus cooling'),
+  note='The amount of salt stays the same above 4 rolls. Taste the rice and add more if it needs it.',
+  times=('25 min','20 min','45 min plus cooling'),
   ings=[ingr('rice','2','cup','2~cups',' sushi rice'),ingr('nori','4','sheet','4~sheets',' nori (seaweed)'),ingr('shrimp','8','','8',' cooked shrimp, peeled and deveined'),
    ingr('crab','4','','4',' imitation crab stick'+s('s')),ingr('cucumber','1','','1',' cucumber'+s('s',True)+', julienned'),ingr('avocado','1','','1',' avocado'+s('s',True)+', sliced'),
-   ingr('tamago','4','slice','4~slices',' tamagoyaki (Japanese rolled omelette)'),ingr('vinegar','2','tbsp','2~tablespoons',' rice vinegar'),ingr('sugar','1','tbsp','1~tablespoon',' sugar'),ingr('salt','0.5','tsp','½~teaspoon',' salt',True)],
-  lanes=[('Pot','Cook the rice'),('Cooling','Rice, to room temperature'),('Board','Cut the fillings, roll and slice'),('Free','20 minutes while the rice cooks')],
-  lanenote='The recipe gives no time for cooling, only the goal: room temperature. Set the time your rice needs and the whole plan moves.',
+   ingr('tamago','4','slice','4~slices',' Japanese omelette (tamagoyaki)'),ingr('vinegar','2','tbsp','2~tablespoons',' rice vinegar'),ingr('sugar','1','tbsp','1~tablespoon',' sugar'),ingr('salt','0.5','tsp','½~teaspoon',' salt',True)],
+  lanes=[('Pot','Cook the rice'),('Cooling','Cool the rice to room temperature'),('Board','Cut the fillings, make the rolls'),('Break','while the rice cooks')],
   cool='The rice cools for',
   steps=[
    (('rice',1200,'Rice'),0,f'Cook {q("rice","2","cups"," of sushi rice")} according to the package instructions, about 20 minutes.'),
    (None,1,f'Mix {q("vinegar","2","tablespoons"," of rice vinegar")}, {q("sugar","1","tablespoon"," of sugar")} and {q("salt","½","teaspoon"," of salt")} in a small bowl and fold the mixture into the cooked rice. Take the rice out of the pot and cool it to room temperature, ideally within an hour.'),
    (None,2,f'Cut {q("cucumber","1",""," cucumber"+s("s",True))} into matchsticks and slice {q("avocado","1",""," avocado"+s("s",True))}.'),
    (None,2,f'Place a sheet of {i("nori","nori")} on a bamboo mat. With wet hands, spread a thin, even layer of {i("rice","rice")} over the nori and leave a small border at the top.'),
-   (None,2,f'Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have {q("shrimp","8",""," shrimp")}, {q("crab","4",""," crab stick"+s("s"))}, {q("tamago","4","slices"," of tamagoyaki")}, the {i("cucumber","cucumber")} and the {i("avocado","avocado")}.'),
+   (None,2,f'Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have {q("shrimp","8",""," shrimp")}, {q("crab","4",""," crab stick"+s("s"))}, {q("tamago","4","slices"," of omelette")}, the {i("cucumber","cucumber")} and the {i("avocado","avocado")}.'),
    (None,2,f'Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the {i("nori","nori")} with a little water and slice the roll with a sharp wet knife.')],
   notes=[('Serve with','Pickled ginger, wasabi and soy sauce for dipping. Miso soup and edamame turn it into a full meal.'),('Storing','Put leftovers in the fridge in an airtight container, ideally within an hour, and eat them within 24 hours. The rice hardens, so the rolls are best on the same day.')],
-  source='Recipe written up from home practice. It follows no single published source.'),
- pl=dict(name='Futomaki',go='Zwiń sushi',with_='Krewetki, paluszki krabowe, awokado, tamagoyaki',meta='45 min i czas studzenia, 4 rolki',
+  source='A home recipe.'),
+ pl=dict(name='Futomaki',with_='Krewetki, paluszki krabowe, awokado, omlet japoński',meta='45 min i do 1 godz. studzenia, 4 rolki',
   title='Futomaki | Cook Book Chronicles',
-  desc='Futomaki: grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.',
-  ogd='Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.',
-  ld='Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki.',cat='Danie główne',cui='Japońska',yield_='4 rolki',base_='4 rolek',
+  desc='Futomaki: grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.',
+  ogd='Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.',
+  ld='Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.',cat='Danie główne',cui='Japońska',yield_='4 rolki',base_='4 rolek',
   alt='Przekrojona rolka futomaki z góry: ryż w wodoroście wokół omletu, paluszka krabowego, ogórka i marynat.',
-  lede='Grube rolki z krewetkami, paluszkami krabowymi, ogórkiem, awokado i tamagoyaki. Ryż musi całkiem ostygnąć, zanim zaczniesz zwijać.',
+  lede='Grube rolki z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.',photo='Zdjęcie: inne nadzienie niż w przepisie',
   forms='rolka|rolki|rolek',fm=('Mniej rolek','Więcej rolek'),
-  note='Powyżej 4 rolek ilość soli już nie rośnie. Dopasuj ją do smaku i spróbuj ryżu, zanim zaczniesz zwijać.',
+  note='Powyżej 4 rolek ilość soli już nie rośnie. Spróbuj ryżu i dosól go w razie potrzeby.',
   times=('25 min','20 min','45 min i czas studzenia'),
   ings=[ingr('rice','2','cup','470~ml',' ryżu do sushi'),ingr('nori','4','sheet','4~arkusze',' nori (wodorostów)'),ingr('shrimp','8','','8',' '+noun('ugotowana krewetka|ugotowane krewetki|ugotowanych krewetek|ugotowanej krewetki',2)+', bez pancerza i jelita'),
    ingr('crab','4','','4',' '+noun('paluszek krabowy (surimi)|paluszki krabowe (surimi)|paluszków krabowych (surimi)|paluszka krabowego (surimi)',1)),ingr('cucumber','1','','1',' '+noun('ogórek|ogórki|ogórków|ogórka',0)+', w słupki'),ingr('avocado','1','','1',' awokado, w plasterkach'),
-   ingr('tamago','4','slice','4~plastry',' tamagoyaki (japońskiego zwijanego omletu)'),ingr('vinegar','2','tbsp','2~łyżki',' octu ryżowego'),ingr('sugar','1','tbsp','1~łyżka',' cukru'),ingr('salt','0.5','tsp','½~łyżeczki',' soli',True)],
-  lanes=[('Garnek','Ugotuj ryż'),('Studzenie','Ryż, do temperatury pokojowej'),('Deska','Pokrój dodatki, zwiń i potnij rolki'),('Wolne','20 minut, gdy gotuje się ryż')],
-  lanenote='Przepis nie podaje czasu studzenia, tylko cel: temperaturę pokojową. Ustaw czas, jakiego potrzebuje twój ryż, a przesunie się cały plan.',
+   ingr('tamago','4','slice','4~plastry',' omletu japońskiego (tamagoyaki)'),ingr('vinegar','2','tbsp','2~łyżki',' octu ryżowego'),ingr('sugar','1','tbsp','1~łyżka',' cukru'),ingr('salt','0.5','tsp','½~łyżeczki',' soli',True)],
+  lanes=[('Garnek','Ugotuj ryż'),('Studzenie','Ostudź ryż do temperatury pokojowej'),('Deska','Pokrój dodatki, zwiń rolki'),('Przerwa',', gdy gotuje się ryż')],
   cool='Ryż stygnie przez',
   steps=[
    (('rice',1200,'Ryż'),0,f'Ugotuj {q("rice","470","ml"," ryżu do sushi")} zgodnie z instrukcją na opakowaniu, około 20 minut.'),
    (None,1,f'W małej misce wymieszaj {q("vinegar","2","łyżki"," octu ryżowego")}, {q("sugar","1","łyżkę"," cukru")} i {q("salt","½","łyżeczki"," soli")} i delikatnie połącz z ugotowanym ryżem. Przełóż ryż z garnka i ostudź go do temperatury pokojowej, najlepiej w ciągu godziny.'),
    (None,2,f'Pokrój {q("cucumber","1",""," "+noun("ogórek|ogórki|ogórków|ogórka",0))} w słupki, a {q("avocado","1",""," awokado")} w plasterki.'),
    (None,2,f'Połóż arkusz {i("nori","nori")} na macie bambusowej. Mokrymi dłońmi rozprowadź na nim cienką, równą warstwę {i("rice","ryżu")} i zostaw wąski margines u góry.'),
-   (None,2,f'Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz {q("shrimp","8",""," "+noun("krewetkę|krewetki|krewetek|krewetki",2))}, {q("crab","4",""," "+noun("paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi",1))}, {q("tamago","4","plastry"," tamagoyaki")}, {i("cucumber","ogórek")} i {i("avocado","awokado")}.'),
+   (None,2,f'Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz {q("shrimp","8",""," "+noun("krewetkę|krewetki|krewetek|krewetki",2))}, {q("crab","4",""," "+noun("paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi",1))}, {q("tamago","4","plastry"," omletu")}, {i("cucumber","ogórek")} i {i("avocado","awokado")}.'),
    (None,2,f'Zwiń ciasno rolkę za pomocą maty, lekko ją dociskając. Sklej brzeg {i("nori","nori")} odrobiną wody i pokrój rolkę ostrym, mokrym nożem.')],
   notes=[('Podawaj z','Marynowanym imbirem, wasabi i sosem sojowym do maczania. Z zupą miso i edamame to pełny posiłek.'),('Przechowywanie','Resztę włóż do lodówki w szczelnym pojemniku, najlepiej w ciągu godziny, i zjedz w ciągu 24 godzin. Ryż twardnieje, więc rolki najlepiej zjeść tego samego dnia.')],
-  source='Przepis spisany z domowej praktyki. Nie opiera się na jednym opublikowanym źródle.'))
+  source='Przepis domowy.'))
 REC={'zuppa':zuppa,'futomaki':futo}
 
 def url(L,page): # page: 'home' or recipe id
@@ -232,12 +233,12 @@ def home(L):
             <div class="page">
                 <h2>{t['name']}</h2>
                 <p class="with">{t['with_']}</p>
-                <p class="meta">{t['meta']}</p>
+                <p class="meta">{t['meta']}</p>{photo(t)}
                 <div class="when" data-total="{r['total']}"{f' data-open="{L["start"]}"' if open_ else ''}>
-                    <p><label>{L['eat']} <select><option>19:00</option></select></label> <span><span>{L['before'] if open_ else L['start']}</span> <output>{'18:15' if open_ else '17:45'}</output></span></p>
+                    <p><label>{L['want']} <select><option>19:00</option></select></label> <span><span>{L['before'] if open_ else L['start']}</span> <output>{'17:15' if open_ else '17:45'}</output></span></p>
                     <p class="hint"></p>
                 </div>
-                <a class="go" href="{base}{r['file']}">{t['go']}</a>
+                <a class="go" href="{base}{r['file']}">{L['go']}</a>
             </div>
         </article>
 '''
@@ -268,7 +269,7 @@ def recipe(L,r):
                         </div>
                     </li>
 '''
-    lanes=''.join(f'''                <div role="listitem" class="{g[1]}" data-from="{g[2]}" data-len="{g[3]}"{f' data-clock="{g[4]}"' if g[4] else ''}{f' data-lane="{x[0]}"' if x[0] else ''}><time></time><i></i><span>{x[1]}</span></div>
+    lanes=''.join(f'''                <div role="listitem" class="{g[1]}" data-from="{g[2]}" data-len="{g[3]}"{f' data-clock="{g[4]}"' if g[4] else ''}>{f'<strong>{LANE[g[0]]}{x[0]}</strong>' if x[0] else ''}<time></time><i></i><span><b>{20 if g[0]=='free' else g[3]} min</b>{'' if x[1][0]==',' else ' '}{x[1]}</span></div>
 ''' for g,x in zip(r['lanes'],t['lanes']))
     cool=f'''            <p class="cooling"><span>{t['cool']}</span> <button type="button" data-cool="-10" aria-label="{L['fewer']}">&minus;</button><output></output><button type="button" data-cool="10" aria-label="{L['more']}">+</button></p>
 ''' if open_ else ''
@@ -283,13 +284,15 @@ def recipe(L,r):
     </nav>
     <main>
         <div class="table">
+            <div class="slab">
             <h1>{t['name']}</h1>
             <p class="lede">{t['lede']}</p>
-            <div class="when" data-total="{r['total']}"{f' data-open="{L["Start"]}"' if open_ else ''}>
+            <div class="when" data-total="{r['total']}"{f' data-open="{L["start"]}"' if open_ else ''}>
                 <p><label>{L['want']} <select><option>19:00</option></select></label></p>
-                <p><span>{L['Before'] if open_ else L['Start']}</span> <output>{'18:15' if open_ else '17:45'}</output></p>
+                <p><span>{L['before'] if open_ else L['start']}</span> <output>{'17:15' if open_ else '17:45'}</output></p>
                 <p class="hint"></p>
                 <a class="go" href="#cook">{L['cook']}</a>
+            </div>{photo(t)}
             </div>
             <div class="dish">
                 <img src="../images/{r['img']}-800.webp" width="1200" height="1200" srcset="../images/{r['img']}-480.webp 480w, ../images/{r['img']}-800.webp 800w, ../images/{r['img']}-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="{t['alt']}">
@@ -301,8 +304,7 @@ def recipe(L,r):
                 <div role="list" class="lanes" data-total="{r['total']}"{' data-open' if open_ else ''}>
 {lanes}                <div role="listitem" class="end"><time></time><span>{L['serve']}</span></div>
                 </div>
-{cool}                <p class="lanenote">{t['lanenote']}</p>
-                <p class="lanenote guess" hidden>{L['guess'].format(t['base_'])}</p>
+{cool}                <p class="guess" hidden>{L['guess'].format(t['base_'])}</p>
             </section>
 
             <section id="ingredients" aria-label="{L['ing']}">
@@ -311,7 +313,7 @@ def recipe(L,r):
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="{t['fm'][0]}">&minus;</button>
                     <button type="button" data-delta="1" aria-label="{t['fm'][1]}">+</button>
-                    <button class="plain" type="button" data-units aria-pressed="false">{L['metric']}</button>
+                    <div class="units" role="group" aria-label="{L['units'][0]}"><button class="plain" type="button" data-units="us" aria-pressed="true">{L['units'][1]}</button><button class="plain" type="button" data-units="metric" aria-pressed="false">{L['units'][2]}</button></div>
                 </div>
                 <ul class="ingredients">
 {ings}                </ul>
@@ -320,7 +322,7 @@ def recipe(L,r):
             </section>
 
             <section class="work">
-                <h2 id="directions">{L['directions']}</h2>
+                <h2 id="directions">{L['steps']}</h2>
                 <dl class="times">
 '''+''.join(f'                    <div><dt>{a}</dt><dd>{b}</dd></div>\n' for a,b in zip(L['times'],t['times']))+f'''                </dl>
                 <ol class="path">
@@ -338,7 +340,7 @@ def recipe(L,r):
 
         <aside class="next {o['cls']}">
             <h2>{ot['name']}</h2>
-            <a class="go" href="{o['file']}">{ot['go']}</a>
+            <a class="go" href="{o['file']}">{L['go']}</a>
             <div class="dish">
                 <img src="../images/{o['img']}-800.webp" width="1200" height="1200" srcset="../images/{o['img']}-480.webp 480w, ../images/{o['img']}-800.webp 800w, ../images/{o['img']}-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 70vw" loading="lazy" alt="">
             </div>

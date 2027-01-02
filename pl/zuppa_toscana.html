@@ -110,6 +110,7 @@
     </nav>
     <main>
         <div class="table">
+            <div class="slab">
             <h1>Zuppa toscana</h1>
             <p class="lede">Zupa śmietankowa z włoską kiełbasą, boczkiem, ziemniakami i szpinakiem lub jarmużem. Dobrze się odgrzewa, więc ugotuj pełny garnek.</p>
             <div class="when" data-total="75">
@@ -117,6 +118,7 @@
                 <p><span>Zacznij o</span> <output>17:45</output></p>
                 <p class="hint"></p>
                 <a class="go" href="#cook">Gotuj krok po kroku</a>
+            </div>
             </div>
             <div class="dish">
                 <img src="../images/soup-800.webp" width="1200" height="1200" srcset="../images/soup-480.webp 480w, ../images/soup-800.webp 800w, ../images/soup-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="Łyżka zupy nad miską: jarmuż, kiełbasa i ziemniak w śmietankowym bulionie.">
@@ -126,16 +128,15 @@
         <div class="sheet">
             <section class="plan" aria-label="Kiedy zacząć każdą część">
                 <div role="list" class="lanes" data-total="75">
-                <div role="listitem" class="board" data-from="0" data-len="20" data-lane="Deska"><time></time><i></i><span>Pokrój wszystkie składniki</span></div>
-                <div role="listitem" class="pot" data-from="20" data-len="15" data-clock="sausage" data-lane="Garnek"><time></time><i></i><span>Zrumień kiełbasę</span></div>
-                <div role="listitem" class="pot" data-from="35" data-len="10" data-clock="bacon"><time></time><i></i><span>Usmaż boczek</span></div>
-                <div role="listitem" class="pot" data-from="45" data-len="5" data-clock="onion"><time></time><i></i><span>Cebula</span></div>
-                <div role="listitem" class="pot" data-from="50" data-len="25" data-clock="potato"><time></time><i></i><span>Zagotuj bulion i ziemniaki, dodaj śmietankę</span></div>
-                <div role="listitem" class="free open" data-from="50" data-len="25" data-lane="Wolne"><time></time><i></i><span>Około 20 z tych minut, gdy gotują się ziemniaki</span></div>
-                <div role="listitem" class="end"><time></time><span>Jesz</span></div>
+                <div role="listitem" class="board" data-from="0" data-len="20"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9h6.5M7.5 7h14c0 4-5 8-14 8z"/></svg>Deska</strong><time></time><i></i><span><b>20 min</b> Pokrój wszystkie składniki</span></div>
+                <div role="listitem" class="pot" data-from="20" data-len="15" data-clock="sausage"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M2 10h20M7 10a5 4 0 0 1 10 0M12 6V4"/></svg>Garnek</strong><time></time><i></i><span><b>15 min</b> Zrumień kiełbasę</span></div>
+                <div role="listitem" class="pot" data-from="35" data-len="10" data-clock="bacon"><time></time><i></i><span><b>10 min</b> Usmaż boczek</span></div>
+                <div role="listitem" class="pot" data-from="45" data-len="5" data-clock="onion"><time></time><i></i><span><b>5 min</b> Zeszklij cebulę</span></div>
+                <div role="listitem" class="pot" data-from="50" data-len="25" data-clock="potato"><time></time><i></i><span><b>25 min</b> Zagotuj bulion i ziemniaki, dodaj śmietankę</span></div>
+                <div role="listitem" class="free open" data-from="50" data-len="25"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 11h2a2.5 2.5 0 0 1 0 5h-2M8 5.5v-2m4 2v-2"/></svg>Przerwa</strong><time></time><i></i><span><b>20 min</b>, gdy gotują się ziemniaki</span></div>
+                <div role="listitem" class="end"><time></time><span>Na stole</span></div>
                 </div>
-                <p class="lanenote">Gotowanie zajmuje około 55 minut. Minutniki odmierzają 50, a pozostałe 5 to zagotowanie bulionu i zmiękczenie liści.</p>
-                <p class="lanenote guess" hidden>Te czasy są dla 6 porcji. Przy innej liczbie to przybliżenie.</p>
+                <p class="guess" hidden>Czasy są dla 6 porcji. Przy innej liczbie są przybliżone.</p>
             </section>
 
             <section id="ingredients" aria-label="Składniki">
@@ -144,7 +145,7 @@
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Mniej porcji">&minus;</button>
                     <button type="button" data-delta="1" aria-label="Więcej porcji">+</button>
-                    <button class="plain" type="button" data-units aria-pressed="false">Łyżki w ml</button>
+                    <div class="units" role="group" aria-label="Miary"><button class="plain" type="button" data-units="us" aria-pressed="true">łyżki</button><button class="plain" type="button" data-units="metric" aria-pressed="false">ml</button></div>
                 </div>
                 <ul class="ingredients">
                     <li data-qty="1" data-unit="lb" data-ing="sausage">
@@ -229,7 +230,7 @@
                     </li>
                 </ol>
                 <div class="done" role="status" hidden>
-                    <h2 tabindex="-1">Kolacja gotowa</h2>
+                    <h2 tabindex="-1">Smacznego!</h2>
                     <p></p>
                     <button type="button">Gotuj jeszcze raz</button>
                 </div>
@@ -237,7 +238,7 @@
 
             <section class="notes" aria-label="Uwagi">
                 <div><h2>Podawaj z</h2>
-                <p>Chrupiącym chlebem do bulionu i ostrą zieloną sałatą, która przełamie śmietankę.</p></div>
+                <p>Chrupiącym chlebem do bulionu i sałatą z winegretem.</p></div>
                 <div><h2>Przechowywanie</h2>
                 <p>Rozlej do płytkich pojemników i wstaw do lodówki w ciągu dwóch godzin. Zjedz w ciągu trzech dni, odgrzaną do 74°C.</p></div>
                 <div><h2>Mrożenie</h2>
@@ -247,7 +248,7 @@
 
         <aside class="next roll">
             <h2>Futomaki</h2>
-            <a class="go" href="futomaki_sushi.html">Zwiń sushi</a>
+            <a class="go" href="futomaki_sushi.html">Otwórz przepis</a>
             <div class="dish">
                 <img src="../images/roll-800.webp" width="1200" height="1200" srcset="../images/roll-480.webp 480w, ../images/roll-800.webp 800w, ../images/roll-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 70vw" loading="lazy" alt="">
             </div>
@@ -257,9 +258,8 @@
     <footer>
         <img src="../images/dusk-1600.webp" srcset="../images/dusk-900.webp 900w, ../images/dusk-1600.webp 1600w, ../images/dusk-2000.webp 2000w" sizes="(min-width: 700px) 100vw, 200vw" width="2000" height="880" loading="lazy" alt="">
         <div>
-            <p>Na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes. Składniki są te same, a jarmuż jest drugą możliwością; kroki napisano od nowa.</p>
-            <p>Zdjęcia: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana, Joy</a> i <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki, Geoff Peters</a>, oba na licencji <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Są przycięte i rozjaśnione. Pojedyncza rolka jest wycięta i wyretuszowana.</p>
-            <p>Złożone krojami Young Serif i Ysabeau.</p>
+            <p>Na podstawie przepisu „Super-Delicious Zuppa Toscana” z Allrecipes.</p>
+            <p>Zdjęcia: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana, Joy</a> i <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki, Geoff Peters</a>, oba na licencji <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, przycięte, rozjaśnione i wyretuszowane.</p>
             <p>Autor: <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Kod źródłowy</a>, licencja MIT.</p>
         </div>
     </footer>

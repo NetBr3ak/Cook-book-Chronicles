@@ -6,9 +6,9 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Futomaki Sushi | Cook Book Chronicles</title>
-    <meta name="description" content="Futomaki sushi: thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, six short steps, 45 mins plus time to cool the rice.">
+    <meta name="description" content="Futomaki sushi: thick rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette. Ingredients, six short steps, 45 min plus time to cool the rice.">
     <meta property="og:title" content="Futomaki Sushi">
-    <meta property="og:description" content="Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Ingredients, six short steps, 45 mins plus time to cool the rice.">
+    <meta property="og:description" content="Thick sushi rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette. Ingredients, six short steps, 45 min plus time to cool the rice.">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://netbr3ak.github.io/Cook-book-Chronicles/recipes_list/futomaki_sushi.html">
@@ -37,7 +37,7 @@
         "@context": "https://schema.org",
         "@type": "Recipe",
         "name": "Futomaki Sushi",
-        "description": "Thick sushi rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki.",
+        "description": "Thick sushi rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.",
         "image": "https://netbr3ak.github.io/Cook-book-Chronicles/images/og-futomaki.jpg",
         "author": {
             "@type": "Person",
@@ -58,7 +58,7 @@
             "4 imitation crab sticks",
             "1 cucumber, julienned",
             "1 avocado, sliced",
-            "4 slices tamagoyaki (Japanese rolled omelette)",
+            "4 slices Japanese omelette (tamagoyaki)",
             "2 tablespoons rice vinegar",
             "1 tablespoon sugar",
             "1/2 teaspoon salt"
@@ -82,7 +82,7 @@
             },
             {
                 "@type": "HowToStep",
-                "text": "Arrange the fillings across the rice. For 4 rolls you have 8 shrimp, 4 crab sticks, 4 slices of tamagoyaki, the cucumber and the avocado."
+                "text": "Arrange the fillings across the rice. For 4 rolls you have 8 shrimp, 4 crab sticks, 4 slices of omelette, the cucumber and the avocado."
             },
             {
                 "@type": "HowToStep",
@@ -102,13 +102,16 @@
     </nav>
     <main>
         <div class="table">
+            <div class="slab">
             <h1>Futomaki Sushi</h1>
-            <p class="lede">Thick rolls with shrimp, crab stick, cucumber, avocado and tamagoyaki. Cool the rice fully before you roll it.</p>
+            <p class="lede">Thick rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.</p>
             <div class="when" data-total="45" data-open="Start at">
                 <p><label>I want to eat at <select><option>19:00</option></select></label></p>
-                <p><span>Start before</span> <output>18:15</output></p>
+                <p><span>Start before</span> <output>17:15</output></p>
                 <p class="hint"></p>
                 <a class="go" href="#cook">Cook step by step</a>
+            </div>
+                <p class="meta photo">Photo: the filling differs from the recipe</p>
             </div>
             <div class="dish">
                 <img src="../images/roll-800.webp" width="1200" height="1200" srcset="../images/roll-480.webp 480w, ../images/roll-800.webp 800w, ../images/roll-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="One cut futomaki roll from above: rice in seaweed around omelette, crab stick, cucumber and pickles.">
@@ -118,15 +121,14 @@
         <div class="sheet">
             <section class="plan" aria-label="When to start each part">
                 <div role="list" class="lanes" data-total="45" data-open>
-                <div role="listitem" class="pot" data-from="0" data-len="20" data-clock="rice" data-lane="Pot"><time></time><i></i><span>Cook the rice</span></div>
-                <div role="listitem" class="cool" data-from="20" data-len="0" data-lane="Cooling"><time></time><i></i><span>Rice, to room temperature</span></div>
-                <div role="listitem" class="board" data-from="20" data-len="25" data-lane="Board"><time></time><i></i><span>Cut the fillings, roll and slice</span></div>
-                <div role="listitem" class="free" data-from="0" data-len="20" data-lane="Free"><time></time><i></i><span>20 minutes while the rice cooks</span></div>
-                <div role="listitem" class="end"><time></time><span>Eat</span></div>
+                <div role="listitem" class="pot" data-from="0" data-len="20" data-clock="rice"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M2 10h20M7 10a5 4 0 0 1 10 0M12 6V4"/></svg>Pot</strong><time></time><i></i><span><b>20 min</b> Cook the rice</span></div>
+                <div role="listitem" class="cool" data-from="20" data-len="0"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 13.5V5a2.5 2.5 0 0 1 5 0v8.5a4.5 4.5 0 1 1-5 0zM12 17v-6"/></svg>Cooling</strong><time></time><i></i><span><b>0 min</b> Cool the rice to room temperature</span></div>
+                <div role="listitem" class="board" data-from="20" data-len="25"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9h6.5M7.5 7h14c0 4-5 8-14 8z"/></svg>Board</strong><time></time><i></i><span><b>25 min</b> Cut the fillings, make the rolls</span></div>
+                <div role="listitem" class="free" data-from="0" data-len="20"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 11h2a2.5 2.5 0 0 1 0 5h-2M8 5.5v-2m4 2v-2"/></svg>Break</strong><time></time><i></i><span><b>20 min</b> while the rice cooks</span></div>
+                <div role="listitem" class="end"><time></time><span>On the table</span></div>
                 </div>
             <p class="cooling"><span>The rice cools for</span> <button type="button" data-cool="-10" aria-label="Shorten cooling by 10 minutes">&minus;</button><output></output><button type="button" data-cool="10" aria-label="Extend cooling by 10 minutes">+</button></p>
-                <p class="lanenote">The recipe gives no time for cooling, only the goal: room temperature. Set the time your rice needs and the whole plan moves.</p>
-                <p class="lanenote guess" hidden>These times are for 4 rolls. For another number they are an estimate.</p>
+                <p class="guess" hidden>Times are for 4 rolls. For any other number they are estimates.</p>
             </section>
 
             <section id="ingredients" aria-label="Ingredients">
@@ -135,7 +137,7 @@
                 <div class="controls">
                     <button type="button" data-delta="-1" aria-label="Fewer rolls">&minus;</button>
                     <button type="button" data-delta="1" aria-label="More rolls">+</button>
-                    <button class="plain" type="button" data-units aria-pressed="false">Metric</button>
+                    <div class="units" role="group" aria-label="Units"><button class="plain" type="button" data-units="us" aria-pressed="true">US</button><button class="plain" type="button" data-units="metric" aria-pressed="false">Metric</button></div>
                 </div>
                 <ul class="ingredients">
                     <li data-qty="2" data-unit="cup" data-ing="rice">
@@ -157,7 +159,7 @@
                         <label><input type="checkbox"><span><span class="qty"><b>1</b></span> avocado<span class="s" hidden>s</span>, sliced</span></label>
                     </li>
                     <li data-qty="4" data-unit="slice" data-ing="tamago">
-                        <label><input type="checkbox"><span><span class="qty"><b>4</b> slices</span> tamagoyaki (Japanese rolled omelette)</span></label>
+                        <label><input type="checkbox"><span><span class="qty"><b>4</b> slices</span> Japanese omelette (tamagoyaki)</span></label>
                     </li>
                     <li data-qty="2" data-unit="tbsp" data-ing="vinegar">
                         <label><input type="checkbox"><span><span class="qty"><b>2</b> tablespoons</span> rice vinegar</span></label>
@@ -169,16 +171,16 @@
                         <label><input type="checkbox"><span><span class="qty"><b>½</b> teaspoon</span> salt</span></label>
                     </li>
                 </ul>
-                <p class="note">The amount of salt stays the same above 4 rolls. Adjust it to your taste, and try the rice before you roll it.</p>
+                <p class="note">The amount of salt stays the same above 4 rolls. Taste the rice and add more if it needs it.</p>
                 </div>
             </section>
 
             <section class="work">
-                <h2 id="directions">Directions</h2>
+                <h2 id="directions">Steps</h2>
                 <dl class="times">
-                    <div><dt>Prep</dt><dd>25 mins</dd></div>
-                    <div><dt>Cook</dt><dd>20 mins</dd></div>
-                    <div><dt>Total</dt><dd>45 mins plus cooling</dd></div>
+                    <div><dt>Prep</dt><dd>25 min</dd></div>
+                    <div><dt>Cook</dt><dd>20 min</dd></div>
+                    <div><dt>Total</dt><dd>45 min plus cooling</dd></div>
                 </dl>
                 <ol class="path">
                     <li>
@@ -203,7 +205,7 @@
                     </li>
                     <li>
                         <div class="leg" data-part="2">
-                            <label><input type="checkbox"><span>Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have <b data-ing="shrimp"><span class="qty"><b>8</b></span> shrimp</b>, <b data-ing="crab"><span class="qty"><b>4</b></span> crab stick<span class="s">s</span></b>, <b data-ing="tamago"><span class="qty"><b>4</b> slices</span> of tamagoyaki</b>, the <b data-ing="cucumber">cucumber</b> and the <b data-ing="avocado">avocado</b>.</span></label>
+                            <label><input type="checkbox"><span>Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have <b data-ing="shrimp"><span class="qty"><b>8</b></span> shrimp</b>, <b data-ing="crab"><span class="qty"><b>4</b></span> crab stick<span class="s">s</span></b>, <b data-ing="tamago"><span class="qty"><b>4</b> slices</span> of omelette</b>, the <b data-ing="cucumber">cucumber</b> and the <b data-ing="avocado">avocado</b>.</span></label>
                         </div>
                     </li>
                     <li>
@@ -213,7 +215,7 @@
                     </li>
                 </ol>
                 <div class="done" role="status" hidden>
-                    <h2 tabindex="-1">Dinner is ready</h2>
+                    <h2 tabindex="-1">Enjoy your meal!</h2>
                     <p></p>
                     <button type="button">Cook it again</button>
                 </div>
@@ -229,7 +231,7 @@
 
         <aside class="next soup">
             <h2>Zuppa Toscana</h2>
-            <a class="go" href="zuppa_toscana.html">Cook the soup</a>
+            <a class="go" href="zuppa_toscana.html">Open the recipe</a>
             <div class="dish">
                 <img src="../images/soup-800.webp" width="1200" height="1200" srcset="../images/soup-480.webp 480w, ../images/soup-800.webp 800w, ../images/soup-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 70vw" loading="lazy" alt="">
             </div>
@@ -239,9 +241,8 @@
     <footer>
         <img src="../images/dusk-1600.webp" srcset="../images/dusk-900.webp 900w, ../images/dusk-1600.webp 1600w, ../images/dusk-2000.webp 2000w" sizes="(min-width: 700px) 100vw, 200vw" width="2000" height="880" loading="lazy" alt="">
         <div>
-            <p>Recipe written up from home practice. It follows no single published source.</p>
-            <p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana by Joy</a> and <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki by Geoff Peters</a>, both <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. They are cropped and lightened. The roll on its own is cut out and retouched.</p>
-            <p>Set in Young Serif and Ysabeau.</p>
+            <p>A home recipe.</p>
+            <p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Zuppa_Tosacana.jpg">zuppa toscana by Joy</a> and <a href="https://commons.wikimedia.org/wiki/File:Futomaki_(half_order)_(4408590378).jpg">futomaki by Geoff Peters</a>, both <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, lightened and retouched.</p>
             <p>Made by <a href="https://github.com/NetBr3ak">NetBr3ak</a>. <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Source code</a>, MIT licence.</p>
         </div>
     </footer>

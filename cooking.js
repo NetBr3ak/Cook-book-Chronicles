@@ -185,38 +185,35 @@
         const late = cooking ? minute(meal) - minute(eat) : 0;
         const wide = (minutes) => Math.round(Math.min(30, minutes));
         lanes.style.setProperty("--all", total + gap + wide(late));
-        let n = 0, said = "", moved = 0;
-        for (const part of parts) {
+        let n = 0, said = "";
+        parts.forEach((part, row) => {
             const isCool = part.matches(".cool"), after = open && part.matches(".board"), free = part.matches(".free");
             const from = Number(part.dataset.from), long = isCool ? gap : Number(part.dataset.len);
             const real = from + (after ? cool : 0);
             const me = free ? open ? 0 : parts.length - 2 : n++;
             const shift = me < at ? 0 : me > at ? late : Math.min(late, Math.max(0, minute(begin) - real));
+            part.style.setProperty("--row", row + 1);
             part.style.setProperty("--from", from + (after ? gap : 0) + wide(shift));
             part.style.setProperty("--m", long);
             const gone = me < at && cooking ? long : me > at ? 0 : Math.max(0, Math.min(long, cooking ? long - (end - now) / 60000 : minute(now) - real));
             part.style.setProperty("--walked", isCool && !cool || part.matches(".open") ? 0 : gone);
             if (isCool) part.classList.toggle("open", !cool);
-            const label = part.lastElementChild;
-            if (gone && gone < long && !free && (!isCool || cool)) label.dataset.now = `${Math.floor(gone)} ${pl ? "z" : "of"} ${long} min`;
-            else delete label.dataset.now;
-            if (free) continue;
+            if (free) return;
+            $("span b", part).textContent = isCool && !cool ? "" : `${gone && gone < long ? `${Math.floor(gone)} ${pl ? "z" : "of"} ` : ""}${long} min`;
             const date = new Date(+start + (real + shift) * 60000), word = day(date, now, pl);
             const text = open && !cool && isCool ? "" : (word !== said ? `${word} ` : "") + (open && !cool && part.dataset.clock ? pl ? "przed " : "before " : "") + clock(date);
             said = word;
             roll($("time", part), text);
             const own = part.dataset.clock && $(`#${part.dataset.clock} time`);
             if (own) roll(own, text);
-        }
+        });
         const word = day(meal, now, pl);
         roll($(".end time", lanes), (word && `${word} `) + clock(meal));
     });
 
     if (!cooling) return dispatchEvent(new CustomEvent("cooling", { detail: 0 }));
     const show = () => {
-        const out = $("output", cooling), text = cool ? `${cool} min` : pl ? "nie wiem" : "not set";
-        if (cool && parseInt(out.value)) roll(out, text);
-        else out.value = text;
+        roll($("output", cooling), `${cool} min`);
         for (const button of $$("button", cooling)) {
             const next = cool + Number(button.dataset.cool);
             button.setAttribute("aria-disabled", next < 0 || next > 60);
@@ -228,6 +225,11 @@
         if (!button || button.getAttribute("aria-disabled") === "true") return;
         cool += Number(button.dataset.cool);
         KEEP.write("cooling", cool);
+        show();
+    });
+    addEventListener("pageshow", ({ persisted }) => {
+        if (!persisted) return;
+        cool = WHEN.cooling();
         show();
     });
     show();

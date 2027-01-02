@@ -1,8 +1,8 @@
 const COOK = (() => {
     const pl = document.documentElement.lang === "pl";
     const say = pl
-        ? { wake: "Nie gaś ekranu", awake: "Ekran nie zgaśnie", dark: "Ta przeglądarka nie trzyma ekranu. Może zgasnąć.", locked: "Zablokowany telefon może nie zadzwonić.", end: "Koniec o", ready: (n) => `. Na stole: ${n}. Smacznego!` }
-        : { wake: "Keep screen on", awake: "Screen stays on", dark: "The browser did not hold the screen. It may turn off.", locked: "A locked phone may not ring.", end: "Finished at", ready: (n) => `. On the table: ${n}. Enjoy your meal!` };
+        ? { wake: "Nie gaś ekranu", awake: "Ekran nie zgaśnie", screen: "Ekran", sound: "Dźwięk", dark: "Ekran może zgasnąć. Zmienisz to w ustawieniach urządzenia.", locked: "Zablokowany telefon może nie zadzwonić.", end: "Gotowe o" }
+        : { wake: "Keep screen on", awake: "Screen stays on", screen: "Screen", sound: "Sound", dark: "The screen may turn off. You can change that in your device settings.", locked: "A locked phone may not ring.", end: "Ready at" };
     const $ = (selector, from = document) => from.querySelector(selector);
     const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
     const portions = $(".portions"), bar = $(".controls"), note = $(".note"), strip = $(".strip");
@@ -42,6 +42,7 @@ const COOK = (() => {
     let servings = base, useMetric = false;
 
     const render = () => {
+        for (const button of $$("[data-units]", bar)) button.setAttribute("aria-pressed", useMetric === (button.dataset.units === "metric"));
         const factor = servings / base;
         for (const { dataset } of items) {
             const { unit, ing } = dataset;
@@ -85,17 +86,16 @@ const COOK = (() => {
             save("servings", servings);
             breathe();
         } else {
-            useMetric = !useMetric;
+            useMetric = button.dataset.units === "metric";
             save("metric", useMetric ? "1" : null);
-            button.setAttribute("aria-pressed", useMetric);
         }
         render();
     });
 
     const icon = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
     strip.insertAdjacentHTML("beforeend", `<ul></ul><p class="say" role="status"></p>
-        <button type="button" aria-pressed="false">${icon('<rect x="6" y="2.5" width="12" height="19" rx="2"/><path class="off" d="M3 3l18 18"/><path class="on" d="M12 9v5m-2.5-2.5h5"/>')}<span></span></button>
-        <button type="button" hidden>${icon('<path d="M4 9.5v5h4l5 4.5v-14l-5 4.5z"/><path class="on" d="M16.5 9a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/>')}<span></span></button>
+        <button type="button" aria-pressed="false" data-short="${say.screen}">${icon('<rect class="lit" x="7.5" y="3" width="9" height="18" rx="2"/><path class="on" d="M4 7.5L2 6.5M3.5 12h-2M4 16.5l-2 1m18-10l2-1M20.5 12h2M20 16.5l2 1"/>')}<span></span></button>
+        <button type="button" data-short="${say.sound}" hidden>${icon('<path d="M4 9.5v5h4l5 4.5v-14l-5 4.5z"/><path class="on" d="M16.5 9a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/>')}<span></span></button>
         <small>${say.locked}</small>`);
     const status = $(".say", strip), wakeButton = $("button", strip);
 
@@ -107,7 +107,7 @@ const COOK = (() => {
         const done = $(".done");
         done.hidden = Boolean($(".timer.on")) || !steps.every((input) => input.checked);
         const end = new Date(Math.max(...boxes.map((box) => box.step ? box.at : 0)));
-        if (!done.hidden) $("p", done).textContent = `${WHEN.phrase(say.end, WHEN.day(end, new Date(), pl))} ${WHEN.clock(end)}` + say.ready(`${count.textContent} ${$("output + span", portions).textContent}`);
+        if (!done.hidden) $("p", done).textContent = `${WHEN.phrase(say.end, WHEN.day(end, new Date(), pl))} ${WHEN.clock(end)}, ${count.textContent} ${$("output + span", portions).textContent}`;
         const cooking = steps.some((input) => input.checked) || lanes.some(({ dataset }) => stored(`clock:${dataset.clock}`));
         if (!cooking) save("meal", null);
         dispatchEvent(new CustomEvent("cooking", { detail: cooking ? { parts, stored, save } : null }));
@@ -168,7 +168,6 @@ const COOK = (() => {
         const saved = Number(stored("servings"));
         if (Number.isInteger(saved) && saved >= 1 && saved <= 24) servings = saved;
         useMetric = stored("metric") === "1";
-        $("[data-units]", bar).setAttribute("aria-pressed", useMetric);
         for (const box of boxes) {
             const at = stored(box.key);
             if (at !== undefined) box.input.checked = Boolean(box.at = Number(at));
