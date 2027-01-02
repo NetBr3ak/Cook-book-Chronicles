@@ -20,7 +20,7 @@ en=dict(code='en',home='index.html',other='pl',skip='Skip to the recipe',
  home_desc='A cookbook with two recipes, zuppa toscana and futomaki sushi. Say when you want to eat and it tells you when to start.',
  switch=('Polski','PL'),recipes='Recipes',eat='To eat at',want='I want to eat at',start='start at',Start='Start at',before='start before',Before='Start before',
  nav='Recipe',ing='Ingredients',steps='Steps',plan='When to start each part',free='Free',
- fewer='Fewer',more='More',metric='Metric',serve='Eat',cook='Cook step by step',guess='These times are for {}. For another number they are an estimate.',
+ fewer='Shorten cooling by 10 minutes',more='Extend cooling by 10 minutes',metric='Metric',serve='Eat',cook='Cook step by step',guess='These times are for {}. For another number they are an estimate.',
  times=('Prep','Cook','Total'),directions='Directions',
  done='Dinner is ready',again='Cook it again',
  notes='Notes',next='Next recipe',
@@ -32,7 +32,7 @@ pl=dict(code='pl',home='index.html',other='en',skip='Przejdź do przepisu',
  home_desc='Książka kucharska z dwoma przepisami: zuppa toscana i futomaki. Powiedz, o której chcesz jeść, a podpowie, kiedy zacząć.',
  switch=('English','EN'),recipes='Przepisy',eat='Żeby zjeść o',want='Chcę jeść o',start='zacznij o',Start='Zacznij o',before='zacznij przed',Before='Zacznij przed',
  nav='Przepis',ing='Składniki',steps='Kroki',plan='Kiedy zacząć każdą część',free='Wolne',
- fewer='Mniej',more='Więcej',metric='Łyżki w ml',serve='Jesz',cook='Gotuj krok po kroku',guess='Te czasy są dla {}. Przy innej liczbie to przybliżenie.',
+ fewer='Skróć studzenie o 10 minut',more='Wydłuż studzenie o 10 minut',metric='Łyżki w ml',serve='Jesz',cook='Gotuj krok po kroku',guess='Te czasy są dla {}. Przy innej liczbie to przybliżenie.',
  times=('Przygotowanie','Gotowanie','Razem'),directions='Kroki',
  done='Kolacja gotowa',again='Gotuj jeszcze raz',
  notes='Uwagi',next='Następny przepis',
@@ -326,7 +326,7 @@ def recipe(L,r):
                 <ol class="path">
 {steps}                </ol>
                 <div class="done" role="status" hidden>
-                    <h2>{L['done']}</h2>
+                    <h2 tabindex="-1">{L['done']}</h2>
                     <p></p>
                     <button type="button">{L['again']}</button>
                 </div>

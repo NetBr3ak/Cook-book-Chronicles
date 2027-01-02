@@ -124,7 +124,7 @@
                 <div role="listitem" class="free" data-from="0" data-len="20" data-lane="Free"><time></time><i></i><span>20 minutes while the rice cooks</span></div>
                 <div role="listitem" class="end"><time></time><span>Eat</span></div>
                 </div>
-            <p class="cooling"><span>The rice cools for</span> <button type="button" data-cool="-10" aria-label="Fewer">&minus;</button><output></output><button type="button" data-cool="10" aria-label="More">+</button></p>
+            <p class="cooling"><span>The rice cools for</span> <button type="button" data-cool="-10" aria-label="Shorten cooling by 10 minutes">&minus;</button><output></output><button type="button" data-cool="10" aria-label="Extend cooling by 10 minutes">+</button></p>
                 <p class="lanenote">The recipe gives no time for cooling, only the goal: room temperature. Set the time your rice needs and the whole plan moves.</p>
                 <p class="lanenote guess" hidden>These times are for 4 rolls. For another number they are an estimate.</p>
             </section>
@@ -213,7 +213,7 @@
                     </li>
                 </ol>
                 <div class="done" role="status" hidden>
-                    <h2>Dinner is ready</h2>
+                    <h2 tabindex="-1">Dinner is ready</h2>
                     <p></p>
                     <button type="button">Cook it again</button>
                 </div>

@@ -8,8 +8,7 @@
 
     const { title } = document;
     const running = new Set();
-    let sound, audio, asleep = false;
-    sound = KEEP.read("sound") !== "off";
+    let sound = KEEP.read("sound") !== "off", audio, asleep = false;
 
     // After a reload sound needs a press.
     const mute = () => sound && running.size > 0 && audio?.state !== "running";
@@ -94,7 +93,7 @@
         };
         const state = (label, on = false) => {
             button.textContent = label;
-            reset.hidden = label === say.start;
+            reset.hidden = on || label === say.start;
             link.classList.toggle("up", label === say.again);
             if (label === say.start) chip.remove();
             else if (!chip.isConnected) clocks.append(chip);
@@ -173,14 +172,13 @@
     progress();
 })();
 (() => {
-    const lanes = document.querySelector(".lanes");
-    const parts = [...lanes.querySelectorAll("[data-from]")];
-    const cooling = document.querySelector(".cooling");
+    const { $, $$, pl } = COOK, lanes = $(".lanes");
+    const parts = $$("[data-from]", lanes);
+    const cooling = $(".cooling");
     const open = "open" in lanes.dataset;
     const total = Number(lanes.dataset.total);
-    const pl = document.documentElement.lang === "pl", { clock, day } = WHEN;
-    // Cooked rice should not stand longer than an hour.
-    let cool = Math.min(60, Math.max(0, Number(KEEP.read("cooling")) || 0));
+    const { clock, day } = WHEN;
+    let cool = WHEN.cooling();
 
     addEventListener("plan", ({ detail: { start, eat, meal, at, begin, end, cooking, now } }) => {
         const gap = open ? cool || 6 : 0, minute = (date) => (date - start) / 60000;
@@ -206,18 +204,20 @@
             const date = new Date(+start + (real + shift) * 60000), word = day(date, now, pl);
             const text = open && !cool && isCool ? "" : (word !== said ? `${word} ` : "") + (open && !cool && part.dataset.clock ? pl ? "przed " : "before " : "") + clock(date);
             said = word;
-            roll(part.querySelector("time"), text);
-            const own = part.dataset.clock && document.querySelector(`#${part.dataset.clock} time`);
+            roll($("time", part), text);
+            const own = part.dataset.clock && $(`#${part.dataset.clock} time`);
             if (own) roll(own, text);
         }
         const word = day(meal, now, pl);
-        roll(lanes.querySelector(".end time"), (word && `${word} `) + clock(meal));
+        roll($(".end time", lanes), (word && `${word} `) + clock(meal));
     });
 
     if (!cooling) return dispatchEvent(new CustomEvent("cooling", { detail: 0 }));
     const show = () => {
-        cooling.querySelector("output").value = cool ? `${cool} min` : pl ? "nie wiem" : "not set";
-        for (const button of cooling.querySelectorAll("button")) {
+        const out = $("output", cooling), text = cool ? `${cool} min` : pl ? "nie wiem" : "not set";
+        if (cool && parseInt(out.value)) roll(out, text);
+        else out.value = text;
+        for (const button of $$("button", cooling)) {
             const next = cool + Number(button.dataset.cool);
             button.setAttribute("aria-disabled", next < 0 || next > 60);
         }
@@ -234,7 +234,7 @@
 })();
 /* The address #cook shows one step of the same list, as large as the window allows. */
 (() => {
-    const { $, pl, strip, status, steps, stored, save, progress, stayAwake } = COOK;
+    const { $, $$, pl, icon, strip, status, steps, stored, save, progress, stayAwake } = COOK;
     const say = pl
         ? { back: "Wstecz", next: "Dalej", end: "Gotowe", shut: "Zamknij", step: (n) => `Krok ${n} z ${steps.length}`, eat: "Zjesz o", later: "Zjesz dopiero o" }
         : { back: "Back", next: "Next", end: "Done", shut: "Close", step: (n) => `Step ${n} of ${steps.length}`, eat: "Eat at", later: "Eat later, at" };
@@ -250,7 +250,7 @@
         const el = document.createElement("button");
         el.type = "button";
         el.className = name;
-        el.innerHTML = `${name === "shut" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14l-14 14"/></svg>' : ""}<span>${say[name]}</span>`;
+        el.innerHTML = `${name === "shut" ? icon('<path d="M5 5l14 14m0-14l-14 14"/>') : ""}<span>${say[name]}</span>`;
         strip[where](el);
         return el;
     };
@@ -269,13 +269,14 @@
         label.style.fontSize = `${low}px`;
     };
     const others = () => {
-        for (const link of strip.querySelectorAll("li a")) {
+        for (const link of $$("li a", strip)) {
             const item = $(link.hash).closest("li");
             link.parentElement.hidden = open() && item === items[at] || $("input", item).checked && !$(".timer.on", item);
         }
     };
     addEventListener("cooking", others);
     const show = (to) => {
+        root.toggleAttribute("data-back", to < at);
         at = to;
         others();
         items.forEach((item, n) => {
@@ -292,13 +293,18 @@
         next.hidden = at === items.length;
         next.textContent = at === items.length - 1 ? say.end : say.next;
         head.firstChild.textContent = at < items.length ? say.step(at + 1) : "";
+        if (next.hidden) $(".done h2").focus();
         fit();
     };
-    // Going on ticks the step, unless its clock still runs. The last press ticks them all.
+    // Going on ticks the step, unless its clock still runs. The last press goes back to that clock.
     const go = () => {
-        const last = at === items.length - 1;
+        const clock = at === items.length - 1 && $(".timer.on");
+        if (clock) {
+            show(items.indexOf(clock.closest("li")));
+            return $("button", clock).focus();
+        }
         steps.slice(0, at + 1).forEach((input, n) => {
-            if (input.checked || !last && $(".timer.on", items[n])) return;
+            if (input.checked || $(".timer.on", items[n])) return;
             input.checked = true;
             input.dispatchEvent(new Event("change"));
         });
@@ -308,14 +314,18 @@
     list.addEventListener("click", (event) => open() && event.target.closest("label") && event.preventDefault());
     next.addEventListener("click", go);
     back.addEventListener("click", () => at && show(at - 1));
-    shut.addEventListener("click", () => { location.replace("#directions"); });
+    shut.addEventListener("click", () => location.replace("#directions"));
     addEventListener("keydown", ({ key, target }) => {
         if (!open() || target.matches("select")) return;
         if (key === "ArrowRight" && at < items.length) go();
         if (key === "ArrowLeft" && at) show(at - 1);
         if (key === "Escape") shut.click();
     });
-    $(".done button").addEventListener("click", () => open() && show(0));
+    $(".done button").addEventListener("click", () => {
+        if (!open()) return;
+        show(0);
+        next.focus();
+    });
 
     addEventListener("plan", ({ detail }) => {
         head.lastChild.textContent = `${WHEN.phrase(detail.meal > detail.eat ? say.later : say.eat, WHEN.day(detail.meal, detail.now, pl))} ${WHEN.clock(detail.meal)}`;

@@ -11,7 +11,7 @@ const COOK = (() => {
     const base = Number(portions.dataset.yield);
 
     const prefix = `cook:${document.body.dataset.recipe}:`;
-    const stored = (key) => { try { return sessionStorage.getItem(prefix + key); } catch { return undefined; } };
+    const stored = (key) => { try { return sessionStorage.getItem(prefix + key); } catch { } };
     const save = (key, value) => {
         try {
             if (value === null) sessionStorage.removeItem(prefix + key);
@@ -25,7 +25,7 @@ const COOK = (() => {
     };
     const breathe = () => dispatchEvent(new Event("breath"));
 
-    const boxes = $$("main input[type=checkbox]").map((input) => {
+    const boxes = $$("main input").map((input) => {
         const item = input.closest("[data-qty]"), part = input.closest(".leg")?.dataset.part;
         const key = `check:${item ? item.dataset.ing : [...input.closest("ol").children].indexOf(input.closest("li")) + 1}`;
         return { input, key, step: !item, part };
@@ -105,7 +105,7 @@ const COOK = (() => {
             $("span", link).textContent = `${list.filter((box) => box.input.checked).length}/${list.length}`;
         });
         const done = $(".done");
-        done.hidden = !steps.every((input) => input.checked);
+        done.hidden = Boolean($(".timer.on")) || !steps.every((input) => input.checked);
         const end = new Date(Math.max(...boxes.map((box) => box.step ? box.at : 0)));
         if (!done.hidden) $("p", done).textContent = `${WHEN.phrase(say.end, WHEN.day(end, new Date(), pl))} ${WHEN.clock(end)}` + say.ready(`${count.textContent} ${$("output + span", portions).textContent}`);
         const cooking = steps.some((input) => input.checked) || lanes.some(({ dataset }) => stored(`clock:${dataset.clock}`));
@@ -180,12 +180,14 @@ const COOK = (() => {
         new ResizeObserver(() => document.documentElement.style.setProperty(name, `${el.offsetHeight}px`)).observe(el);
 
     const main = $("main");
-    const light = ({ target }) => {
+    // A tap leaves its focus behind.
+    const light = ({ type, target, pointerType }) => {
+        if (pointerType === "touch" || type === "focusin" && !target.matches(":focus-visible")) return;
         const token = location.hash !== "#cook" && target.closest?.("[data-ing]")?.dataset.ing;
         for (const el of $$("[data-ing]")) el.classList.toggle("is-lit", el.dataset.ing === token);
     };
     for (const type of ["pointerover", "focusin"]) main.addEventListener(type, light);
     main.addEventListener("pointerleave", () => light({ target: main }));
 
-    return { $, $$, pl, strip, status, steps, stored, save, restore, progress, stayAwake };
+    return { $, $$, pl, icon, strip, status, steps, stored, save, restore, progress, stayAwake };
 })();
