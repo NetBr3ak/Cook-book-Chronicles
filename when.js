@@ -23,7 +23,7 @@ const WHEN = (() => {
         const { ends = 0 } = parts[at], begin = at ? parts[at - 1].done : ends ? Math.min(now, ends - parts[at].len * MINUTE) : +now;
         const rest = parts.slice(at + 1).reduce((sum, part) => sum + part.len, 0);
         const end = Math.max(begin + parts[at].len * MINUTE, ends, now);
-        return { at, begin, end, meal: new Date(Math.max(eat, Math.ceil(end / MINUTE + rest) * MINUTE)) };
+        return { at, begin, end, meal: new Date(Math.max(eat, Math.floor(end / MINUTE + rest) * MINUTE)) };
     };
     // One row of the plan: how many minutes it moves and how many of them are done.
     const row = (n, from, len, { start, eat, meal, at, begin, end, cooking, now }) => {
