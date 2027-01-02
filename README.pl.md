@@ -25,7 +25,8 @@ Adres strony: <https://netbr3ak.github.io/Cook-book-Chronicles/>
   kartka zwija się na walcu i pokazuje to, co ma na odwrocie. Danie i jego nazwa przechodzą potem do przepisu,
   jeśli przeglądarka to obsługuje.
 - Powiedz, o której chcesz jeść. Przepis odlicza wstecz i pokazuje, kiedy zacząć każdą pracę, na osobnych torach deski,
-  garnka i wolnego czasu. Używa tylko czasów z przepisu. Przepis na futomaki nie podaje czasu studzenia ryżu, więc ustawiasz go samodzielnie.
+  garnka i przerw. Używa tylko czasów z przepisu. Przepis na futomaki każe ostudzić ryż „najlepiej w ciągu godziny”, więc plan
+  zaczyna od 60 minut, a ty możesz ustawić mniej.
 - Gdy zaczniesz gotować, dzień posiłku się nie zmienia. Spóźniony krok przesuwa resztę planu, a strona podaje nową godzinę posiłku.
 - Gotuj krok po kroku: jedno polecenie wypełnia ekran razem z ilościami i odliczaniem, literami czytelnymi z drugiego końca kuchni.
   „Wstecz” i „Dalej” leżą pod kciukiem.
@@ -88,7 +89,7 @@ sześciu stron z programem `build/pages.py`, zgodność przepisu na stronie z da
 strukturalnymi, te same ilości i czasy w obu językach, zgodność minutników z czasem w kroku oraz to, że żadnego pliku nie
 brakuje i żaden nie jest zbędny. Uruchom je komendą `node --test` w głównym folderze repozytorium.
 GitHub Actions uruchamia tę samą komendę na Node.js 26 przy każdym pushu i pull requeście.
-Wszystkie arkusze i skrypty mają razem limit 32 KiB po kompresji gzip. Starsze limity 10 i 14 KiB nadal obowiązują dla
+Wszystkie arkusze i skrypty mają razem limit 36 KiB po kompresji gzip. Dwa mniejsze limity, 11,25 i 15,75 KiB, obowiązują dla
 plików, które wymieniają. Żaden nie obejmuje HTML, fontów ani obrazów.
 
 ## Źródła

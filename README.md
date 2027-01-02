@@ -24,7 +24,8 @@ Live site: <https://netbr3ak.github.io/Cook-book-Chronicles/>
   bends round a cylinder and shows what is printed on its back. The dish and its name then move into the recipe, where the
   browser supports it.
 - Say when you want to eat. The recipe counts back and shows when to start each job, in lanes for the board, the pot and
-  your free time. It uses only the times in the recipe. The futomaki recipe gives no time for cooling the rice, so you set it.
+  your breaks. It uses only the times in the recipe. The futomaki recipe cools the rice "ideally within an hour", so the plan
+  starts with 60 minutes, and you can set less.
 - Once you start to cook, the day of the meal stays. A step that runs late moves the rest of the plan, and the page shows the
   new time of the meal.
 - Cook step by step: one instruction fills the screen with its amounts and its countdown, in letters you can read across the
@@ -88,7 +89,7 @@ the six pages are what `build/pages.py` writes, that the page and its structured
 same recipe, that both languages have the same amounts and times, that every timer matches the time in its step, and that no
 file is missing or left over. Run them with `node --test` from the repository root.
 GitHub Actions runs the same command on Node.js 26 for every push and pull request.
-All stylesheets and scripts together have a 32 KiB gzip budget. The older budgets of 10 and 14 KiB still hold for the files
+All stylesheets and scripts together have a 36 KiB gzip budget. Two smaller budgets, 11.25 and 15.75 KiB, hold for the files
 they name. None of them includes HTML, fonts and images.
 
 ## Credits
