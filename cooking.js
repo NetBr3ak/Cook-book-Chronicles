@@ -89,7 +89,7 @@
         const show = (left) => {
             out.value = link.lastChild.textContent = mmss(left);
             box.style.setProperty("--walked", (total - left) / 60);
-            walked.textContent = left < total ? `${Math.floor((total - left) / 60)} ${say.of} ${total / 60} min` : `${total / 60} min`;
+            walked.textContent = left < total ? `${Math.floor((total - left) / 60)} ${say.of} ${total / 60} min` : "";
         };
         const state = (label, on = false) => {
             button.textContent = label;

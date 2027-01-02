@@ -13,7 +13,6 @@ def q(ing,num,unit,rest): return f'<b data-ing="{ing}"><span class="qty"><b>{num
 def s(t,hidden=False): return f'<span class="s"{" hidden" if hidden else ""}>{t}</span>'
 def noun(forms,i): return f'<span class="noun" data-forms="{forms}">{forms.split("|")[i]}</span>'
 i=lambda ing,t: f'<b data-ing="{ing}">{t}</b>'
-photo=lambda t: f'\n                <p class="meta photo">{t["photo"]}</p>' if 'photo' in t else ''
 LANE={k:f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>' for k,d in dict(
  board='M1 9h6.5M7.5 7h14c0 4-5 8-14 8z',
  pot='M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M2 10h20M7 10a5 4 0 0 1 10 0M12 6V4',
@@ -112,7 +111,7 @@ futo=dict(id='futomaki',cls='roll',file='futomaki_sushi.html',img='roll',other='
   ogd='Thick sushi rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette. Ingredients, six short steps, 45 min plus time to cool the rice.',
   ld='Thick sushi rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.',cat='Main course',cui='Japanese',yield_='4 rolls',base_='4 rolls',
   alt='One cut futomaki roll from above: rice in seaweed around omelette, crab stick, cucumber and pickles.',
-  lede='Thick rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.',photo='Photo: the filling differs from the recipe',
+  lede='Thick rolls with shrimp, crab stick, cucumber, avocado and Japanese omelette.',
   forms='roll|rolls',fm=('Fewer rolls','More rolls'),
   note='The amount of salt stays the same above 4 rolls. Taste the rice and add more if it needs it.',
   times=('25 min','20 min','45 min plus cooling'),
@@ -128,15 +127,14 @@ futo=dict(id='futomaki',cls='roll',file='futomaki_sushi.html',img='roll',other='
    (None,2,f'Place a sheet of {i("nori","nori")} on a bamboo mat. With wet hands, spread a thin, even layer of {i("rice","rice")} over the nori and leave a small border at the top.'),
    (None,2,f'Arrange the fillings across the rice. For <span class="yield" data-forms="roll|rolls">4 rolls</span> you have {q("shrimp","8",""," shrimp")}, {q("crab","4",""," crab stick"+s("s"))}, {q("tamago","4","slices"," of omelette")}, the {i("cucumber","cucumber")} and the {i("avocado","avocado")}.'),
    (None,2,f'Roll the sushi tightly with the mat, pressing gently as you go. Seal the edge of the {i("nori","nori")} with a little water and slice the roll with a sharp wet knife.')],
-  notes=[('Serve with','Pickled ginger, wasabi and soy sauce for dipping. Miso soup and edamame turn it into a full meal.'),('Storing','Put leftovers in the fridge in an airtight container, ideally within an hour, and eat them within 24 hours. The rice hardens, so the rolls are best on the same day.')],
-  source='A home recipe.'),
+  notes=[('Serve with','Pickled ginger, wasabi and soy sauce for dipping. Miso soup and edamame turn it into a full meal.'),('Storing','Put leftovers in the fridge in an airtight container, ideally within an hour, and eat them within 24 hours. The rice hardens, so the rolls are best on the same day.')]),
  pl=dict(name='Futomaki',with_='Krewetki, paluszki krabowe, awokado, omlet japoński',meta='45 min i do 1 godz. studzenia, 4 rolki',
   title='Futomaki | Cook Book Chronicles',
   desc='Futomaki: grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.',
   ogd='Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim. Składniki, sześć krótkich kroków, 45 min i czas studzenia ryżu.',
   ld='Grube rolki sushi z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.',cat='Danie główne',cui='Japońska',yield_='4 rolki',base_='4 rolek',
   alt='Przekrojona rolka futomaki z góry: ryż w wodoroście wokół omletu, paluszka krabowego, ogórka i marynat.',
-  lede='Grube rolki z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.',photo='Zdjęcie: inne nadzienie niż w przepisie',
+  lede='Grube rolki z krewetkami, paluszkami krabowymi, ogórkiem, awokado i omletem japońskim.',
   forms='rolka|rolki|rolek',fm=('Mniej rolek','Więcej rolek'),
   note='Powyżej 4 rolek ilość soli już nie rośnie. Spróbuj ryżu i dosól go w razie potrzeby.',
   times=('25 min','20 min','45 min i czas studzenia'),
@@ -152,8 +150,7 @@ futo=dict(id='futomaki',cls='roll',file='futomaki_sushi.html',img='roll',other='
    (None,2,f'Połóż arkusz {i("nori","nori")} na macie bambusowej. Mokrymi dłońmi rozprowadź na nim cienką, równą warstwę {i("rice","ryżu")} i zostaw wąski margines u góry.'),
    (None,2,f'Ułóż dodatki w poprzek ryżu. Na <span class="yield" data-forms="rolkę|rolki|rolek">4 rolki</span> masz {q("shrimp","8",""," "+noun("krewetkę|krewetki|krewetek|krewetki",2))}, {q("crab","4",""," "+noun("paluszek surimi|paluszki surimi|paluszków surimi|paluszka surimi",1))}, {q("tamago","4","plastry"," omletu")}, {i("cucumber","ogórek")} i {i("avocado","awokado")}.'),
    (None,2,f'Zwiń ciasno rolkę za pomocą maty, lekko ją dociskając. Sklej brzeg {i("nori","nori")} odrobiną wody i pokrój rolkę ostrym, mokrym nożem.')],
-  notes=[('Podawaj z','Marynowanym imbirem, wasabi i sosem sojowym do maczania. Z zupą miso i edamame to pełny posiłek.'),('Przechowywanie','Resztę włóż do lodówki w szczelnym pojemniku, najlepiej w ciągu godziny, i zjedz w ciągu 24 godzin. Ryż twardnieje, więc rolki najlepiej zjeść tego samego dnia.')],
-  source='Przepis domowy.'))
+  notes=[('Podawaj z','Marynowanym imbirem, wasabi i sosem sojowym do maczania. Z zupą miso i edamame to pełny posiłek.'),('Przechowywanie','Resztę włóż do lodówki w szczelnym pojemniku, najlepiej w ciągu godziny, i zjedz w ciągu 24 godzin. Ryż twardnieje, więc rolki najlepiej zjeść tego samego dnia.')]))
 REC={'zuppa':zuppa,'futomaki':futo}
 
 def url(L,page): # page: 'home' or recipe id
@@ -233,7 +230,7 @@ def home(L):
             <div class="page">
                 <h2>{t['name']}</h2>
                 <p class="with">{t['with_']}</p>
-                <p class="meta">{t['meta']}</p>{photo(t)}
+                <p class="meta">{t['meta']}</p>
                 <div class="when" data-total="{r['total']}"{f' data-open="{L["start"]}"' if open_ else ''}>
                     <p><label>{L['want']} <select><option>19:00</option></select></label> <span><span>{L['before'] if open_ else L['start']}</span> <output>{'17:15' if open_ else '17:45'}</output></span></p>
                     <p class="hint"></p>
@@ -292,7 +289,7 @@ def recipe(L,r):
                 <p><span>{L['before'] if open_ else L['start']}</span> <output>{'17:15' if open_ else '17:45'}</output></p>
                 <p class="hint"></p>
                 <a class="go" href="#cook">{L['cook']}</a>
-            </div>{photo(t)}
+            </div>
             </div>
             <div class="dish">
                 <img src="../images/{r['img']}-800.webp" width="1200" height="1200" srcset="../images/{r['img']}-480.webp 480w, ../images/{r['img']}-800.webp 800w, ../images/{r['img']}-1200.webp 1200w" sizes="(min-width: 900px) 44vw, 90vw" fetchpriority="high" alt="{t['alt']}">
@@ -347,7 +344,7 @@ def recipe(L,r):
         </aside>
     </main>
 
-{footer(L,up,f"<p>{t['source']}</p>{chr(10)}            ")}'''
+{footer(L,up,f"<p>{t['source']}</p>{chr(10)}            " if 'source' in t else '')}'''
     return h
 out={'index.html':home(en),'pl/index.html':home(pl)}
 for r in REC.values(): out['recipes_list/'+r['file']]=recipe(en,r); out['pl/'+r['file']]=recipe(pl,r)

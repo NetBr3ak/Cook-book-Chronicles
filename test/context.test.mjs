@@ -20,9 +20,8 @@ test("the switch of units shows both sides, and exactly one is on", () => {
     }
 });
 
-test("wherever the sushi photograph stands with its recipe, the page says that the filling differs", () => {
-    for (const page of ["index.html", "recipes_list/futomaki_sushi.html"]) assert.match(read(page), /Photo: the filling differs from the recipe/);
-    for (const page of ["pl/index.html", "pl/futomaki_sushi.html"]) assert.match(read(page), /Zdjęcie: inne nadzienie niż w\s+przepisie/);
+test("no photograph carries a line of text that describes it", () => {
+    for (const page of ["index.html", "pl/index.html", ...pages]) assert.doesNotMatch(read(page), /class="meta photo"|<figcaption/, page);
 });
 
 test("the red of Next survives the mouse", () => {
