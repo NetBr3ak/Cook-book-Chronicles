@@ -38,3 +38,27 @@ test("a length is said in hours and minutes, in both languages", () => {
     assert.deepEqual([0, 45, 60, 75].map((m) => WHEN.span(m)), ["0 min", "45 min", "1 hr", "1 hr 15 min"]);
     assert.equal(WHEN.span(135, true), "2 godz. 15 min");
 });
+
+test("an hour out of reach lays every row out for the hour on the button, with no minute done", () => {
+    // 04:32 now and a meal at 05:00. Futomaki take 45 minutes and an hour of cooling, the soup 75 minutes.
+    const now = at(4, 32);
+    const row = (page, cool) => [...readFileSync(new URL(`../recipes_list/${page}.html`, import.meta.url), "utf8").matchAll(/class="(\w+)[^"]*" data-from="(\d+)" data-len="(\d+)"/g)]
+        .filter(([, name]) => name !== "free")
+        .map(([, name, from, len]) => ({ from: Number(from) + (name === "board" && cool), len: name === "cool" ? cool : Number(len) }));
+    for (const [page, cool, minutes, hours, meal] of [
+        ["futomaki_sushi", 60, 105, ["04:45", "05:05", "06:05"], "06:30"],
+        ["zuppa_toscana", 0, 75, ["04:45", "05:05", "05:20", "05:30", "05:35"], "06:00"],
+    ]) {
+        const plan = WHEN.plan("05:00", minutes, now);
+        const rows = row(page, cool).map(({ from, len }, n) => {
+            const { shift, done } = WHEN.row(n, from, len, { ...plan, start: plan.first, now });
+            assert.equal(done, 0);
+            return [+plan.first + (from + shift) * 60000, len];
+        });
+        assert.equal(plan.late, true);
+        assert.deepEqual(rows.map(([start]) => WHEN.clock(new Date(start))), hours);
+        const [last, len] = rows.at(-1);
+        assert.deepEqual([last + len * 60000, +plan.soonest].map((end) => WHEN.clock(new Date(end))), [meal, meal]);
+        assert.equal(WHEN.clock(plan.table), meal);
+    }
+});

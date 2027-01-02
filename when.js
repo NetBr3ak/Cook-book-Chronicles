@@ -12,7 +12,9 @@ const WHEN = (() => {
         const at = Math.floor(now / MINUTE) * MINUTE;
         const start = new Date(eat - minutes * MINUTE);
         const soonest = new Date(Math.ceil((at + minutes * MINUTE) / (15 * MINUTE)) * 15 * MINUTE);
-        return { eat, start, soonest, late: start < at, wait: (start - at) / MINUTE };
+        const late = start < at;
+        // Out of reach, the plan is laid out for the hour that is offered.
+        return { eat, start, soonest, late, wait: (start - at) / MINUTE, first: late ? new Date(soonest - minutes * MINUTE) : start, table: late ? soonest : eat };
     };
     // "ends" is when the clock of a part runs out.
     const follow = (parts, eat, now) => {
@@ -22,6 +24,15 @@ const WHEN = (() => {
         const rest = parts.slice(at + 1).reduce((sum, part) => sum + part.len, 0);
         const end = Math.max(begin + parts[at].len * MINUTE, ends, now);
         return { at, begin, end, meal: new Date(Math.max(eat, Math.ceil(end / MINUTE + rest) * MINUTE)) };
+    };
+    // One row of the plan: how many minutes it moves and how many of them are done.
+    const row = (n, from, len, { start, eat, meal, at, begin, end, cooking, now }) => {
+        if (!cooking) return { shift: 0, done: 0 };
+        const minute = (date) => (date - start) / MINUTE, late = minute(meal) - minute(eat);
+        return {
+            shift: n < at ? 0 : n > at ? late : Math.min(late, Math.max(0, minute(begin) - from)),
+            done: n < at ? len : n > at ? 0 : Math.max(0, Math.min(len, len - (end - now) / MINUTE))
+        };
     };
     const span = (minutes, pl) => {
         const h = Math.floor(minutes / 60), m = minutes % 60;
@@ -39,7 +50,7 @@ const WHEN = (() => {
     const phrase = (text, word) => word ? text.replace(/\s*(\S+\s*)$/, ` ${word} $1`) : text;
     // Cooked rice should not stand longer than an hour, so that hour is the plan until the cook sets less.
     const cooling = () => Math.min(60, Math.max(0, Number(KEEP.read("cooling") ?? 60) || 0));
-    return { plan, follow, clock, span, day, phrase, cooling };
+    return { plan, follow, row, clock, span, day, phrase, cooling };
 })();
 
 const roll = (el, text) => {
@@ -96,8 +107,8 @@ const roll = (el, text) => {
             if (cook && !meal) cook.save("meal", meal = +plan.eat);
             const cooking = Boolean(cook), late = plan.late && !cooking;
             const course = cooking ? WHEN.follow(cook.parts().map((part) => ({ ...part, len: part.len ?? extra })), plan.eat, now)
-                : { at: Infinity, begin: now, meal: late ? new Date(Math.ceil((+now + (plan.eat - plan.start)) / 60000) * 60000) : plan.eat };
-            first ??= { ...plan, ...course, cooking, now };
+                : { start: plan.first, meal: late ? new Date(Math.ceil((+now + (plan.eat - plan.start)) / 60000) * 60000) : plan.eat };
+            first ??= { ...plan, ...course, table: cooking ? course.meal : plan.table, cooking, now };
             // Summer time skips an hour, and the meal with it.
             choice.value = clock(plan.eat);
             want.data = phrase(plan.eat < now ? pl ? "Planowo o " : "I wanted to eat at " : ask, day(plan.eat, now, pl));
@@ -105,7 +116,7 @@ const roll = (el, text) => {
             roll(out, clock(shown));
             before.textContent = phrase(cooking ? course.at === cook.parts().length ? pl ? "Gotowe o" : "Ready at" : pl ? "Zjesz o" : "You will eat at" : extra && block.dataset.open || start, day(shown, now, pl));
             out.classList.toggle("is-late", late);
-            const over = Math.round((course.meal - plan.eat) / 60000);
+            const over = cooking ? Math.round((course.meal - plan.eat) / 60000) : 0;
             const then = clock(plan.soonest);
             const text = cooking ? over ? `${WHEN.span(over, pl)} ${pl ? "później" : "later"}` : ""
                 : late ? (pl ? `Na ${clock(plan.eat)} już za późno. ` : `Too late for ${clock(plan.eat)}. `)

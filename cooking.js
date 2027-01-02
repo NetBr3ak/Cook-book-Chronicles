@@ -180,9 +180,9 @@
     const { clock, day } = WHEN;
     let cool = WHEN.cooling();
 
-    addEventListener("plan", ({ detail: { start, eat, meal, at, begin, end, cooking, now } }) => {
-        const gap = open ? cool || 6 : 0, minute = (date) => (date - start) / 60000;
-        const late = cooking ? minute(meal) - minute(eat) : 0;
+    addEventListener("plan", ({ detail }) => {
+        const { start, eat, table, cooking, now } = detail, gap = open ? cool || 6 : 0;
+        const late = cooking ? (table - eat) / 60000 : 0;
         const wide = (minutes) => Math.round(Math.min(30, minutes));
         lanes.style.setProperty("--all", total + gap + wide(late));
         let n = 0, said = "";
@@ -191,15 +191,14 @@
             const from = Number(part.dataset.from), long = isCool ? gap : Number(part.dataset.len);
             const real = from + (after ? cool : 0);
             const me = free ? open ? 0 : parts.length - 2 : n++;
-            const shift = me < at ? 0 : me > at ? late : Math.min(late, Math.max(0, minute(begin) - real));
+            const { shift, done } = WHEN.row(me, real, long, detail);
             part.style.setProperty("--row", row + 1);
             part.style.setProperty("--from", from + (after ? gap : 0) + wide(shift));
             part.style.setProperty("--m", long);
-            const gone = me < at && cooking ? long : me > at ? 0 : Math.max(0, Math.min(long, cooking ? long - (end - now) / 60000 : minute(now) - real));
-            part.style.setProperty("--walked", isCool && !cool || part.matches(".open") ? 0 : gone);
+            part.style.setProperty("--walked", isCool && !cool || part.matches(".open") ? 0 : done);
             if (isCool) part.classList.toggle("open", !cool);
             if (free) return;
-            $("span b", part).textContent = isCool && !cool ? "" : `${gone && gone < long ? `${Math.floor(gone)} ${pl ? "z" : "of"} ` : ""}${long} min`;
+            $("span b", part).textContent = isCool && !cool ? "" : `${done && done < long ? `${Math.floor(done)} ${pl ? "z" : "of"} ` : ""}${long} min`;
             const date = new Date(+start + (real + shift) * 60000), word = day(date, now, pl);
             const text = open && !cool && isCool ? "" : (word !== said ? `${word} ` : "") + (open && !cool && part.dataset.clock ? pl ? "przed " : "before " : "") + clock(date);
             said = word;
@@ -207,8 +206,8 @@
             const own = part.dataset.clock && $(`#${part.dataset.clock} time`);
             if (own) roll(own, text);
         });
-        const word = day(meal, now, pl);
-        roll($(".end time", lanes), (word && `${word} `) + clock(meal));
+        const word = day(table, now, pl);
+        roll($(".end time", lanes), (word && `${word} `) + clock(table));
     });
 
     if (!cooling) return dispatchEvent(new CustomEvent("cooling", { detail: 0 }));
@@ -330,7 +329,7 @@
     });
 
     addEventListener("plan", ({ detail }) => {
-        head.lastChild.textContent = `${WHEN.phrase(detail.meal > detail.eat ? say.later : say.eat, WHEN.day(detail.meal, detail.now, pl))} ${WHEN.clock(detail.meal)}`;
+        head.lastChild.textContent = `${WHEN.phrase(detail.table > detail.eat ? say.later : say.eat, WHEN.day(detail.table, detail.now, pl))} ${WHEN.clock(detail.table)}`;
     });
     new ResizeObserver(fit).observe($(".work"));
     document.fonts.ready.then(fit);
