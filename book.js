@@ -43,7 +43,7 @@
         };
         const write = (text, style, left, top) => {
             pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-            if ("letterSpacing" in pen) pen.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
+            pen.letterSpacing = style.letterSpacing.replace("normal", "0px");
             pen.fillStyle = style.color;
             pen.fillText(text, left, top + pen.measureText(text).fontBoundingBoxAscent);
         };
@@ -88,7 +88,7 @@
 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: false });
+    const gl = canvas.getContext("webgl2", { powerPreference: "low-power" });
 
     // s = q.n - fold: the sheet lies, goes round the cylinder, lies on its back.
     const SHARED = `#version 300 es

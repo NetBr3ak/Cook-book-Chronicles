@@ -219,6 +219,8 @@ def home(L):
     <header class="bar"><h1>{L['site']}</h1>{lang(L,'home',up)}</header>
 
     <main class="book">
+        <nav class="tabs" aria-label="{L['recipes']}">
+'''+''.join(f'            <a href="#{k}">{r[L["code"]]["name"]}</a>\n' for k,r in REC.items())+'''        </nav>
 '''
     for n,(k,r) in enumerate(REC.items()):
         t=r[L['code']]; a,_,b=t['name'].partition(' ')
@@ -239,9 +241,7 @@ def home(L):
             </div>
         </article>
 '''
-    h+=f'''        <nav class="tabs" aria-label="{L['recipes']}">
-'''+''.join(f'            <a href="#{k}">{r[L["code"]]["name"]}</a>\n' for k,r in REC.items())+f'''        </nav>
-    </main>
+    h+=f'''    </main>
 
 {footer(L,up)}'''
     return h
