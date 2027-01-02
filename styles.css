@@ -21,7 +21,7 @@
     --fall: 0 1px 2px oklch(.25 .07 210 / .35), 0 8px 14px -4px oklch(.25 .07 210 / .3), 0 30px 50px -16px oklch(.25 .07 210 / .5);
     --out: cubic-bezier(.23, 1, .32, 1);
     --in-out: cubic-bezier(.77, 0, .175, 1);
-    --edge: clamp(1.25rem, 4.45vw, 4rem);
+    --edge: clamp(min(1.25rem, 6.25vw), 4.45vw, 4rem);
     --display: Young, Young-ready, serif;
     --text: Ysabeau, Ysabeau-ready, sans-serif;
     color: var(--ink);
@@ -57,7 +57,7 @@ h1, h2, .count, .when, .timer output { font-family: var(--display); font-weight:
 
 button, .go { font: 600 1.25rem/1 var(--text); min-width: 3.5rem; min-height: 3.5rem; color: var(--ink); background: none; border: 2px solid; border-radius: .5rem; cursor: pointer; touch-action: manipulation; transition: scale .14s var(--out); }
 :is(button, .go, .tabs a):active:not(:focus-visible) { scale: .97; }
-.go { display: inline-grid; place-items: center; padding: 0 1.75rem; border: 0; background: var(--red); color: var(--on-red); text-decoration: none; }
+.go { display: inline-grid; place-items: center; padding: .25rem min(1.75rem, 8.75vw); text-align: center; border: 0; background: var(--red); color: var(--on-red); text-decoration: none; }
 [aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
 [aria-disabled=true] { opacity: .35; cursor: default; }
 @media (hover: hover) and (pointer: fine) {

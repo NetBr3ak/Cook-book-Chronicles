@@ -12,8 +12,8 @@
 .slab .go { margin-top: 1rem; }
 .photo { margin-top: 1rem; color: var(--soft); line-height: 1.3; }
 
-.sheet { --leaves: 0 3px var(--red), 0 5px var(--page), 0 8px var(--red), 0 10px var(--page), 0 14px var(--red); --pad: clamp(1.25rem, 5vw, 5rem); --deep: light-dark(oklch(.3 .055 212), oklch(.2 .035 212)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 84rem; margin: auto; background: var(--page); box-shadow: var(--leaves), 0 20px var(--binding), var(--fall); }
-.sheet > * { padding: clamp(2.5rem, 5vw, 5rem) var(--pad); }
+.sheet { --leaves: 0 3px var(--red), 0 5px var(--page), 0 8px var(--red), 0 10px var(--page), 0 14px var(--red); --pad: clamp(min(1.25rem, 6.25vw), 5vw, 5rem); --deep: light-dark(oklch(.3 .055 212), oklch(.2 .035 212)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 84rem; margin: auto; background: var(--page); box-shadow: var(--leaves), 0 20px var(--binding), var(--fall); }
+.sheet > * { container-type: inline-size; padding: clamp(2.5rem, 5vw, 5rem) var(--pad); overflow-wrap: break-word; }
 .sheet h2 { font-size: clamp(3rem, 6.4vw, 6rem); }
 
 .lanes { display: grid; gap: 1.5rem; }
@@ -38,8 +38,8 @@
 
 #ingredients { --ink: #fff; --soft: oklch(.86 .05 198); --line: oklch(.52 .06 208); --teal: oklch(.863 .08 198); --on-teal: oklch(.22 .035 215); --page: var(--deep); background: var(--deep); color: #fff; }
 #ingredients :focus-visible { outline-color: #fff; }
-.portions { display: flex; align-items: baseline; gap: .6rem; font: 400 clamp(2rem, 3.4vw, 3rem)/1 var(--display); }
-.count { font-size: clamp(8rem, 19vw, 17rem); min-width: .6em; line-height: .86; color: var(--teal); }
+.portions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; font: 400 clamp(2rem, 3.4vw, 3rem)/1 var(--display); }
+.count { font-size: clamp(min(8rem, 40vw), 19vw, 17rem); min-width: .6em; line-height: .86; color: var(--teal); }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.75rem 0 1.25rem; }
 :is(.controls, .cooling) button:not(.plain) { font-size: 2rem; }
 .units { display: flex; margin-left: .5rem; }
@@ -49,7 +49,7 @@
 .note { margin-top: 1rem; color: var(--soft); line-height: 1.3; }
 [data-js] .note:not(.is-on) { display: none; }
 label { cursor: pointer; }
-.ingredients label, .path label { display: grid; grid-template-columns: auto 1fr; }
+.ingredients label, .path label { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 .ingredients label { min-height: 3.5rem; padding: .7rem 0; gap: 1rem; font-size: clamp(1.25rem, 1.05rem + .55vw, 1.5rem); line-height: 1.3; border-bottom: 1px solid var(--line); align-items: center; }
 .buy { display: block; font-size: .9em; color: var(--teal); }
 .qty, .yield, .litres, .cooling output { white-space: nowrap; }
@@ -89,10 +89,10 @@ input:checked + span { color: var(--soft); }
 .timer p b { font: 400 1.75rem/1 var(--display); }
 .timer button { padding: 0 1.1rem; align-self: start; }
 .timer button:first-of-type { background: var(--red); border-color: var(--red); color: var(--on-red); }
-.done { margin-top: 3rem; padding: 2.5rem clamp(1.25rem, 4vw, 3rem); background: var(--red); color: var(--on-red); animation: serve .5s var(--out); }
-.done h2 { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+.done { margin-top: 3rem; padding: 2.5rem clamp(min(1.25rem, 6.25vw), 4vw, 3rem); background: var(--red); color: var(--on-red); animation: serve .5s var(--out); }
+.done h2 { font-size: clamp(min(2.5rem, 12.5vw), 5.4vw, 5rem); }
 .done p { margin: 1rem 0 1.5rem; font-size: 1.5rem; line-height: 1.3; }
-.done button { color: inherit; padding: 0 1.5rem; }
+.done button { color: inherit; padding: .5rem 1.5rem; }
 [data-back] { --wipe: inset(0 0 0 100%); }
 @keyframes serve { from { clip-path: var(--wipe, inset(0 100% 0 0)); } to { clip-path: inset(0); } }
 .done .dish { width: min(100%, 18rem); margin-top: 2rem; animation: turn .8s .15s var(--out) backwards; }
@@ -124,7 +124,7 @@ input:checked + span { color: var(--soft); }
 [data-js] .recipe footer div { padding-bottom: calc(var(--strip) + 2rem); }
 
 aside { display: grid; justify-items: start; gap: 1.5rem; max-width: 84rem; margin: auto; padding: 5rem var(--edge); }
-aside h2 { font-size: clamp(3rem, 12vw, 7.5rem); }
+aside h2 { font-size: clamp(min(3rem, 16vw), 12vw, 7.5rem); }
 aside .dish { width: min(70vw, 22rem); }
 
 @media (max-width: 699.9px), (max-height: 30rem) {
@@ -144,6 +144,29 @@ aside .dish { width: min(70vw, 22rem); }
     .cooling > span { width: 100%; }
     .timer { grid-template-columns: 9rem auto 1fr; column-gap: .75rem; }
     .timer button + button { grid-area: 3 / 2; }
+}
+/* Large text on a phone: what stood side by side stands one above the other. */
+@container (max-width: 17rem) {
+    .lanes div { grid-template-columns: minmax(0, 1fr); }
+    .lanes div > :is(strong, time, i, span) { grid-area: auto; }
+    .lanes strong ~ :is(time, i) { grid-area: auto; }
+    .lanes .end { font-size: min(2.5rem, 14cqi); }
+    .lanes time { text-align: left; }
+    .lanes time:empty { display: none; }
+    :is(.lanes span, .ingredients, .path, .notes) { hyphens: auto; }
+    .path [data-ing] { hyphens: inherit; }
+    .lanes strong { font-size: min(1.5rem, 14cqi); }
+    .ingredients label { gap: .5rem; }
+    .path label { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    :is(.qty, .litres) { white-space: normal; }
+    .qty b { white-space: nowrap; }
+    .units { margin: 0; }
+    .plain { padding: 0 .5rem; }
+    .timer { grid-template: none / minmax(0, 1fr); justify-items: start; }
+    .timer :is(.dial, p, button) { grid-area: auto; }
+    .notes h2 { font-size: min(2rem, 15cqi); }
+    .timer p b { font-size: min(1.75rem, 16cqi); }
+    .dial { width: min(9rem, 100%); }
 }
 @media (min-width: 700px) {
     .notes { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
