@@ -37,7 +37,9 @@ const WHEN = (() => {
     };
     // "Zacznij o" and "jutro" make "Zacznij jutro o": the day stands before the last word.
     const phrase = (text, word) => word ? text.replace(/\s*(\S+\s*)$/, ` ${word} $1`) : text;
-    return { plan, follow, clock, span, day, phrase };
+    // Cooked rice should not stand longer than an hour.
+    const cooling = () => Math.min(60, Math.max(0, Number(KEEP.read("cooling")) || 0));
+    return { plan, follow, clock, span, day, phrase, cooling };
 })();
 
 const roll = (el, text) => {
@@ -59,7 +61,7 @@ const roll = (el, text) => {
     });
     el.replaceChildren(...digits);
     const moves = digits.filter((cell) => cell.animate).map((cell, i) =>
-        cell.animate({ transform: [`translateY(${way}em)`, "none"] }, { duration: 320, delay: i * 25, fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" }).finished);
+        cell.animate({ transform: [`translateY(${way * 100}%)`, "none"] }, { duration: 320, delay: i * 25, fill: "backwards", easing: "cubic-bezier(.22, 1, .36, 1)" }).finished);
     // Plain text again, so that a screen reader and a copy get one number.
     Promise.allSettled(moves).then(() => { if (el.textContent === text) el.textContent = text; });
 };
@@ -72,13 +74,19 @@ const roll = (el, text) => {
     const blocks = [...document.querySelectorAll(".when")].map((block) => {
         const choice = block.querySelector("select"), out = block.querySelector("output"), button = document.createElement("button");
         button.type = "button";
+        block.querySelector(".hint").append("");
         return { block, choice, out, button, hint: block.querySelector(".hint"), want: choice.previousSibling, ask: choice.previousSibling.data, before: out.previousElementSibling, start: out.previousElementSibling.textContent };
     });
-    let hour = KEEP.read("eat");
-    if (!quarters.includes(hour)) hour = "19:00";
-    let extra = 0, cook = null, meal = 0;
+    let hour = "19:00", extra, cook = null, meal = 0;
+    // Back from a recipe, the browser may show the book as it was.
+    const recall = () => {
+        const kept = KEEP.read("eat");
+        if (quarters.includes(kept)) hour = kept;
+        extra = WHEN.cooling();
+    };
+    recall();
 
-    const count = (block, now = new Date()) => WHEN.plan(hour, Number(block.dataset.total) + extra, now, cook && meal ? new Date(meal) : undefined);
+    const count = (block, now = new Date()) => WHEN.plan(hour, Number(block.dataset.total) + ("open" in block.dataset ? extra : 0), now, cook && meal ? new Date(meal) : undefined);
     const show = () => {
         const now = new Date();
         let first;
@@ -88,7 +96,7 @@ const roll = (el, text) => {
             if (cook && !meal) cook.save("meal", meal = +plan.eat);
             const cooking = Boolean(cook), late = plan.late && !cooking;
             const course = cooking ? WHEN.follow(cook.parts().map((part) => ({ ...part, len: part.len ?? extra })), plan.eat, now)
-                : { at: Infinity, begin: now, meal: late ? new Date(Math.ceil((+now + plan.eat - plan.start) / 60000) * 60000) : plan.eat };
+                : { at: Infinity, begin: now, meal: late ? new Date(Math.ceil((+now + (plan.eat - plan.start)) / 60000) * 60000) : plan.eat };
             first ??= { ...plan, ...course, cooking, now };
             // Summer time skips an hour, and the meal with it.
             choice.value = clock(plan.eat);
@@ -98,14 +106,14 @@ const roll = (el, text) => {
             before.textContent = phrase(cooking ? course.at === cook.parts().length ? pl ? "Gotowe o" : "Ready at" : pl ? "Zjesz o" : "You will eat at" : extra && block.dataset.open || start, day(shown, now, pl));
             out.classList.toggle("is-late", late);
             const over = Math.round((course.meal - plan.eat) / 60000);
+            const then = clock(plan.soonest);
             const text = cooking ? over ? pl ? `${WHEN.span(over, pl)} później. Reszta planu też się przesunęła.` : `${WHEN.span(over)} later. The rest of the plan has moved too.` : ""
-                : late ? pl ? `Na ${clock(plan.eat)} już za późno.` : `Too late for ${clock(plan.eat)}.`
+                : late ? (pl ? `Na ${clock(plan.eat)} już za późno. ` : `Too late for ${clock(plan.eat)}. `)
+                    + phrase(pl ? `Zacznij teraz, a zjesz ${open ? "po" : "o"}` : `Start now and eat ${open ? "after" : "at"}`, day(plan.soonest, now, pl)) + ` ${then}.`
                 : (pl ? `Masz jeszcze ${WHEN.span(plan.wait, pl)}.` : `You have ${WHEN.span(plan.wait)} until then.`)
                     + (open ? pl ? " Dolicz czas studzenia ryżu." : " Add the time the rice needs to cool." : "");
-            if (hint.dataset.text !== text) hint.firstChild ? hint.firstChild.data = text : hint.append(text);
-            hint.dataset.text = text;
-            const offer = phrase(pl ? `Zacznę teraz, zjem ${open ? "po" : "o"}` : `Start now, eat ${open ? "after" : "at"}`, day(plan.soonest, now, pl)) + ` ${clock(plan.soonest)}`;
-            if (button.textContent !== offer) button.textContent = offer;
+            if (hint.firstChild.data !== text) hint.firstChild.data = text;
+            button.textContent = `${pl ? "Ustaw" : "Set"} ${then}`;
             if (!late) button.remove();
             else if (!button.isConnected) hint.append(button);
         }
@@ -127,7 +135,7 @@ const roll = (el, text) => {
     }
     addEventListener("cooking", ({ detail }) => { cook = detail; show(); });
     addEventListener("cooling", ({ detail }) => { extra = detail; show(); });
-    addEventListener("pageshow", (event) => event.persisted && show());
+    addEventListener("pageshow", (event) => event.persisted && (recall(), show()));
     document.addEventListener("visibilitychange", () => document.hidden || show());
     setInterval(() => document.hidden || show(), 15000);
     show();
